@@ -22,8 +22,11 @@ games:
 test: vet
 	go test ./...
 
+# also vet for macOS, the development platform, so Linux-only code stays
+# behind build tags
 vet:
 	go vet ./...
+	GOOS=darwin GOARCH=arm64 go vet ./...
 
 run: build
 	$(BIN) -config configs/arcade.json -static-dir web -log-level debug
