@@ -91,6 +91,8 @@ type Config struct {
 // cannot share a path prefix of one origin.
 type Routing struct {
 	// Mode "port": game N is served on its own public port (BasePort+N).
+	// BasePort 0 (the default) means the port after the launcher's, so
+	// "-port 9000" puts the games on 9001, 9002, ...
 	// Mode "subdomain": game "tetrox" is served on tetrox.<Domain> through
 	// the launcher's own port.
 	Mode     string `json:"mode"`
@@ -269,7 +271,7 @@ func Default() *Config {
 	return &Config{
 		Address: "127.0.0.1",
 		Port:    8080,
-		Routing: Routing{Mode: "port", BasePort: 8081, InternalBasePort: 19100},
+		Routing: Routing{Mode: "port", InternalBasePort: 19100},
 		TLS:     TLS{MinVersion: "1.2", HSTS: true},
 		DataDir: "data/arcade", GamesDir: "games",
 		LogLevel: "info", LogFormat: "text",
@@ -312,9 +314,9 @@ func Load(args []string, env func(string) (string, bool), stderr io.Writer) (*Co
 	fs.BoolVar(&o.Version, "version", false, "print the version and exit")
 	fs.BoolVar(&o.ListBuild, "list-build", false, "print the build table used by scripts/build-games.sh and exit")
 	address := fs.String("address", "", "listen address (env ARCADE_ADDRESS)")
-	port := fs.Int("port", 0, "listen port (env ARCADE_PORT)")
+	port := fs.Int("port", 0, "launcher port (env ARCADE_PORT); in port routing the games use the following ports unless -base-port is set")
 	routing := fs.String("routing", "", "game routing: port or subdomain (env ARCADE_ROUTING)")
-	basePort := fs.Int("base-port", 0, "first public game port in port routing (env ARCADE_BASE_PORT)")
+	basePort := fs.Int("base-port", 0, "first public game port in port routing (env ARCADE_BASE_PORT; default: launcher port + 1)")
 	domain := fs.String("domain", "", "base domain in subdomain routing (env ARCADE_DOMAIN)")
 	dataDir := fs.String("data-dir", "", "state directory (env ARCADE_DATA_DIR)")
 	gamesDir := fs.String("games-dir", "", "directory with the game binaries (env ARCADE_GAMES_DIR)")
@@ -465,11 +467,12 @@ func (c *Config) Validate() error {
 	}
 	switch c.Routing.Mode {
 	case "port":
-		if !validPort(c.Routing.BasePort) || !validPort(c.Routing.BasePort+len(c.Games)) {
-			bad("routing.basePort %d out of range", c.Routing.BasePort)
+		base := c.basePort()
+		if c.Routing.BasePort < 0 || !validPort(base) || !validPort(base+len(c.Games)-1) {
+			bad("game ports %d-%d out of range (routing.basePort)", base, base+len(c.Games)-1)
 		}
-		if c.Routing.BasePort <= c.Port && c.Port < c.Routing.BasePort+len(c.Games) {
-			bad("routing.basePort range %d-%d overlaps the launcher port %d", c.Routing.BasePort, c.Routing.BasePort+len(c.Games)-1, c.Port)
+		if base <= c.Port && c.Port < base+len(c.Games) {
+			bad("game ports %d-%d (routing.basePort) overlap the launcher port %d", base, base+len(c.Games)-1, c.Port)
 		}
 	case "subdomain":
 		if !validHost(c.Routing.Domain) {
@@ -581,7 +584,7 @@ func (c *Config) Validate() error {
 			}
 		}
 		if c.Routing.Mode == "port" {
-			p := c.Routing.BasePort + i
+			p := c.basePort() + i
 			if other, ok := ports[p]; ok {
 				bad("%s: public port %d already used by %s", where, p, other)
 			}
@@ -613,7 +616,16 @@ func (c *Config) RedirectAddr() string {
 }
 
 // GamePort returns the public port of game i in port routing.
-func (c *Config) GamePort(i int) int { return c.Routing.BasePort + i }
+func (c *Config) GamePort(i int) int { return c.basePort() + i }
+
+// basePort is the first public game port: routing.basePort, or the port
+// after the launcher's when it is not set.
+func (c *Config) basePort() int {
+	if c.Routing.BasePort > 0 {
+		return c.Routing.BasePort
+	}
+	return c.Port + 1
+}
 
 // InternalPort returns the loopback port of managed game i.
 func (c *Config) InternalPort(i int) int { return c.Routing.InternalBasePort + i }

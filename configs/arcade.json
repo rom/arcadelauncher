@@ -1,7 +1,7 @@
 {
   "address": "127.0.0.1",
   "port": 8080,
-  "routing": { "mode": "port", "basePort": 8081, "internalBasePort": 19100 },
+  "routing": { "mode": "port", "internalBasePort": 19100 },
   "dataDir": "data/arcade",
   "gamesDir": "games",
   "logLevel": "info",

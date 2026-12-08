@@ -28,8 +28,10 @@ vet:
 	go vet ./...
 	GOOS=darwin GOARCH=arm64 go vet ./...
 
+# make run PORT=9000: launcher on 9000, games on 9001-9010
+PORT ?= 8080
 run: build
-	$(BIN) -config configs/arcade.json -static-dir web -log-level debug
+	$(BIN) -config configs/arcade.json -static-dir web -log-level debug -port $(PORT)
 
 certs:
 	scripts/gen-selfsigned.sh -o tls/arcade

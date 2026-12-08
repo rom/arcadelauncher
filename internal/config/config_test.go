@@ -45,6 +45,28 @@ func TestFlagsOverrideFile(t *testing.T) {
 	}
 }
 
+func TestGamePortsFollowLauncherPort(t *testing.T) {
+	cfg := load(t, "-config", "../../configs/arcade.json", "-port", "9000")
+	if cfg.Port != 9000 || cfg.GamePort(0) != 9001 || cfg.GamePort(9) != 9010 {
+		t.Fatalf("port=%d games %d-%d, want 9000 and 9001-9010", cfg.Port, cfg.GamePort(0), cfg.GamePort(9))
+	}
+	if err := cfg.Validate(); err != nil {
+		t.Fatalf("-port 9000 rejected: %v", err)
+	}
+	def := load(t, "-config", "../../configs/arcade.json")
+	if def.Port != 8080 || def.GamePort(0) != 8081 {
+		t.Fatalf("defaults moved: port=%d first game %d", def.Port, def.GamePort(0))
+	}
+	// an explicit base port is kept, and an overlap is still an error
+	clash := load(t, "-config", "../../configs/arcade.json", "-port", "8085", "-base-port", "8081")
+	if err := clash.Validate(); err == nil || !strings.Contains(err.Error(), "overlap") {
+		t.Fatalf("overlap not reported: %v", err)
+	}
+	if hi := load(t, "-config", "../../configs/arcade.json", "-port", "65530"); hi.Validate() == nil {
+		t.Fatalf("game ports beyond 65535 accepted")
+	}
+}
+
 func TestEnvOverride(t *testing.T) {
 	env := func(k string) (string, bool) {
 		if k == "ARCADE_PORT" {
