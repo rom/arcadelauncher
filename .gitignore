@@ -1,0 +1,6 @@
+/bin/
+/data/
+/tls/
+/games/
+/build/
+*.pp
