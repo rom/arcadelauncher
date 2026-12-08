@@ -53,7 +53,8 @@ make run
 
 - `make build` builds `bin/arcade`.
 - `make games` clones and builds the ten games into `./games`.
-- `make run` starts the launcher on <http://127.0.0.1:8080>.
+- `make run` starts the launcher on <http://127.0.0.1:8080>. Use
+  `make run PORT=9000` for another port; the games then use 9001–9010.
 
 Open that address, choose a player name and press **Insert coin**.
 
@@ -164,7 +165,7 @@ effective one.
 | `publicHost` | | | host name players use. When set, other `Host` headers are refused (DNS rebinding protection). |
 | `publicPort` | | | port players use, if a proxy or NAT changes it |
 | `routing.mode` | `-routing` / `ARCADE_ROUTING` | `port` | `port` or `subdomain` (see below) |
-| `routing.basePort` | `-base-port` / `ARCADE_BASE_PORT` | `8081` | first public game port (port routing) |
+| `routing.basePort` | `-base-port` / `ARCADE_BASE_PORT` | launcher port + 1 | first public game port (port routing) |
 | `routing.domain` | `-domain` / `ARCADE_DOMAIN` | | base domain (subdomain routing) |
 | `routing.internalBasePort` | | `19100` | loopback ports of the game servers |
 | `dataDir` | `-data-dir` / `ARCADE_DATA_DIR` | `data/arcade` | launcher state. Game data lives in `dataDir/games/<id>`. |
@@ -190,6 +191,11 @@ scripts are isolated from the launcher and from each other.
 - **`port` (default):** the launcher is on `:8080`, Crish Crash on `:8081`,
   Dashing Boulders on `:8082`, and so on. This needs no DNS and works on a
   LAN or `localhost`. Open the port range in your firewall.
+
+  The games take the ports right after the launcher's, so one option moves
+  everything: `-port 9000` serves the launcher on 9000 and the games on
+  9001–9010. To put the games elsewhere, set `-base-port` (or
+  `routing.basePort`), for example `-port 80 -base-port 8081`.
 - **`subdomain`:** the launcher is on `arcade.example.com`, and the games on
   `crishcrash.arcade.example.com`, `tetrox.arcade.example.com`, and so on.
   Everything goes through one port (443), which is ideal on the internet.
