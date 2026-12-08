@@ -33,6 +33,12 @@ See also [DESIGN.md](DESIGN.md) (how it works) and
 Requirements: Linux, Go (`GOTOOLCHAIN=auto` fetches the version each game
 needs), git and make.
 
+Linux is the target platform. macOS works for development: everything
+builds and runs, but without the sandbox (Landlock, seccomp and rlimits
+are Linux-only, and the launcher logs a warning). Without Linux's
+parent-death signal, games killed with the launcher are stopped only on a
+clean shutdown. After a `kill -9`, stop them by hand.
+
 ```bash
 make build
 ```

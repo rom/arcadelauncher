@@ -50,14 +50,11 @@ func Command(self string, spec Spec) (*exec.Cmd, error) {
 		return nil, err
 	}
 	cmd := &exec.Cmd{
-		Path: self,
-		Args: []string{"arcade-sandbox", Subcommand},
-		Env:  []string{specEnv + "=" + base64.StdEncoding.EncodeToString(b)},
-		Dir:  spec.Dir,
-		SysProcAttr: &syscall.SysProcAttr{
-			Setpgid:   true,            // own process group: signals reach the whole game
-			Pdeathsig: syscall.SIGKILL, // never outlive the launcher
-		},
+		Path:        self,
+		Args:        []string{"arcade-sandbox", Subcommand},
+		Env:         []string{specEnv + "=" + base64.StdEncoding.EncodeToString(b)},
+		Dir:         spec.Dir,
+		SysProcAttr: procAttr(),
 	}
 	return cmd, nil
 }
