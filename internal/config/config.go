@@ -308,7 +308,8 @@ var keyCodeRe = regexp.MustCompile(`^[A-Za-z0-9]{1,24}$`)
 // web/css/themes.css describe them).
 var Themes = []string{
 	"original", "retro70", "retro80", "retro90", "arcade1", "arcade2",
-	"steampunk1", "steampunk2", "scifi1", "scifi2",
+	"steampunk1", "steampunk2", "scifi1", "scifi2", "scifi3",
+	"cyberpunk1", "cyberpunk2", "pcb1", "pcb2",
 }
 
 // VirtualButtons are the buttons of the arcade's input layer.

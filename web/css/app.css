@@ -93,8 +93,8 @@ html.still *, html.still *::before, html.still *::after { animation: none !impor
 .unread { background: var(--pink); color: #000; border-radius: 999px; padding: 0 7px; font-size: 11px; }
 
 /* --- join ------------------------------------------------------------------- */
-.join { position: relative; z-index: 2; height: 100%; display: grid; place-items: center; padding: 24px; }
-.join-card { width: min(560px, 100%); text-align: center; animation: rise .8s var(--ease) both; }
+.join { position: relative; z-index: 2; height: 100%; display: flex; overflow: auto; padding: 24px; padding-top: max(24px, env(safe-area-inset-top)); padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+.join-card { margin: auto; width: min(560px, 100%); text-align: center; animation: rise .8s var(--ease) both; }
 .join form {
   margin-top: 44px; background: var(--glass); border: 1px solid var(--line); border-radius: 22px; padding: 28px;
   backdrop-filter: blur(16px); display: grid; gap: 12px; text-align: left;
@@ -190,7 +190,7 @@ input:not([type=checkbox]):not([type=range]):focus { border-color: var(--pink); 
 @keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.09) translate(-1%, -1%); } }
 
 /* rail */
-.rail { display: flex; gap: 16px; overflow-x: auto; padding: 18px 6px 14px; scroll-snap-type: x proximity; scrollbar-width: none; margin-top: auto; }
+.rail { position: relative; display: flex; gap: 16px; overflow-x: auto; padding: 18px 6px 14px; scroll-snap-type: x proximity; scrollbar-width: none; margin-top: auto; }
 .rail::-webkit-scrollbar { display: none; }
 .card {
   position: relative; flex: 0 0 auto; width: 196px; aspect-ratio: 16 / 11; border-radius: 16px; overflow: hidden; padding: 0; cursor: pointer;
@@ -374,3 +374,45 @@ input[type=range] { accent-color: var(--pink); width: 100%; }
   .bind-row { grid-template-columns: 1fr auto; }
   .bind-row .bkeys { grid-column: 1 / -1; grid-row: 2; }
 }
+.narrow-only { display: none; }
+@media (max-width: 600px) {
+  .wide-only { display: none; }
+  .narrow-only { display: inline; }
+  .gbar { gap: 10px; padding-left: 10px; padding-right: 10px; }
+  .gtitle { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .join { padding: 16px; }
+  .join form { margin-top: 28px; padding: 20px; }
+  .logo-sub { letter-spacing: .3em; }
+  .set-grid { grid-template-columns: 1fr; }
+}
+/* phones held sideways: little height, keep everything on screen */
+@media (max-height: 500px) and (orientation: landscape) {
+  .logo.big .logo-word { font-size: 44px; }
+  .logo-sub { margin-top: 8px; }
+  .join form { margin-top: 14px; padding: 16px 18px; gap: 8px; }
+  .join .btn.coin { padding: 11px; }
+  .topbar { flex-wrap: nowrap; gap: 12px; padding: 6px 14px; padding-top: max(6px, env(safe-area-inset-top)); }
+  .tabs { order: 0; width: auto; }
+  .tabs button { padding: 6px 10px; }
+  .games, .fame, .settings { padding: 12px 16px; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+  .games { gap: 12px; }
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+  .hero-media { aspect-ratio: 16 / 10; }
+  .hero-title { font-size: 26px; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .rail { padding-top: 8px; }
+  .card { width: 130px; }
+  .sidebar { padding-top: 12px; }
+  .menu-card { max-height: 92vh; overflow: auto; padding: 16px; }
+}
+/* tablets in landscape: settings panels side by side get narrow */
+@media (min-width: 901px) and (max-width: 1400px) {
+  .bind-row { grid-template-columns: 110px 1fr auto; }
+}
+/* big screens (4K TVs): scale the interface, not the canvas or the games */
+@media (min-width: 2200px) and (min-height: 1100px) { :root { --ui-zoom: 1.25; } }
+@media (min-width: 2560px) and (min-height: 1300px) { :root { --ui-zoom: 1.45; } }
+@media (min-width: 3000px) and (min-height: 1600px) { :root { --ui-zoom: 1.65; } }
+@media (min-width: 3400px) and (min-height: 1900px) { :root { --ui-zoom: 1.85; } }
+@media (min-width: 3800px) and (min-height: 2100px) { :root { --ui-zoom: 2; } }
+.shell, .join, .toasts, .gbar, .gtab, .loading, .hold, .overlay, .round-over, .ingame-chat, .fab-exit { zoom: var(--ui-zoom, 1); }

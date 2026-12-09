@@ -156,7 +156,7 @@ export function Player({ game, onExit }) {
       <button class=${'gtab' + (bar || menu ? ' hide' : '')} onClick=${showBar} onMouseEnter=${showBar}
         aria-label="Show the arcade bar" title="Back to the arcade">▾ Arcade</button>
       <div class=${'gbar' + (bar || menu ? ' show' : '')} onMouseEnter=${() => setBarHover(true)} onMouseLeave=${() => setBarHover(false)}>
-        <button class="btn small exit" onClick=${onExit} title="Back to the arcade (hold Esc)">⏏ Back to the arcade</button>
+        <button class="btn small exit" onClick=${onExit} title="Back to the arcade (hold Esc)">⏏ <span class="wide-only">Back to the arcade</span><span class="narrow-only">Arcade</span></button>
         <span class="gtitle">${game.title}</span>
         <span class="hint">Hold <kbd>Esc</kbd> or 🎮 <kbd>Select</kbd>+<kbd>Start</kbd> to exit · <kbd>F9</kbd> menu</span>
         <button class="btn small ghost" onClick=${() => setChat((v) => !v)} title="Chat">💬</button>

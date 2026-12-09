@@ -166,11 +166,20 @@ and the animated backdrop. The games themselves keep their own look.
 | Steampunk #2 | verdigris and copper; airships over a smoky city at dusk |
 | Sci-fi #1 | holographic HUD rings and a hex grid; chamfered cyan frames |
 | Sci-fi #2 | an orbital station window above a ringed planet; orange on gunmetal |
+| Sci-fi #3 | a hyperspace jump through a violet star tunnel; frosted glass panels |
+| Cyberpunk #1 | a rainy neon megacity with holo ads and flying cars; yellow and hot pink, cut corners |
+| Cyberpunk #2 | a wireframe data city in cyberspace; teal and magenta terminal panels in monospace |
+| Circuit board #1 | a green board with copper traces, chips and signal pulses; gold pads |
+| Circuit board #2 | a matte black board with gold traces and an RGB light strip; panels as chips |
 
 **Arcade default** follows the operator's choice (`theme` in the
 configuration, see below). A choice in Settings is stored in the browser
 and wins over it. With **Animations** off, the backdrop is drawn once and
 stays still.
+
+Every theme works on phones (upright or sideways), tablets, desktops and
+large screens. On a 4K TV the interface is scaled up to stay readable from
+the sofa; the backdrop and the games keep their full resolution.
 
 ## 3. Configuration
 
@@ -213,7 +222,7 @@ effective one.
 | `scores.pollInterval` | | `60s` | how often the hall of fame reads the games' score tables |
 | `scores.keepPerGame` | | `50` | entries kept per game |
 | `sandbox.*` | `-no-sandbox` | all on | see [SECURITY.md](SECURITY.md) |
-| `theme` | `-theme` / `ARCADE_THEME` | `original` | default look for players who did not pick one: `original`, `retro70`, `retro80`, `retro90`, `arcade1`, `arcade2`, `steampunk1`, `steampunk2`, `scifi1` or `scifi2` |
+| `theme` | `-theme` / `ARCADE_THEME` | `original` | default look for players who did not pick one: `original`, `retro70`, `retro80`, `retro90`, `arcade1`, `arcade2`, `steampunk1`, `steampunk2`, `scifi1`, `scifi2`, `scifi3`, `cyberpunk1`, `cyberpunk2`, `pcb1` or `pcb2` |
 | `logLevel` / `logFormat` | `-log-level` | `info` / `text` | `json` for log shippers |
 
 ### Routing: one origin per game

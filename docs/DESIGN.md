@@ -270,7 +270,7 @@ is Inter. Both are bundled variable fonts under the OFL, so nothing is
 loaded from third parties. Each game's cover art and accent colour drive
 the hero, the rail and the glow. Details:
 
-- ten themes (`css/themes.css`, `js/themes.js`, `js/bg.js`). The original
+- fifteen themes (`css/themes.css`, `js/themes.js`, `js/bg.js`). The original
   look above is `app.css`; every other theme overrides its colour, font and
   shape variables under `html[data-theme="..."]` and adds a few rules of its
   own, and `bg.js` draws a matching scene. All backdrops are procedural
@@ -278,6 +278,11 @@ the hero, the rail and the glow. Details:
   fonts, so the CSP stays strict and there are no extra files. The server
   only knows the theme ids (`config.Themes`, the `theme` default); a test
   checks that they match the UI;
+- responsive layout: phones (portrait and landscape), tablets, desktops and
+  4K TVs. Below 900px the sidebar becomes a drawer; low landscape screens get
+  a compact layout; from 2200px wide the interface is scaled up with CSS
+  `zoom` (up to 2x on 4K), while the background canvas and the games keep
+  their native resolution;
 - an optional CRT effect (scanlines and vignette);
 - "reduce motion" support (a still background, no transitions);
 - UI sounds that can be switched off;

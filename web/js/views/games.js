@@ -21,9 +21,18 @@ export function Games({ onPlay }) {
   const games = s.games;
   const g = games[s.selected] || games[0];
   const rail = useRef();
+  const shown = useRef(false);
   useEffect(() => {
-    const el = rail.current && rail.current.querySelector('.card.sel');
-    if (el) el.scrollIntoView({ behavior: s.settings.motion ? 'smooth' : 'auto', inline: 'center', block: 'nearest' });
+    const r = rail.current, el = r && r.querySelector('.card.sel');
+    if (!el) return;
+    if (!shown.current) {
+      // first display: only scroll the rail sideways, so small screens
+      // open at the top of the page and not at the rail
+      shown.current = true;
+      r.scrollLeft = el.offsetLeft - (r.clientWidth - el.offsetWidth) / 2;
+      return;
+    }
+    el.scrollIntoView({ behavior: s.settings.motion ? 'smooth' : 'auto', inline: 'center', block: 'nearest' });
   }, [s.selected]);
   if (!g) return html`<div class="empty">No games configured.</div>`;
   const players = s.online.filter((p) => p.game === g.id);
