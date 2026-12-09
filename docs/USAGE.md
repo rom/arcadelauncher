@@ -1,6 +1,6 @@
 # Arcade: usage
 
-The Arcade puts thirteen browser games in one cabinet. You get one menu, one
+The Arcade puts fourteen browser games in one cabinet. You get one menu, one
 player name, one chat, one hall of fame and one set of controls for all of
 them. The launcher is a single Go binary. It starts every game server,
 keeps it running, shows it in a frame and takes over again when you leave
@@ -28,6 +28,7 @@ See also [DESIGN.md](DESIGN.md) (how it works) and
 | Walle the Worm | Snake | [rom/walle-the-worm](https://github.com/rom/walle-the-worm) |
 | Minimotors | Racing | [rom/minimotors](https://github.com/rom/minimotors) |
 | BZT | 3D shooter | [rom/BZT](https://github.com/rom/BZT) |
+| Noxxaz | Shooter | [rom/Noxxaz](https://github.com/rom/Noxxaz) |
 
 ---
 
@@ -55,7 +56,7 @@ make run
 ```
 
 - `make build` builds `bin/arcade`.
-- `make games` clones and builds the thirteen games into `./games`.
+- `make games` clones and builds the fourteen games into `./games`.
 - `make run` starts the launcher on <http://127.0.0.1:8080>. Use
   `make run PORT=9000` for another port; the games then use 9001–9010.
 
