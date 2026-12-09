@@ -38,6 +38,7 @@ const DEFAULTS = {
   crt: false,
   motion: true,
   autoReturn: 20,
+  theme: '', // '' = the arcade's default (config.theme)
 };
 
 export function loadSettings() {

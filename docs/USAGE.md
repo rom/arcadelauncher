@@ -81,7 +81,7 @@ those games. Run `scripts/build-games.sh -h` for all options.
 |------|--------------|
 | **Games** | The big hero shows the selected game: description, controls, the arcade record and its state (ready, starting, crashed, unavailable). The rail at the bottom lists all games. |
 | **Hall of Fame** | Best scores of every game and the arcade champions. A gold medal is worth 3 points, silver 2 and bronze 1. |
-| **Settings** | Player name, the shared key mapping, gamepad, leaving games, look and sound. |
+| **Settings** | Player name, the shared key mapping, gamepad, leaving games, theme, look and sound. |
 | **Online** | Who is in the arcade and what they are playing. |
 | **Lobby chat** | Chat with everyone. System lines announce new records and who started which game. |
 
@@ -143,6 +143,29 @@ a stick dead zone slider.
 Settings are stored in your browser (localStorage of the launcher origin).
 They follow you into every game without the game knowing about them.
 
+### Themes
+
+**Settings → Theme** changes the look of the arcade: colours, fonts, panels
+and the animated backdrop. The games themselves keep their own look.
+
+| Theme | Look |
+|-------|------|
+| Original | synthwave sunset over a neon grid |
+| 70s computer | amber terminal text, wood panels, swooping stripes, mainframes with blinking lamps and tape reels |
+| 80s computer | 8-bit home computer: blue screen in a light border, raster bars, pixel stars, square panels |
+| 90s computer | grey bevelled windows with blue title bars on a teal desktop with a line screen saver |
+| Arcade hall #1 | a row of glowing cabinets over a blacklight carpet |
+| Arcade hall #2 | flickering neon signs on a brick wall, rain and a wet street |
+| Steampunk #1 | brass and mahogany panels with rivets; turning gears, pipes and gauges |
+| Steampunk #2 | verdigris and copper; airships over a smoky city at dusk |
+| Sci-fi #1 | holographic HUD rings and a hex grid; chamfered cyan frames |
+| Sci-fi #2 | an orbital station window above a ringed planet; orange on gunmetal |
+
+**Arcade default** follows the operator's choice (`theme` in the
+configuration, see below). A choice in Settings is stored in the browser
+and wins over it. With **Animations** off, the backdrop is drawn once and
+stays still.
+
 ## 3. Configuration
 
 All options can be set in a JSON file (`-config`), as `ARCADE_*`
@@ -184,6 +207,7 @@ effective one.
 | `scores.pollInterval` | | `60s` | how often the hall of fame reads the games' score tables |
 | `scores.keepPerGame` | | `50` | entries kept per game |
 | `sandbox.*` | `-no-sandbox` | all on | see [SECURITY.md](SECURITY.md) |
+| `theme` | `-theme` / `ARCADE_THEME` | `original` | default look for players who did not pick one: `original`, `retro70`, `retro80`, `retro90`, `arcade1`, `arcade2`, `steampunk1`, `steampunk2`, `scifi1` or `scifi2` |
 | `logLevel` / `logFormat` | `-log-level` | `info` / `text` | `json` for log shippers |
 
 ### Routing: one origin per game

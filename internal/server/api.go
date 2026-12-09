@@ -46,6 +46,8 @@ func (s *Server) handleConfig(w http.ResponseWriter, r *http.Request) {
 		"chatMaxLength":  s.cfg.Chat.MaxLength,
 		"needPassphrase": len(s.passphrase) > 0,
 		"buttons":        config.VirtualButtons,
+		"theme":          s.cfg.Theme,
+		"themes":         config.Themes,
 		"routing":        s.cfg.Routing.Mode,
 		"origin":         s.cfg.LauncherOrigin(r.Host),
 	})

@@ -252,11 +252,12 @@ plenty for this amount of state.
 | `js/views/join.js` | "insert coin" screen |
 | `js/views/games.js` | hero, cover art, game rail |
 | `js/views/fame.js` | podium and per-game tables |
-| `js/views/settings.js` | key binder, presets, pad tester, toggles |
+| `js/views/settings.js` | key binder, presets, pad tester, theme picker, toggles |
 | `js/views/sidebar.js` | online list and chat (also used in game) |
 | `js/views/player.js` | game frame, hold-to-exit ring, game bar, F9 menu, round-over panel |
 | `js/nav.js` | keyboard and gamepad navigation of the menu |
-| `js/bg.js` | the animated synthwave background (canvas) |
+| `js/bg.js` | the animated backgrounds, one scene per theme (canvas) |
+| `js/themes.js` | the list of themes; applies the active one to `<html data-theme>` |
 | `js/sfx.js` | UI sounds synthesized with WebAudio (no audio files) |
 | `js/settings.js` | input and look settings in localStorage |
 
@@ -268,6 +269,14 @@ is Inter. Both are bundled variable fonts under the OFL, so nothing is
 loaded from third parties. Each game's cover art and accent colour drive
 the hero, the rail and the glow. Details:
 
+- ten themes (`css/themes.css`, `js/themes.js`, `js/bg.js`). The original
+  look above is `app.css`; every other theme overrides its colour, font and
+  shape variables under `html[data-theme="..."]` and adds a few rules of its
+  own, and `bg.js` draws a matching scene. All backdrops are procedural
+  canvas drawings and the themes use only the bundled fonts or system
+  fonts, so the CSP stays strict and there are no extra files. The server
+  only knows the theme ids (`config.Themes`, the `theme` default); a test
+  checks that they match the UI;
 - an optional CRT effect (scanlines and vignette);
 - "reduce motion" support (a still background, no transitions);
 - UI sounds that can be switched off;

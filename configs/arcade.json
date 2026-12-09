@@ -5,6 +5,7 @@
   "dataDir": "data/arcade",
   "gamesDir": "games",
   "logLevel": "info",
+  "theme": "original",
   "sandbox": {
     "enabled": true,
     "user": "arcade",

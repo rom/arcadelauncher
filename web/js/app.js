@@ -4,6 +4,7 @@ import { api } from './api.js';
 import { state, set, useStore, toast, gameById } from './store.js';
 import { loadSettings } from './settings.js';
 import { startBackground } from './bg.js';
+import { activeTheme, applyTheme } from './themes.js';
 import { startNav } from './nav.js';
 import { sfx, configureSfx } from './sfx.js';
 import { Join } from './views/join.js';
@@ -139,10 +140,11 @@ function App() {
     bg.current = startBackground(canvas.current, () => {
       const g = state.view === 'games' ? state.games[state.selected] : null;
       return g ? g.color : '#ff4fd8';
-    });
+    }, () => activeTheme(state.settings, state.config).id);
     const stop = startNav(() => state.settings, onButton);
     return stop;
   }, []);
+  useEffect(() => applyTheme(activeTheme(s.settings, s.config)), [s.settings.theme, s.config]);
   useEffect(() => {
     configureSfx(s.settings.sound, s.settings.volume);
     document.documentElement.classList.toggle('crt', !!s.settings.crt);
@@ -151,7 +153,7 @@ function App() {
     if (s.view === 'play') bg.current.pause();
     else if (s.settings.motion) bg.current.resume();
     else bg.current.still();
-  }, [s.view, s.settings, s.selected]);
+  }, [s.view, s.settings, s.selected, s.config]);
 
   const joined = !!s.me;
   return html`
