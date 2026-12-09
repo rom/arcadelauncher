@@ -1,6 +1,6 @@
 # Arcade launcher
 
-One cabinet for eleven browser games, with a shared menu, a shared hall of
+One cabinet for thirteen browser games, with a shared menu, a shared hall of
 fame, chat, a list of who is online, and one set of keyboard and gamepad
 controls for every game. The launcher is a single static Go binary with a
 Preact UI. It starts each game's server, keeps it running, shows it in a
@@ -24,6 +24,8 @@ own sandboxed process in its own browser origin.
 | Star Invaders | [rom/Star_invaders](https://github.com/rom/Star_invaders) |
 | Rivets 'n' Ruin | [rom/rivets_n_ruin](https://github.com/rom/rivets_n_ruin) |
 | Walle the Worm | [rom/walle-the-worm](https://github.com/rom/walle-the-worm) |
+| Minimotors | [rom/minimotors](https://github.com/rom/minimotors) |
+| BZT | [rom/BZT](https://github.com/rom/BZT) |
 
 ## Quick start
 
@@ -41,7 +43,7 @@ make games
 make run
 ```
 
-The first command builds `bin/arcade`. The second clones and builds the eleven
+The first command builds `bin/arcade`. The second clones and builds the thirteen
 games into `./games`. The third starts the launcher. Open
 <http://localhost:8080/>, choose a player name and press **Insert coin**.
 
