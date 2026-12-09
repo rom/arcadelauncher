@@ -312,6 +312,14 @@ input[type=range] { accent-color: var(--pink); width: 100%; }
 .gbar { position: absolute; top: 0; left: 0; right: 0; display: flex; gap: 14px; align-items: center; padding: 10px 14px; padding-top: max(10px, env(safe-area-inset-top));
   background: linear-gradient(180deg, rgb(var(--shade) / .92), rgb(var(--shade) / 0)); transform: translateY(-110%); transition: transform .3s var(--ease); z-index: 3; }
 .gbar.show { transform: none; }
+.gbar .btn.exit { --b: var(--accent); }
+/* always-visible pull tab: brings back the bar with the exit button */
+.gtab { position: absolute; top: 0; left: 50%; transform: translateX(-50%); z-index: 3; cursor: pointer;
+  padding: 1px 12px 3px; padding-top: max(1px, env(safe-area-inset-top)); border: 1px solid var(--line); border-top: 0; border-radius: 0 0 10px 10px;
+  background: rgb(var(--shade) / .72); color: var(--ink); font: 700 9.5px/1.4 var(--display); letter-spacing: .14em; text-transform: uppercase;
+  opacity: .4; backdrop-filter: blur(6px); transition: opacity .2s, transform .25s var(--ease); }
+.gtab:hover, .gtab:focus-visible { opacity: 1; }
+.gtab.hide { transform: translate(-50%, -110%); pointer-events: none; }
 .gtitle { font: 800 13px var(--display); letter-spacing: .14em; text-transform: uppercase; color: color-mix(in srgb, var(--accent) 60%, #fff); }
 .gbar .hint { margin-left: auto; font-size: 12px; color: var(--muted); }
 .fab-exit { position: absolute; right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); width: 42px; height: 42px; border-radius: 50%;

@@ -62,6 +62,9 @@ export function Player({ game, onExit }) {
         case 'menu':
           setMenu((v) => !v);
           break;
+        case 'edge':
+          showBar();
+          break;
         case 'gameover':
           api.played(game.id).catch(() => {});
           {
@@ -115,12 +118,16 @@ export function Player({ game, onExit }) {
     return () => { window.removeEventListener('keydown', down); window.removeEventListener('keyup', up); cancelAnimationFrame(raf); };
   }, [menu]);
 
-  // toolbar auto-hide
+  // toolbar auto-hide (not while the mouse is on it); the bridge reports
+  // the mouse at the top edge of the game ('edge'), which shows it again
+  const [barHover, setBarHover] = useState(false);
+  const [barKick, setBarKick] = useState(0);
+  const showBar = () => { setBar(true); setBarKick((k) => k + 1); };
   useEffect(() => {
-    if (!bar || menu) return;
-    const t = setTimeout(() => setBar(false), 3500);
+    if (!bar || menu || barHover) return;
+    const t = setTimeout(() => setBar(false), 5000);
     return () => clearTimeout(t);
-  }, [bar, menu]);
+  }, [bar, menu, barHover, barKick]);
 
   function fullscreen() {
     const el = document.documentElement;
@@ -130,7 +137,7 @@ export function Player({ game, onExit }) {
 
   const R = 46, C = 2 * Math.PI * R;
   return html`
-    <div class="player" style=${{ '--accent': game.color }} onMouseMove=${(e) => { if (e.clientY < 70) setBar(true); }}>
+    <div class="player" style=${{ '--accent': game.color }} onMouseMove=${(e) => { if (e.clientY < 70) showBar(); }}>
       ${url && html`
         <iframe ref=${frame} src=${url} title=${game.title} class=${phase === 'playing' ? 'on' : ''}
           allow="gamepad; fullscreen; autoplay"
@@ -146,10 +153,12 @@ export function Player({ game, onExit }) {
             : html`<div class="spinner"></div><p class="small">${phase === 'starting' ? 'Powering up the cabinet…' : 'Loading…'}</p>`}
         </div>`}
 
-      <div class=${'gbar' + (bar || menu ? ' show' : '')}>
-        <button class="btn small ghost" onClick=${onExit} title="Back to the arcade (hold Esc)">⏏ Arcade</button>
+      <button class=${'gtab' + (bar || menu ? ' hide' : '')} onClick=${showBar} onMouseEnter=${showBar}
+        aria-label="Show the arcade bar" title="Back to the arcade">▾ Arcade</button>
+      <div class=${'gbar' + (bar || menu ? ' show' : '')} onMouseEnter=${() => setBarHover(true)} onMouseLeave=${() => setBarHover(false)}>
+        <button class="btn small exit" onClick=${onExit} title="Back to the arcade (hold Esc)">⏏ Back to the arcade</button>
         <span class="gtitle">${game.title}</span>
-        <span class="hint">Hold <kbd>Esc</kbd> to exit · <kbd>F9</kbd> menu</span>
+        <span class="hint">Hold <kbd>Esc</kbd> or 🎮 <kbd>Select</kbd>+<kbd>Start</kbd> to exit · <kbd>F9</kbd> menu</span>
         <button class="btn small ghost" onClick=${() => setChat((v) => !v)} title="Chat">💬</button>
         <button class="btn small ghost" onClick=${fullscreen} title="Full screen">⛶</button>
       </div>

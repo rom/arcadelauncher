@@ -142,6 +142,7 @@ when the page is not framed by the launcher.
 | game → launcher | `exitProgress {progress, via}` | Esc or Select+Start is being held. The launcher draws the ring. |
 | game → launcher | `exit` | held long enough: go back to the arcade |
 | game → launcher | `menu` | F9 or the gamepad Home button: open the arcade menu |
+| game → launcher | `edge` | the mouse is at the top edge of the game: show the game bar (the game covers the launcher, so the launcher sees no mouse moves) |
 | game → launcher | `gameover {score, accepted}` | the game submitted a score |
 | launcher → game | `settings` | key remap, gamepad on/off, dead zone, exit hold time |
 | launcher → game | `focus`, `release` | give the game keyboard focus / release all synthetic keys |

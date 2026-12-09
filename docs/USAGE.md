@@ -96,14 +96,20 @@ Keyboard and gamepad work everywhere in the menu:
 
 ### In a game
 
-The game fills the window. A slim bar at the top appears when you move the
-mouse there. It holds the way back, the game title, chat and full screen.
+The game fills the window. A slim bar at the top holds the way back
+(**⏏ Back to the arcade**), the game title, chat and full screen. It shows
+for a few seconds when the game starts and comes back whenever the mouse
+reaches the top edge of the game. A small **▾ Arcade** tab stays at the
+top centre of every game and opens the bar with a click or tap. Every game
+can always be left in these ways:
 
 | Input | Action |
 |-------|--------|
+| **⏏ Back to the arcade** in the top bar (mouse or touch) | back to the arcade |
 | **Hold Esc** (0.9 s by default) | back to the arcade. A ring fills while you hold, so a short Esc still reaches the game (pause, close dialog). |
 | **Select + Start** on a gamepad (hold) | back to the arcade |
 | **F9** or the gamepad **Home** button | arcade menu: resume, chat, full screen, exit |
+| the round **⏏** button (touch screens, bottom right) | back to the arcade |
 
 <p align="center">
   <img src="images/arcade-menu.webp" alt="The arcade menu over a game: resume, open chat, full screen, exit" width="640">
