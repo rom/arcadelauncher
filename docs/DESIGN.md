@@ -1,6 +1,6 @@
 # Arcade: design
 
-This document describes how the Arcade turns ten independent browser games
+This document describes how the Arcade turns eleven independent browser games
 into one cabinet with a shared menu, chat, hall of fame and input settings,
 without changing the games. Usage is in [USAGE.md](USAGE.md). Hardening is
 in [SECURITY.md](SECURITY.md).
@@ -33,7 +33,7 @@ in [SECURITY.md](SECURITY.md).
    │   └─ <iframe src=origin B>  ◄── postMessage ──►  bridge.js│
    │                                  game client (origin B)   │
    └───────────┬────────────────────────────┬──────────────────┘
-               │ :8080                      │ :8081..8090  (or <id>.domain)
+               │ :8080                      │ :8081..8091  (or <id>.domain)
    ┌───────────▼────────────────────────────▼──────────────────┐
    │ arcade (one Go process)                                   │
    │  server ── hub (sessions, presence, chat, SSE)            │
@@ -45,12 +45,12 @@ in [SECURITY.md](SECURITY.md).
    └────┬──────────────────────────────────────────────────────┘
         │ fork+exec "arcade __sandbox-exec" (Landlock, seccomp, rlimits)
         ▼            exec
-   game servers on 127.0.0.1:19100..19109, each with its own data directory
+   game servers on 127.0.0.1:19100..19110, each with its own data directory
 ```
 
 The packages, all under `internal/`, form a reusable engine layer.
 None of them knows about a particular game: the catalog in
-`configs/arcade.json` is the only place where the ten games are described.
+`configs/arcade.json` is the only place where the eleven games are described.
 
 | Package | Responsibility |
 |---------|----------------|
