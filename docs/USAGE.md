@@ -1,6 +1,6 @@
 # Arcade: usage
 
-The Arcade puts ten browser games in one cabinet. You get one menu, one
+The Arcade puts eleven browser games in one cabinet. You get one menu, one
 player name, one chat, one hall of fame and one set of controls for all of
 them. The launcher is a single Go binary. It starts every game server,
 keeps it running, shows it in a frame and takes over again when you leave
@@ -25,6 +25,7 @@ See also [DESIGN.md](DESIGN.md) (how it works) and
 | Star Defender | Shooter | [rom/Star_Defender](https://github.com/rom/Star_Defender) |
 | Star Invaders | Shooter | [rom/Star_invaders](https://github.com/rom/Star_invaders) |
 | Rivets 'n' Ruin | Shooter | [rom/rivets_n_ruin](https://github.com/rom/rivets_n_ruin) |
+| Walle the Worm | Snake | [rom/walle-the-worm](https://github.com/rom/walle-the-worm) |
 
 ---
 
@@ -52,7 +53,7 @@ make run
 ```
 
 - `make build` builds `bin/arcade`.
-- `make games` clones and builds the ten games into `./games`.
+- `make games` clones and builds the eleven games into `./games`.
 - `make run` starts the launcher on <http://127.0.0.1:8080>. Use
   `make run PORT=9000` for another port; the games then use 9001–9010.
 
