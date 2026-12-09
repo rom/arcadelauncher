@@ -1,6 +1,6 @@
 # Arcade: usage
 
-The Arcade puts thirteen browser games in one cabinet. You get one menu, one
+The Arcade puts fourteen browser games in one cabinet. You get one menu, one
 player name, one chat, one hall of fame and one set of controls for all of
 them. The launcher is a single Go binary. It starts every game server,
 keeps it running, shows it in a frame and takes over again when you leave
@@ -28,6 +28,7 @@ See also [DESIGN.md](DESIGN.md) (how it works) and
 | Walle the Worm | Snake | [rom/walle-the-worm](https://github.com/rom/walle-the-worm) |
 | Minimotors | Racing | [rom/minimotors](https://github.com/rom/minimotors) |
 | BZT | 3D shooter | [rom/BZT](https://github.com/rom/BZT) |
+| Noxxaz | Shooter | [rom/Noxxaz](https://github.com/rom/Noxxaz) |
 
 ---
 
@@ -55,7 +56,7 @@ make run
 ```
 
 - `make build` builds `bin/arcade`.
-- `make games` clones and builds the thirteen games into `./games`.
+- `make games` clones and builds the fourteen games into `./games`.
 - `make run` starts the launcher on <http://127.0.0.1:8080>. Use
   `make run PORT=9000` for another port; the games then use 9001–9010.
 
@@ -96,14 +97,20 @@ Keyboard and gamepad work everywhere in the menu:
 
 ### In a game
 
-The game fills the window. A slim bar at the top appears when you move the
-mouse there. It holds the way back, the game title, chat and full screen.
+The game fills the window. A slim bar at the top holds the way back
+(**⏏ Back to the arcade**), the game title, chat and full screen. It shows
+for a few seconds when the game starts and comes back whenever the mouse
+reaches the top edge of the game. A small **▾ Arcade** tab stays at the
+top centre of every game and opens the bar with a click or tap. Every game
+can always be left in these ways:
 
 | Input | Action |
 |-------|--------|
+| **⏏ Back to the arcade** in the top bar (mouse or touch) | back to the arcade |
 | **Hold Esc** (0.9 s by default) | back to the arcade. A ring fills while you hold, so a short Esc still reaches the game (pause, close dialog). |
 | **Select + Start** on a gamepad (hold) | back to the arcade |
 | **F9** or the gamepad **Home** button | arcade menu: resume, chat, full screen, exit |
+| the round **⏏** button (touch screens, bottom right) | back to the arcade |
 
 <p align="center">
   <img src="images/arcade-menu.webp" alt="The arcade menu over a game: resume, open chat, full screen, exit" width="640">
@@ -160,11 +167,20 @@ and the animated backdrop. The games themselves keep their own look.
 | Steampunk #2 | verdigris and copper; airships over a smoky city at dusk |
 | Sci-fi #1 | holographic HUD rings and a hex grid; chamfered cyan frames |
 | Sci-fi #2 | an orbital station window above a ringed planet; orange on gunmetal |
+| Sci-fi #3 | a hyperspace jump through a violet star tunnel; frosted glass panels |
+| Cyberpunk #1 | a rainy neon megacity with holo ads and flying cars; yellow and hot pink, cut corners |
+| Cyberpunk #2 | a wireframe data city in cyberspace; teal and magenta terminal panels in monospace |
+| Circuit board #1 | a green board with copper traces, chips and signal pulses; gold pads |
+| Circuit board #2 | a matte black board with gold traces and an RGB light strip; panels as chips |
 
 **Arcade default** follows the operator's choice (`theme` in the
 configuration, see below). A choice in Settings is stored in the browser
 and wins over it. With **Animations** off, the backdrop is drawn once and
 stays still.
+
+Every theme works on phones (upright or sideways), tablets, desktops and
+large screens. On a 4K TV the interface is scaled up to stay readable from
+the sofa; the backdrop and the games keep their full resolution.
 
 ## 3. Configuration
 
@@ -207,7 +223,7 @@ effective one.
 | `scores.pollInterval` | | `60s` | how often the hall of fame reads the games' score tables |
 | `scores.keepPerGame` | | `50` | entries kept per game |
 | `sandbox.*` | `-no-sandbox` | all on | see [SECURITY.md](SECURITY.md) |
-| `theme` | `-theme` / `ARCADE_THEME` | `original` | default look for players who did not pick one: `original`, `retro70`, `retro80`, `retro90`, `arcade1`, `arcade2`, `steampunk1`, `steampunk2`, `scifi1` or `scifi2` |
+| `theme` | `-theme` / `ARCADE_THEME` | `original` | default look for players who did not pick one: `original`, `retro70`, `retro80`, `retro90`, `arcade1`, `arcade2`, `steampunk1`, `steampunk2`, `scifi1`, `scifi2`, `scifi3`, `cyberpunk1`, `cyberpunk2`, `pcb1` or `pcb2` |
 | `logLevel` / `logFormat` | `-log-level` | `info` / `text` | `json` for log shippers |
 
 ### Routing: one origin per game

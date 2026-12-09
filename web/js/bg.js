@@ -820,4 +820,355 @@ const SCENES = {
       },
     };
   },
+  // Hyperspace: star streaks rushing out of a violet core, tunnel rings.
+  scifi3() {
+    const r = rng(3301);
+    const st = Array.from({ length: 380 }, () => ({ a: r() * Math.PI * 2, z: r(), s: 0.5 + r() * 0.7, c: r() }));
+    return {
+      draw(c, w, h, t, accent) {
+        const cx = w * 0.5 + Math.sin(t * 0.13) * w * 0.03, cy = h * 0.46 + Math.cos(t * 0.11) * h * 0.03;
+        const M = Math.hypot(w, h) * 0.62;
+        c.fillStyle = '#04030c';
+        c.fillRect(0, 0, w, h);
+        const g = c.createRadialGradient(cx, cy, 0, cx, cy, M * 0.55);
+        g.addColorStop(0, 'rgba(190,180,255,.55)');
+        g.addColorStop(0.08, 'rgba(140,123,255,.3)');
+        g.addColorStop(0.45, 'rgba(50,30,120,.12)');
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        c.fillStyle = g;
+        c.fillRect(0, 0, w, h);
+        // tunnel rings
+        for (let i = 0; i < 7; i++) {
+          const k = (t * 0.12 + i / 7) % 1, R = k * k * M;
+          c.strokeStyle = hexA(accent, (1 - k) * k * 0.5);
+          c.lineWidth = 1 + k * 3;
+          c.beginPath(); c.ellipse(cx, cy, R, R * 0.62, 0, 0, 7); c.stroke();
+        }
+        c.lineCap = 'round';
+        for (const s of st) {
+          const z = (s.z + t * 0.07 * s.s) % 1;
+          const d0 = z * z * z * M, z1 = Math.min(1, z + 0.05 * s.s), d1 = z1 * z1 * z1 * M;
+          const ca = Math.cos(s.a), sa = Math.sin(s.a) * 0.75;
+          c.strokeStyle = s.c < 0.75 ? `rgba(225,228,255,${z * 0.95})` : s.c < 0.9 ? hexA(accent, z) : `rgba(127,231,255,${z})`;
+          c.lineWidth = 0.4 + z * 2.2;
+          c.beginPath(); c.moveTo(cx + ca * d0, cy + sa * d0); c.lineTo(cx + ca * d1, cy + sa * d1); c.stroke();
+        }
+        vignette(c, w, h, 0.55);
+      },
+    };
+  },
+
+  // Rainy neon megacity: three layers of towers, holo ads, flying cars.
+  cyberpunk1() {
+    let off = null, ow = 0, oh = 0;
+    const r = rng(7701);
+    const rain = Array.from({ length: 260 }, () => ({ x: r(), y: r(), s: 0.6 + r() * 0.8 }));
+    const cars = Array.from({ length: 7 }, () => ({ y: 0.18 + r() * 0.4, s: (r() < 0.5 ? -1 : 1) * (0.03 + r() * 0.05), p: r(), c: r() < 0.5 ? '#ff2a6d' : '#05d9e8' }));
+    const signs = [];
+    function build(w, h) {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      off = document.createElement('canvas');
+      off.width = Math.round(w * dpr); off.height = Math.round(h * dpr);
+      const o = off.getContext('2d');
+      o.scale(dpr, dpr);
+      const rr = rng(9102);
+      signs.length = 0;
+      const layers = [
+        { col: '#1a0c2e', win: 'rgba(255,120,200,.25)', min: 0.35, max: 0.75, bw: 0.05 },
+        { col: '#10071d', win: 'rgba(5,217,232,.35)', min: 0.25, max: 0.62, bw: 0.07 },
+        { col: '#07030d', win: 'rgba(252,238,10,.45)', min: 0.15, max: 0.5, bw: 0.1 },
+      ];
+      layers.forEach((L, li) => {
+        let x = -rr() * 40;
+        while (x < w) {
+          const bw = (L.bw * (0.6 + rr() * 0.8)) * Math.max(w, 900);
+          const bh = h * (L.min + rr() * (L.max - L.min));
+          const top = h - bh;
+          o.fillStyle = L.col;
+          o.fillRect(x, top, bw, bh);
+          if (rr() < 0.4) o.fillRect(x + bw * 0.4, top - h * 0.05, 3, h * 0.05); // antenna
+          const cw = 3 + li * 1.5, gap = 6 + li * 3;
+          o.fillStyle = L.win;
+          for (let y = top + 10; y < h; y += gap) {
+            for (let wx = x + 6; wx < x + bw - cw - 4; wx += gap) if (rr() < 0.32) o.fillRect(wx, y, cw, cw * 0.7);
+          }
+          if (li === 2 && rr() < 0.55) signs.push({ x: x + bw * (0.15 + rr() * 0.6), y: top + bh * (0.08 + rr() * 0.3), hgt: bh * (0.15 + rr() * 0.2), c: ['#ff2a6d', '#05d9e8', '#fcee0a', '#b967ff'][Math.floor(rr() * 4)], f: rr() * 10 });
+          x += bw + rr() * 14;
+        }
+        // haze between layers
+        o.fillStyle = vgrad(o, h * 0.3, h, [[0, 'rgba(255,42,109,0)'], [1, `rgba(255,42,109,${0.1 - li * 0.03})`]]);
+        o.fillRect(0, 0, w, h);
+      });
+      ow = w; oh = h;
+    }
+    return {
+      draw(c, w, h, t, accent) {
+        if (!off || ow !== w || oh !== h) build(w, h);
+        c.fillStyle = vgrad(c, 0, h, [[0, '#07020f'], [0.55, '#2a0a3a'], [1, '#4a0f3c']]);
+        c.fillRect(0, 0, w, h);
+        // giant holo billboard in the sky
+        const bx = w * 0.66, by = h * 0.1, bW = Math.min(w * 0.22, 420), bH = bW * 0.56;
+        const glitch = Math.sin(t * 7) > 0.97 ? (Math.random() - 0.5) * 18 : 0;
+        c.globalAlpha = 0.5 + Math.sin(t * 2) * 0.05;
+        c.fillStyle = vgrad(c, by, by + bH, [[0, hexA(accent, 0.55)], [1, 'rgba(5,217,232,.35)']]);
+        c.fillRect(bx + glitch, by, bW, bH);
+        c.fillStyle = 'rgba(0,0,0,.25)';
+        for (let y = by; y < by + bH; y += 4) c.fillRect(bx + glitch, y, bW, 1.5);
+        c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = 2;
+        c.beginPath(); c.arc(bx + bW * 0.3 + glitch, by + bH * 0.5, bH * 0.28, 0, 7); c.stroke();
+        c.fillStyle = 'rgba(255,255,255,.55)';
+        for (let i = 0; i < 3; i++) c.fillRect(bx + bW * 0.55 + glitch, by + bH * (0.3 + i * 0.16), bW * (0.35 - i * 0.08), bH * 0.07);
+        c.globalAlpha = 1;
+        c.drawImage(off, 0, 0, w, h);
+        // neon signs on the near towers
+        for (const s of signs) {
+          const on = Math.sin(t * 3 + s.f) > -0.85 || Math.sin(t * 17 + s.f) > 0;
+          c.fillStyle = on ? s.c : 'rgba(80,40,80,.6)';
+          c.shadowColor = s.c; c.shadowBlur = on ? 16 : 0;
+          c.fillRect(s.x, s.y, 7, s.hgt);
+        }
+        c.shadowBlur = 0;
+        // flying cars
+        for (const k of cars) {
+          const x = (((k.p + t * k.s) % 1) + 1) % 1 * (w + 80) - 40, y = k.y * h;
+          c.fillStyle = '#0b0614'; c.fillRect(x - 12, y - 3, 24, 6);
+          c.fillStyle = k.c; c.shadowColor = k.c; c.shadowBlur = 10;
+          c.fillRect(k.s > 0 ? x + 10 : x - 14, y - 1, 4, 2);
+          c.shadowBlur = 0;
+        }
+        // rain
+        c.strokeStyle = 'rgba(180,200,255,.22)'; c.lineWidth = 1;
+        c.beginPath();
+        for (const d of rain) {
+          const y = ((d.y + t * 0.9 * d.s) % 1) * h, x = d.x * w - y * 0.08;
+          c.moveTo(x, y); c.lineTo(x - 2, y + 14 * d.s);
+        }
+        c.stroke();
+        vignette(c, w, h, 0.5);
+      },
+    };
+  },
+
+  // Cyberspace: an isometric wireframe data city with packets on the wires.
+  cyberpunk2() {
+    let off = null, ow = 0, oh = 0, lanes = [], tile = 40, ox = 0, oy = 0;
+    const iso = (i, j) => [ox + (i - j) * tile, oy + (i + j) * tile * 0.5];
+    const r = rng(4242);
+    const glyphCols = Array.from({ length: 22 }, () => ({ x: r(), sp: 0.04 + r() * 0.08, p: r(), n: 6 + Math.floor(r() * 10) }));
+    function build(w, h) {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      off = document.createElement('canvas');
+      off.width = Math.round(w * dpr); off.height = Math.round(h * dpr);
+      const o = off.getContext('2d');
+      o.scale(dpr, dpr);
+      tile = Math.max(28, Math.min(w, h) / 16);
+      ox = w / 2; oy = h * 0.32;
+      const N = Math.ceil(Math.max(w, h) / tile) + 2;
+      o.lineWidth = 1;
+      o.strokeStyle = 'rgba(0,240,200,.12)';
+      o.beginPath();
+      for (let k = -N; k <= N; k++) {
+        let [a, b] = iso(k, -N), [c2, d] = iso(k, N);
+        o.moveTo(a, b); o.lineTo(c2, d);
+        [a, b] = iso(-N, k); [c2, d] = iso(N, k);
+        o.moveTo(a, b); o.lineTo(c2, d);
+      }
+      o.stroke();
+      const rr = rng(5151), towers = [];
+      for (let i = -N; i < N; i += 2) for (let j = -N; j < N; j += 2) {
+        if (rr() < 0.28) towers.push({ i, j, hgt: tile * (0.5 + rr() * rr() * 6) });
+      }
+      towers.sort((a, b) => a.i + a.j - (b.i + b.j));
+      for (const tw of towers) {
+        const p = [iso(tw.i, tw.j), iso(tw.i + 1, tw.j), iso(tw.i + 1, tw.j + 1), iso(tw.i, tw.j + 1)];
+        if (p[2][1] < 0 || p[0][1] - tw.hgt > h || p[1][0] < 0 || p[3][0] > w) continue;
+        const top = p.map(([x, y]) => [x, y - tw.hgt]);
+        o.fillStyle = 'rgba(0,30,26,.85)';
+        o.beginPath(); o.moveTo(...p[1]); o.lineTo(...p[2]); o.lineTo(...p[3]); o.lineTo(...top[3]); o.lineTo(...top[0]); o.lineTo(...top[1]); o.closePath(); o.fill();
+        o.strokeStyle = 'rgba(0,240,200,.55)';
+        o.beginPath();
+        top.forEach(([x, y], k) => (k ? o.lineTo(x, y) : o.moveTo(x, y))); o.closePath();
+        for (const k of [1, 2, 3]) { o.moveTo(...p[k]); o.lineTo(...top[k]); }
+        o.moveTo(...p[1]); o.lineTo(...p[2]); o.lineTo(...p[3]);
+        o.stroke();
+        o.strokeStyle = 'rgba(0,240,200,.14)';
+        o.beginPath();
+        for (let y = tile * 0.4; y < tw.hgt; y += tile * 0.4) { o.moveTo(p[1][0], p[1][1] - y); o.lineTo(p[2][0], p[2][1] - y); o.lineTo(p[3][0], p[3][1] - y); }
+        o.stroke();
+      }
+      lanes = Array.from({ length: 26 }, () => ({ k: Math.floor((rr() - 0.5) * N), dir: rr() < 0.5, sp: 2 + rr() * 5, p: rr() * N * 2, c: rr() < 0.6 ? '#ff3cac' : '#f5ff6a' }));
+      ow = w; oh = h;
+    }
+    return {
+      draw(c, w, h, t, accent) {
+        if (!off || ow !== w || oh !== h) build(w, h);
+        c.fillStyle = vgrad(c, 0, h, [[0, '#010806'], [1, '#02140f']]);
+        c.fillRect(0, 0, w, h);
+        // falling hex glyphs, far behind
+        c.font = `${Math.round(tile * 0.32)}px ui-monospace, Menlo, Consolas, monospace`;
+        for (const g of glyphCols) {
+          const x = g.x * w, head = ((g.p + t * g.sp) % 1.3) * h;
+          for (let k = 0; k < g.n; k++) {
+            const y = head - k * tile * 0.4;
+            if (y < 0 || y > h) continue;
+            c.fillStyle = k ? `rgba(0,240,200,${0.18 * (1 - k / g.n)})` : 'rgba(200,255,240,.45)';
+            c.fillText('0123456789ABCDEF'[(Math.floor(t * 4) + k * 7 + Math.floor(g.x * 99)) % 16], x, y);
+          }
+        }
+        c.drawImage(off, 0, 0, w, h);
+        // packets running along the grid lines
+        const N = Math.ceil(Math.max(w, h) / tile) + 2;
+        for (const L of lanes) {
+          const s = ((L.p + t * L.sp) % (N * 2)) - N;
+          const [x, y] = L.dir ? iso(s, L.k) : iso(L.k, s);
+          c.fillStyle = L.c; c.shadowColor = L.c; c.shadowBlur = 12;
+          c.fillRect(x - 2.5, y - 2.5, 5, 5);
+        }
+        c.shadowBlur = 0;
+        // a scan band sweeping down
+        const sy = ((t * 0.08) % 1.2) * h;
+        c.fillStyle = vgrad(c, sy - 60, sy, [[0, 'rgba(0,240,200,0)'], [1, hexA(accent, 0.12)]]);
+        c.fillRect(0, sy - 60, w, 60);
+        vignette(c, w, h, 0.6);
+      },
+    };
+  },
+
+  // Green circuit board: traces under the solder mask, chips, signal pulses.
+  pcb1() {
+    return pcbScene(1101, {
+      board: ['#0b4d28', '#06381c'], trace: 'rgba(80,190,110,.55)', pad: '#d9b45a', silk: 'rgba(240,255,240,.75)',
+      chip: '#14161a', pin: '#c9ccd2', pulse: () => '#fff2b0', leds: ['#ff3b3b', '#3bff7a', '#ffd23b'],
+    });
+  },
+
+  // Matte black board: gold traces, a big processor and an RGB light strip.
+  pcb2() {
+    return pcbScene(2202, {
+      board: ['#111113', '#060607'], trace: 'rgba(212,166,74,.5)', pad: '#e8c46c', silk: 'rgba(200,196,186,.55)',
+      chip: '#1d1d21', pin: '#b89a5a', pulse: (t, i) => `hsl(${(t * 40 + i * 37) % 360} 100% 65%)`, leds: null, rgb: true,
+    });
+  },
 };
+
+// A circuit board, drawn once per size into an offscreen canvas; signal
+// pulses, LEDs and (for pcb2) an RGB strip are animated on top of it.
+function pcbScene(seed, P) {
+  let off = null, ow = 0, oh = 0, g = 16, traces = [], leds = [];
+  const snap = (v) => Math.round(v / g) * g;
+  const DIRS = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
+  function build(w, h) {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    off = document.createElement('canvas');
+    off.width = Math.round(w * dpr); off.height = Math.round(h * dpr);
+    const o = off.getContext('2d');
+    o.scale(dpr, dpr);
+    g = Math.max(14, Math.min(w, h) / 42);
+    const rr = rng(seed);
+    o.fillStyle = vgrad(o, 0, h, [[0, P.board[0]], [1, P.board[1]]]);
+    o.fillRect(0, 0, w, h);
+    // traces, in bundles of parallel lines with 45 degree bends
+    traces = [];
+    const bundles = Math.round((w * h) / (g * g * 70));
+    for (let b = 0; b < bundles; b++) {
+      const d0 = Math.floor(rr() * 4) * 2, perp = [-DIRS[d0][1], DIRS[d0][0]];
+      const sx = snap(rr() * w), sy = snap(rr() * h), n = 1 + Math.floor(rr() * 4);
+      const segs = [];
+      let d = d0;
+      for (let k = 0, m = 2 + Math.floor(rr() * 3); k < m; k++) {
+        segs.push([d, 2 + Math.floor(rr() * 9)]);
+        d = (d + (rr() < 0.5 ? 1 : 7)) % 8;
+      }
+      for (let k = 0; k < n; k++) {
+        let x = sx + perp[0] * k * g * 0.6, y = sy + perp[1] * k * g * 0.6;
+        const pts = [[x, y]];
+        for (const [dd, len] of segs) { x += DIRS[dd][0] * len * g; y += DIRS[dd][1] * len * g; pts.push([x, y]); }
+        const cum = [0];
+        for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+        traces.push({ pts, cum, len: cum[cum.length - 1], ph: rr(), sp: 0.6 + rr() * 0.8 });
+      }
+    }
+    o.lineJoin = 'round'; o.lineCap = 'round';
+    o.strokeStyle = P.trace; o.lineWidth = Math.max(1.5, g * 0.16);
+    o.beginPath();
+    for (const tr of traces) tr.pts.forEach(([x, y], i) => (i ? o.lineTo(x, y) : o.moveTo(x, y)));
+    o.stroke();
+    for (const tr of traces) {
+      for (const [x, y] of [tr.pts[0], tr.pts[tr.pts.length - 1]]) {
+        o.fillStyle = P.pad; o.beginPath(); o.arc(x, y, g * 0.24, 0, 7); o.fill();
+        o.fillStyle = P.board[1]; o.beginPath(); o.arc(x, y, g * 0.1, 0, 7); o.fill();
+      }
+    }
+    // small parts: resistors and capacitors
+    o.font = `600 ${Math.round(g * 0.42)}px ui-monospace, Menlo, Consolas, monospace`;
+    for (let k = 0, n = Math.round(bundles * 0.8); k < n; k++) {
+      const x = snap(rr() * w), y = snap(rr() * h), vert = rr() < 0.5, L = g * 1.2, T = g * 0.55;
+      o.save(); o.translate(x, y); if (vert) o.rotate(Math.PI / 2);
+      o.fillStyle = P.pad; o.fillRect(-L / 2, -T / 2, T * 0.6, T); o.fillRect(L / 2 - T * 0.6, -T / 2, T * 0.6, T);
+      o.fillStyle = rr() < 0.5 ? '#1b1b1b' : '#b08a5a'; o.fillRect(-L / 2 + T * 0.6, -T / 2 + 1, L - T * 1.2, T - 2);
+      o.restore();
+      o.fillStyle = P.silk; o.fillText((rr() < 0.5 ? 'R' : 'C') + (1 + Math.floor(rr() * 64)), x + g * 0.8, y - g * 0.4);
+    }
+    // chips
+    const chips = Math.max(3, Math.round((w * h) / (g * g * 300)));
+    for (let k = 0; k < chips; k++) {
+      const big = P.rgb && k === 0;
+      const cw = big ? g * 9 : g * (3 + Math.floor(rr() * 5)), ch = big ? g * 9 : g * (2 + Math.floor(rr() * 4));
+      const x = big ? snap(w * 0.78 - cw / 2) : snap(rr() * (w - cw)), y = big ? snap(h * 0.62 - ch / 2) : snap(rr() * (h - ch));
+      o.fillStyle = P.pin;
+      for (let px = x + g * 0.4; px < x + cw - g * 0.3; px += g * 0.5) { o.fillRect(px, y - g * 0.3, g * 0.22, g * 0.3); o.fillRect(px, y + ch, g * 0.22, g * 0.3); }
+      if (big) for (let py = y + g * 0.4; py < y + ch - g * 0.3; py += g * 0.5) { o.fillRect(x - g * 0.3, py, g * 0.3, g * 0.22); o.fillRect(x + cw, py, g * 0.3, g * 0.22); }
+      o.shadowColor = 'rgba(0,0,0,.6)'; o.shadowBlur = g * 0.6; o.shadowOffsetY = g * 0.15;
+      o.fillStyle = P.chip; o.fillRect(x, y, cw, ch);
+      o.shadowBlur = 0; o.shadowOffsetY = 0;
+      if (big) {
+        o.fillStyle = vgrad(o, y + g * 1.5, y + ch - g * 1.5, [[0, '#9a9aa2'], [1, '#55555c']]);
+        o.fillRect(x + g * 1.5, y + g * 1.5, cw - g * 3, ch - g * 3);
+      }
+      o.fillStyle = 'rgba(255,255,255,.18)'; o.beginPath(); o.arc(x + g * 0.5, y + g * 0.5, g * 0.15, 0, 7); o.fill();
+      o.fillStyle = P.silk; o.fillText('U' + (k + 1), x, y - g * 0.55);
+    }
+    // mounting holes in the corners
+    for (const [x, y] of [[g * 1.5, g * 1.5], [w - g * 1.5, g * 1.5], [g * 1.5, h - g * 1.5], [w - g * 1.5, h - g * 1.5]]) {
+      o.fillStyle = P.pad; o.beginPath(); o.arc(x, y, g * 0.7, 0, 7); o.fill();
+      o.fillStyle = '#000'; o.beginPath(); o.arc(x, y, g * 0.42, 0, 7); o.fill();
+    }
+    leds = P.leds ? Array.from({ length: 8 }, () => ({ x: snap(rr() * w), y: snap(rr() * h), c: P.leds[Math.floor(rr() * P.leds.length)], f: 0.5 + rr() * 2, p: rr() * 7 })) : [];
+    ow = w; oh = h;
+  }
+  function at(tr, d) {
+    let i = 1;
+    while (i < tr.cum.length - 1 && tr.cum[i] < d) i++;
+    const [x0, y0] = tr.pts[i - 1], [x1, y1] = tr.pts[i], k = (d - tr.cum[i - 1]) / (tr.cum[i] - tr.cum[i - 1] || 1);
+    return [x0 + (x1 - x0) * k, y0 + (y1 - y0) * k];
+  }
+  return {
+    draw(c, w, h, t) {
+      if (!off || ow !== w || oh !== h) build(w, h);
+      c.drawImage(off, 0, 0, w, h);
+      c.shadowBlur = 10;
+      for (let i = 0; i < traces.length; i += 2) {
+        const tr = traces[i], d = ((t * g * 4 * tr.sp + tr.ph * tr.len * 2) % (tr.len * 2));
+        if (d > tr.len) continue;
+        const [x, y] = at(tr, d), col = P.pulse(t, i);
+        c.fillStyle = col; c.shadowColor = col;
+        c.beginPath(); c.arc(x, y, Math.max(2, g * 0.16), 0, 7); c.fill();
+      }
+      for (const l of leds) {
+        const on = Math.sin(t * l.f + l.p) > 0;
+        c.fillStyle = on ? l.c : '#2a2a2a'; c.shadowColor = l.c; c.shadowBlur = on ? 14 : 0;
+        c.fillRect(l.x - g * 0.3, l.y - g * 0.2, g * 0.6, g * 0.4);
+      }
+      if (P.rgb) {
+        const y = h - g * 1.1;
+        for (let x = g * 3, i = 0; x < w - g * 3; x += g * 1.3, i++) {
+          const col = `hsl(${(i * 12 + t * 60) % 360} 100% 60%)`;
+          c.fillStyle = col; c.shadowColor = col; c.shadowBlur = 16;
+          c.fillRect(x, y, g * 0.6, g * 0.4);
+        }
+      }
+      c.shadowBlur = 0;
+      vignette(c, w, h, 0.5);
+    },
+  };
+}

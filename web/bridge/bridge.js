@@ -5,7 +5,8 @@
 //
 // It connects a game that knows nothing about the arcade to the launcher:
 //   * hold Escape (or Select+Start on a gamepad) to leave the game,
-//     F9 / gamepad Home opens the arcade menu,
+//     F9 / gamepad Home opens the arcade menu, and the mouse at the top
+//     edge of the game brings back the launcher's bar with its exit button,
 //   * a finished round (score submitted to the game's API) is reported so
 //     the launcher can take over,
 //   * the arcade's shared input settings: keyboard remapping and gamepad
@@ -132,6 +133,22 @@ function onKey(e) {
 window.addEventListener('keydown', onKey, true);
 window.addEventListener('keyup', onKey, true);
 window.addEventListener('blur', function () { releaseAll(); if (escDown) { escDown = 0; holdCancel('keyboard'); } });
+
+// --- mouse at the top edge: show the launcher's bar -------------------------
+// The game covers the whole launcher, so the launcher sees no mouse moves.
+
+var edgeAt = 0;
+function onPointer(e) {
+  if (e.clientY > 48) return;
+  var now = Date.now();
+  if (now - edgeAt < 400) return;
+  edgeAt = now;
+  post({ type: 'edge' });
+}
+if (framed) {
+  window.addEventListener('mousemove', onPointer, { capture: true, passive: true });
+  window.addEventListener('pointerdown', onPointer, { capture: true, passive: true });
+}
 
 // --- gamepad ----------------------------------------------------------------
 

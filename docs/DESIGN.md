@@ -1,6 +1,6 @@
 # Arcade: design
 
-This document describes how the Arcade turns thirteen independent browser games
+This document describes how the Arcade turns fourteen independent browser games
 into one cabinet with a shared menu, chat, hall of fame and input settings,
 without changing the games. Usage is in [USAGE.md](USAGE.md). Hardening is
 in [SECURITY.md](SECURITY.md).
@@ -33,7 +33,7 @@ in [SECURITY.md](SECURITY.md).
    │   └─ <iframe src=origin B>  ◄── postMessage ──►  bridge.js│
    │                                  game client (origin B)   │
    └───────────┬────────────────────────────┬──────────────────┘
-               │ :8080                      │ :8081..8093  (or <id>.domain)
+               │ :8080                      │ :8081..8094  (or <id>.domain)
    ┌───────────▼────────────────────────────▼──────────────────┐
    │ arcade (one Go process)                                   │
    │  server ── hub (sessions, presence, chat, SSE)            │
@@ -45,12 +45,12 @@ in [SECURITY.md](SECURITY.md).
    └────┬──────────────────────────────────────────────────────┘
         │ fork+exec "arcade __sandbox-exec" (Landlock, seccomp, rlimits)
         ▼            exec
-   game servers on 127.0.0.1:19100..19112, each with its own data directory
+   game servers on 127.0.0.1:19100..19113, each with its own data directory
 ```
 
 The packages, all under `internal/`, form a reusable engine layer.
 None of them knows about a particular game: the catalog in
-`configs/arcade.json` is the only place where the thirteen games are described.
+`configs/arcade.json` is the only place where the fourteen games are described.
 
 | Package | Responsibility |
 |---------|----------------|
@@ -142,6 +142,7 @@ when the page is not framed by the launcher.
 | game → launcher | `exitProgress {progress, via}` | Esc or Select+Start is being held. The launcher draws the ring. |
 | game → launcher | `exit` | held long enough: go back to the arcade |
 | game → launcher | `menu` | F9 or the gamepad Home button: open the arcade menu |
+| game → launcher | `edge` | the mouse is at the top edge of the game: show the game bar (the game covers the launcher, so the launcher sees no mouse moves) |
 | game → launcher | `gameover {score, accepted}` | the game submitted a score |
 | launcher → game | `settings` | key remap, gamepad on/off, dead zone, exit hold time |
 | launcher → game | `focus`, `release` | give the game keyboard focus / release all synthetic keys |
@@ -269,7 +270,7 @@ is Inter. Both are bundled variable fonts under the OFL, so nothing is
 loaded from third parties. Each game's cover art and accent colour drive
 the hero, the rail and the glow. Details:
 
-- ten themes (`css/themes.css`, `js/themes.js`, `js/bg.js`). The original
+- fifteen themes (`css/themes.css`, `js/themes.js`, `js/bg.js`). The original
   look above is `app.css`; every other theme overrides its colour, font and
   shape variables under `html[data-theme="..."]` and adds a few rules of its
   own, and `bg.js` draws a matching scene. All backdrops are procedural
@@ -277,6 +278,11 @@ the hero, the rail and the glow. Details:
   fonts, so the CSP stays strict and there are no extra files. The server
   only knows the theme ids (`config.Themes`, the `theme` default); a test
   checks that they match the UI;
+- responsive layout: phones (portrait and landscape), tablets, desktops and
+  4K TVs. Below 900px the sidebar becomes a drawer; low landscape screens get
+  a compact layout; from 2200px wide the interface is scaled up with CSS
+  `zoom` (up to 2x on 4K), while the background canvas and the games keep
+  their native resolution;
 - an optional CRT effect (scanlines and vignette);
 - "reduce motion" support (a still background, no transitions);
 - UI sounds that can be switched off;

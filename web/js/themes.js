@@ -12,6 +12,11 @@ export const THEMES = [
   { id: 'steampunk2', label: 'Steampunk #2', group: 'Steampunk', hint: 'Airships over a smoky city at dusk', color: '#0e1c1a' },
   { id: 'scifi1', label: 'Sci-fi #1', group: 'Futuristic', hint: 'Holographic HUD on a hex grid', color: '#020814' },
   { id: 'scifi2', label: 'Sci-fi #2', group: 'Futuristic', hint: 'Orbital station above a ringed planet', color: '#05070b' },
+  { id: 'scifi3', label: 'Sci-fi #3', group: 'Futuristic', hint: 'Hyperspace jump through a violet star tunnel', color: '#04030c' },
+  { id: 'cyberpunk1', label: 'Cyberpunk #1', group: 'Cyberpunk', hint: 'Rainy neon megacity, holo ads and flying cars', color: '#0a0410' },
+  { id: 'cyberpunk2', label: 'Cyberpunk #2', group: 'Cyberpunk', hint: 'Jacked in: a wireframe data city in cyberspace', color: '#010806' },
+  { id: 'pcb1', label: 'Circuit board #1', group: 'Circuit boards', hint: 'Green board, copper traces and signal pulses', color: '#06381c' },
+  { id: 'pcb2', label: 'Circuit board #2', group: 'Circuit boards', hint: 'Matte black board, gold traces and RGB lights', color: '#08080a' },
 ];
 
 export function themeById(id) {
