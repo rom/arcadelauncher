@@ -1,7 +1,11 @@
 package config
 
 import (
+	"bytes"
 	"io"
+	"os"
+	"regexp"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -19,8 +23,8 @@ func load(t *testing.T, args ...string) *Config {
 
 func TestShippedConfigIsValid(t *testing.T) {
 	cfg := load(t, "-config", "../../configs/arcade.json")
-	if len(cfg.Games) != 11 {
-		t.Fatalf("want 11 games, got %d", len(cfg.Games))
+	if len(cfg.Games) != 13 {
+		t.Fatalf("want 13 games, got %d", len(cfg.Games))
 	}
 	for _, g := range cfg.Games {
 		if g.HighScores == nil || len(g.HighScores.Paths) == 0 {
@@ -176,5 +180,42 @@ func TestOriginsSubdomainRouting(t *testing.T) {
 	}
 	if c.HostAllowed("arcade.example.com.evil.com") {
 		t.Errorf("suffix trick accepted")
+	}
+}
+
+func TestTheme(t *testing.T) {
+	if cfg := load(t, "-config", "../../configs/arcade.json"); cfg.Theme != "original" {
+		t.Fatalf("default theme %q, want original", cfg.Theme)
+	}
+	if cfg := load(t, "-config", "../../configs/arcade.json", "-theme", "steampunk2"); cfg.Theme != "steampunk2" || cfg.Validate() != nil {
+		t.Fatalf("-theme steampunk2: theme %q, err %v", cfg.Theme, cfg.Validate())
+	}
+	if cfg := load(t, "-config", "../../configs/arcade.json", "-theme", "neon"); cfg.Validate() == nil {
+		t.Fatal("unknown theme accepted")
+	}
+}
+
+// Every theme the server accepts must exist in the UI, and the other way round.
+func TestThemesMatchUI(t *testing.T) {
+	js, err := os.ReadFile("../../web/js/themes.js")
+	if err != nil {
+		t.Fatal(err)
+	}
+	css, err := os.ReadFile("../../web/css/themes.css")
+	if err != nil {
+		t.Fatal(err)
+	}
+	ids := regexp.MustCompile(`(?m)^\s*\{ id: '([a-z0-9]+)'`).FindAllSubmatch(js, -1)
+	var ui []string
+	for _, m := range ids {
+		ui = append(ui, string(m[1]))
+	}
+	if !slices.Equal(ui, Themes) {
+		t.Fatalf("themes.js lists %v, config.Themes is %v", ui, Themes)
+	}
+	for _, id := range Themes[1:] { // "original" is the base stylesheet
+		if !bytes.Contains(css, []byte(`[data-theme="`+id+`"]`)) {
+			t.Errorf("themes.css has no rules for %s", id)
+		}
 	}
 }

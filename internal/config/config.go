@@ -15,6 +15,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -66,6 +67,10 @@ type Config struct {
 
 	LogLevel  string `json:"logLevel"`
 	LogFormat string `json:"logFormat"`
+
+	// Theme is the look of the launcher for players who did not pick one
+	// in their settings (one of Themes).
+	Theme string `json:"theme"`
 
 	TrustProxyHeaders bool `json:"trustProxyHeaders"`
 
@@ -275,6 +280,7 @@ func Default() *Config {
 		TLS:     TLS{MinVersion: "1.2", HSTS: true},
 		DataDir: "data/arcade", GamesDir: "games",
 		LogLevel: "info", LogFormat: "text",
+		Theme:             "original",
 		ReadHeaderTimeout: Duration{10 * time.Second},
 		IdleTimeout:       Duration{120 * time.Second},
 		ShutdownTimeout:   Duration{10 * time.Second},
@@ -297,6 +303,13 @@ func Default() *Config {
 var idRe = regexp.MustCompile(`^[a-z][a-z0-9-]{0,30}$`)
 var colorRe = regexp.MustCompile(`^#[0-9a-fA-F]{6}$`)
 var keyCodeRe = regexp.MustCompile(`^[A-Za-z0-9]{1,24}$`)
+
+// Themes are the looks of the launcher UI (web/js/themes.js and
+// web/css/themes.css describe them).
+var Themes = []string{
+	"original", "retro70", "retro80", "retro90", "arcade1", "arcade2",
+	"steampunk1", "steampunk2", "scifi1", "scifi2",
+}
 
 // VirtualButtons are the buttons of the arcade's input layer.
 var VirtualButtons = []string{"up", "down", "left", "right", "a", "b", "x", "y", "start", "select"}
@@ -322,6 +335,7 @@ func Load(args []string, env func(string) (string, bool), stderr io.Writer) (*Co
 	gamesDir := fs.String("games-dir", "", "directory with the game binaries (env ARCADE_GAMES_DIR)")
 	staticDir := fs.String("static-dir", "", "serve the UI from this directory instead of the embedded copy")
 	logLevel := fs.String("log-level", "", "debug, info, warn or error (env ARCADE_LOG_LEVEL)")
+	theme := fs.String("theme", "", "default look of the launcher: "+strings.Join(Themes, ", ")+" (env ARCADE_THEME)")
 	tlsOn := fs.Bool("tls", false, "enable TLS")
 	tlsCert := fs.String("tls-cert", "", "certificate chain (PEM)")
 	tlsKey := fs.String("tls-key", "", "private key (PEM)")
@@ -384,6 +398,7 @@ func Load(args []string, env func(string) (string, bool), stderr io.Writer) (*Co
 	str(&cfg.DataDir, "ARCADE_DATA_DIR", *dataDir)
 	str(&cfg.GamesDir, "ARCADE_GAMES_DIR", *gamesDir)
 	str(&cfg.LogLevel, "ARCADE_LOG_LEVEL", *logLevel)
+	str(&cfg.Theme, "ARCADE_THEME", *theme)
 	if *staticDir != "" {
 		cfg.StaticDir = *staticDir
 	}
@@ -508,6 +523,9 @@ func (c *Config) Validate() error {
 	}
 	if c.LogFormat != "text" && c.LogFormat != "json" {
 		bad("logFormat must be text or json")
+	}
+	if !slices.Contains(Themes, c.Theme) {
+		bad("theme must be one of " + strings.Join(Themes, ", "))
 	}
 	if c.MaxBodyBytes < 1024 || c.MaxBodyBytes > 1<<20 {
 		bad("maxBodyBytes must be between 1 KiB and 1 MiB")

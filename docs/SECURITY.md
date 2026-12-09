@@ -1,6 +1,6 @@
 # Arcade: security
 
-The Arcade exposes eleven third-party game servers and a chat to the network.
+The Arcade exposes thirteen third-party game servers and a chat to the network.
 Its job is to keep doing that safely when one of the games, or a player,
 misbehaves. This document gives the threat model and the layers of defence,
 from the browser down to the kernel. Operation is in [USAGE.md](USAGE.md).

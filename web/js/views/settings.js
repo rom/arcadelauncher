@@ -1,6 +1,8 @@
 import { html, useState, useEffect } from '../lib.js';
 import { state, set, toast } from '../store.js';
 import { api } from '../api.js';
+import { sfx } from '../sfx.js';
+import { THEMES, themeById } from '../themes.js';
 import { BUTTONS, BUTTON_LABELS, PRESETS, effectiveRemap, keyLabel, saveSettings } from '../settings.js';
 
 export function update(patch) {
@@ -46,6 +48,26 @@ function KeyBinder() {
             ${listen === b ? 'Press a key… (Esc cancels)' : '+ Add key'}
           </button>
         </div>`)}
+    </div>`;
+}
+
+function ThemePicker() {
+  const s = state.settings;
+  const def = themeById(state.config && state.config.theme);
+  const pick = (id) => { sfx.select(); update({ theme: id }); };
+  const groups = [...new Set(THEMES.map((t) => t.group))];
+  return html`
+    <div class="themes" role="radiogroup" aria-label="Theme">
+      <button role="radio" aria-checked=${!s.theme} class=${'theme-card default' + (!s.theme ? ' on' : '')} onClick=${() => pick('')}>
+        <span class=${'theme-thumb t-' + def.id}></span>
+        <span class="theme-name">Arcade default<small>${def.label}</small></span>
+      </button>
+      ${groups.map((g) => THEMES.filter((t) => t.group === g).map((t) => html`
+        <button role="radio" aria-checked=${s.theme === t.id} class=${'theme-card' + (s.theme === t.id ? ' on' : '')}
+          title=${t.hint} onClick=${() => pick(t.id)}>
+          <span class=${'theme-thumb t-' + t.id}></span>
+          <span class="theme-name">${t.label}<small>${t.hint}</small></span>
+        </button>`))}
     </div>`;
 }
 
@@ -138,6 +160,12 @@ export function Settings() {
             <input type="range" min="0" max="60" step="5" value=${s.autoReturn} onInput=${(e) => update({ autoReturn: Number(e.target.value) })} />
           </label>
           <p class="small"><kbd>F9</kbd> opens the arcade menu inside any game.</p>
+        </div>
+
+        <div class="panel wide">
+          <h2>Theme</h2>
+          <p class="small">The look of the arcade: colours, fonts and the animated backdrop. Stored in this browser.</p>
+          <${ThemePicker} />
         </div>
 
         <div class="panel">

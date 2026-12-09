@@ -1,0 +1,329 @@
+/* Themes. The original look is app.css; every other theme overrides its
+   variables and a few rules under html[data-theme="<id>"]. The animated
+   backdrop of each theme is drawn by js/bg.js. Only bundled or system fonts
+   are used, so the strict CSP needs no changes. */
+
+/* --- theme picker (settings) ---------------------------------------------------- */
+.themes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
+.theme-card {
+  display: grid; gap: 8px; padding: 8px; text-align: left; cursor: pointer; border-radius: 12px;
+  background: rgb(var(--hi) / .04); border: 1px solid var(--line); transition: border-color .2s, box-shadow .2s, transform .15s;
+}
+.theme-card:hover { transform: translateY(-1px); border-color: color-mix(in srgb, var(--cyan) 60%, transparent); }
+.theme-card.on { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan), 0 0 18px color-mix(in srgb, var(--cyan) 40%, transparent); }
+.theme-name { font-weight: 700; font-size: 13px; line-height: 1.25; }
+.theme-name small { display: block; font-weight: 500; font-size: 11px; color: var(--muted); margin-top: 2px; }
+.theme-card.default .theme-name small { font-size: 12px; }
+.theme-thumb { display: block; aspect-ratio: 16 / 9; border-radius: 8px; border: 1px solid rgb(0 0 0 / .4); position: relative; overflow: hidden; }
+.theme-thumb::after { content: ''; position: absolute; left: 12%; right: 40%; top: 22%; height: 26%; border-radius: 3px; background: var(--tp, rgba(18,8,44,.8)); border: 1px solid var(--tl, #ff4fd8); }
+.t-original   { background: linear-gradient(180deg, #05030f, #2a0a45 60%, #ff4fd8 61%, #16042c 63%, #030108); --tl: #ff4fd8; }
+.t-retro70    { background: linear-gradient(180deg, #24140a 30%, #f2b33d 30% 36%, #e2812c 36% 42%, #c8501f 42% 48%, #8f2f17 48% 54%, #24140a 54% 62%, #d9cfbd 62% 88%, #0b0603 88%); --tp: #1c1008; --tl: #ffb347; }
+.t-retro80    { background: linear-gradient(#2b2b9e, #2b2b9e) padding-box, linear-gradient(180deg, #7b7bea 40%, #ff5555 40% 44%, #ffff55 44% 48%, #55ffff 48% 52%, #7b7bea 52%) border-box; border: 5px solid transparent; --tp: #2b2b9e; --tl: #a5a5ff; }
+.t-retro90    { background: #008080; --tp: #c0c0c0; --tl: #ffffff; }
+.t-arcade1    { background: radial-gradient(circle at 20% 80%, #ff2bd6 0 3px, transparent 4px), radial-gradient(circle at 70% 85%, #2bfff5 0 3px, transparent 4px), radial-gradient(circle at 45% 75%, #fff13b 0 2px, transparent 3px), linear-gradient(180deg, #05000c, #14002a 58%, #1d0036 58%); --tl: #fff13b; }
+.t-arcade2    { background: linear-gradient(180deg, transparent 62%, #0d0708 62%), repeating-linear-gradient(0deg, #2b1210 0 8px, #1e0b0a 8px 10px); --tp: rgba(20,6,6,.9); --tl: #ff3355; }
+.t-steampunk1 { background: radial-gradient(circle at 85% 70%, #c99a4a 0 22%, transparent 23%), radial-gradient(circle at 12% 25%, #b8873a 0 16%, transparent 17%), radial-gradient(circle, #3b2414, #120904); --tp: rgba(30,16,8,.9); --tl: #d6a64e; }
+.t-steampunk2 { background: linear-gradient(180deg, #1b2a33, #7a4a32 45%, #d08a4a 70%, #1a100b 88%); --tp: rgba(14,28,26,.9); --tl: #4fa58f; }
+.t-scifi1     { background: radial-gradient(circle at 76% 45%, transparent 18%, #3cf0ff 19% 20%, transparent 21% 30%, rgba(60,240,255,.5) 31% 32%, transparent 33%), linear-gradient(180deg, #020814, #041226); --tp: rgba(2,12,24,.9); --tl: #3cf0ff; }
+.t-scifi2     { background: radial-gradient(circle at 34% 110%, #f6b26b 0 30%, #b8542a 45%, transparent 46%), linear-gradient(90deg, #0b0d12 0 4%, #020306 4% 48%, #0b0d12 48% 52%, #020306 52% 96%, #0b0d12 96%); --tp: rgba(16,18,22,.92); --tl: #ff7a1a; }
+
+/* --- 70s computer: amber terminal, wood and orange ------------------------------------ */
+html[data-theme="retro70"] {
+  --bg: #1c1008; --ink: #ffcf8a; --ink-strong: #ffe0a8; --ink-soft: #f5c27a; --muted: #b9895a;
+  --line: rgba(255, 179, 71, .28); --glass: rgba(28, 16, 8, .86); --glass-2: rgba(40, 22, 10, .92);
+  --pink: #ff8c2a; --cyan: #ffb347; --gold: #ffd24d; --shade: 18 10 4; --cover-bg: #1c1008;
+  --radius: 4px;
+  --display: 'Courier New', 'Nimbus Mono PS', 'Liberation Mono', ui-monospace, monospace;
+  --text: 'Courier New', 'Nimbus Mono PS', 'Liberation Mono', ui-monospace, monospace;
+}
+html[data-theme="retro70"] body { font-size: 15px; }
+html[data-theme="retro70"] .logo-word { background: none; color: #ffb347; filter: none; text-shadow: 0 0 8px rgba(255,160,40,.8), 0 0 1px #fff3; letter-spacing: .3em; }
+html[data-theme="retro70"] .logo-word::after { content: '_'; animation: cursor70 1s steps(1) infinite; }
+@keyframes cursor70 { 50% { opacity: 0; } }
+html[data-theme="retro70"] :is(.panel, .online, .chat, .table-card, .join form, .menu-card, .toast) {
+  backdrop-filter: none; border: 2px solid #6b4a2a; box-shadow: inset 0 0 0 1px #2a170a, inset 0 0 24px rgba(255,140,40,.08);
+}
+html[data-theme="retro70"] .btn { border-radius: 2px; background: #3a2412; border: 2px solid #c9893a; box-shadow: 0 3px 0 #120a04; text-shadow: 0 0 6px rgba(255,160,40,.6); }
+html[data-theme="retro70"] .btn.play { background: linear-gradient(180deg, #ffb347, #e2812c); color: #1c1008; text-shadow: none; box-shadow: 0 4px 0 #6b3a12; }
+html[data-theme="retro70"] .hero-title, html[data-theme="retro70"] .tabs button.on { text-shadow: 0 0 10px rgba(255,160,40,.7); }
+html[data-theme="retro70"] :is(.fame-head h1, .settings h1) { background: none; color: #ffb347; filter: none; text-shadow: 0 0 10px rgba(255,160,40,.6); }
+html[data-theme="retro70"] .chip { border-radius: 2px; }
+html[data-theme="retro70"] .card { border-radius: 4px; border: 2px solid #6b4a2a; }
+html[data-theme="retro70"] .hero-media { border-radius: 6px; border: 6px solid #4a2e16; }
+html[data-theme="retro70"] .topbar { background: linear-gradient(180deg, #2a170a, #1c1008); border-bottom: 4px solid; border-image: linear-gradient(90deg, #f2b33d, #e2812c, #c8501f, #8f2f17) 1; }
+
+/* --- 80s computer: 8-bit home computer, blue screen, chunky pixels --------------------- */
+html[data-theme="retro80"] {
+  --bg: #2b2b9e; --ink: #c6c6ff; --ink-strong: #ffffff; --ink-soft: #c6c6ff; --muted: #8c8cf0;
+  --line: #7b7bea; --glass: #20208a; --glass-2: #1b1b78;
+  --pink: #ff55ff; --cyan: #55ffff; --gold: #ffff55; --shade: 27 27 120; --cover-bg: #1b1b78; --hi: 198 198 255;
+  --radius: 0;
+  --display: ui-monospace, 'DejaVu Sans Mono', 'Menlo', 'Consolas', monospace;
+  --text: ui-monospace, 'DejaVu Sans Mono', 'Menlo', 'Consolas', monospace;
+}
+html[data-theme="retro80"] body { font-size: 14px; }
+html[data-theme="retro80"] * { text-shadow: none !important; }
+html[data-theme="retro80"] .logo-word { background: none; color: #fff; filter: none; font-family: var(--display); font-weight: 900; letter-spacing: .25em; }
+html[data-theme="retro80"] .logo-sub { color: #ffff55; }
+html[data-theme="retro80"] :is(.panel, .online, .chat, .table-card, .join form, .menu-card, .toast, .round-over) {
+  backdrop-filter: none; border-radius: 0; border: 3px solid #7b7bea; box-shadow: 6px 6px 0 #10105a;
+}
+html[data-theme="retro80"] :is(.panel h2, .panel h3, .online h3, .chat h3) { color: #2b2b9e; background: #c6c6ff; display: inline-block; padding: 2px 8px; margin-left: -2px; }
+html[data-theme="retro80"] .btn { border-radius: 0; border: 3px solid #c6c6ff; background: #2b2b9e; box-shadow: 4px 4px 0 #10105a; }
+html[data-theme="retro80"] .btn:hover:not(:disabled) { box-shadow: 4px 4px 0 #10105a; background: #3d3dc0; }
+html[data-theme="retro80"] .btn.play { background: #ffff55; color: #2b2b9e; border-color: #fff; box-shadow: 6px 6px 0 #10105a; }
+html[data-theme="retro80"] .btn.active { background: #c6c6ff; color: #2b2b9e; }
+html[data-theme="retro80"] :is(.card, .hero-media, .chip, .pill, input, .theme-card, .theme-thumb, .avatar, kbd, .kbd, .sw, .sw::after) { border-radius: 0 !important; }
+html[data-theme="retro80"] .card.sel { box-shadow: 0 0 0 3px #fff, 8px 8px 0 #10105a; }
+html[data-theme="retro80"] .hero-media { box-shadow: 0 0 0 4px #c6c6ff, 10px 10px 0 #10105a; }
+html[data-theme="retro80"] .hero-title { color: #fff; }
+html[data-theme="retro80"] .hero-info::before { display: none; }
+html[data-theme="retro80"] :is(.fame-head h1, .settings h1) { background: none; color: #ffff55; filter: none; }
+html[data-theme="retro80"] .topbar { background: #c6c6ff; border-bottom: 0; backdrop-filter: none; }
+html[data-theme="retro80"] .topbar .logo-word { color: #2b2b9e; }
+html[data-theme="retro80"] .tabs button { color: #4b4bc0; }
+html[data-theme="retro80"] .tabs button.on { color: #fff; background: #2b2b9e; }
+html[data-theme="retro80"] .tabs button.on::after { display: none; }
+html[data-theme="retro80"] .topbar .pill { background: #2b2b9e; border-color: #2b2b9e; border-radius: 0; }
+
+/* --- 90s computer: grey bevelled windows on a teal desktop ------------------------------ */
+html[data-theme="retro90"] {
+  --bg: #008080; --ink: #000; --ink-strong: #fff; --ink-soft: #fff; --muted: #404040;
+  --line: #808080; --glass: #c0c0c0; --glass-2: #c0c0c0;
+  --pink: #000080; --cyan: #000080; --gold: #806000; --shade: 0 64 64; --cover-bg: #000; --hi: 0 0 0;
+  --radius: 0;
+  --display: Tahoma, 'MS Sans Serif', 'Segoe UI', 'DejaVu Sans', Verdana, sans-serif;
+  --text: Tahoma, 'MS Sans Serif', 'Segoe UI', 'DejaVu Sans', Verdana, sans-serif;
+  --bevel-out: inset -1px -1px #000, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+  --bevel-in: inset -1px -1px #fff, inset 1px 1px #808080, inset -2px -2px #dfdfdf, inset 2px 2px #000;
+  color-scheme: light;
+}
+html[data-theme="retro90"] body { font-size: 13px; }
+html[data-theme="retro90"] * { text-shadow: none !important; letter-spacing: normal !important; }
+html[data-theme="retro90"] ::selection { background: #000080; color: #fff; }
+html[data-theme="retro90"] :focus-visible { outline: 1px dotted #000; outline-offset: -4px; }
+html[data-theme="retro90"] :is(.panel, .online, .chat, .table-card, .join form, .menu-card, .toast, .round-over) {
+  background: #c0c0c0; border: 0; border-radius: 0; box-shadow: var(--bevel-out), 2px 2px 0 rgba(0,0,0,.35); backdrop-filter: none; color: #000;
+}
+html[data-theme="retro90"] :is(.panel h2, .panel h3, .online h3, .chat h3, .table-card h2, .menu-card h2) {
+  margin: -12px -14px 10px; padding: 4px 8px; color: #fff; text-transform: none; font: 700 12px var(--display);
+  background: linear-gradient(90deg, #000080, #1084d0); text-align: left;
+}
+html[data-theme="retro90"] .table-card { border-top: 0; padding-top: 14px; }
+html[data-theme="retro90"] .table-card.focus { box-shadow: var(--bevel-out), 0 0 0 2px #000080; }
+html[data-theme="retro90"] .swatch { box-shadow: none; }
+html[data-theme="retro90"] .btn, html[data-theme="retro90"] .pill {
+  background: #c0c0c0; color: #000; border: 0; border-radius: 0; box-shadow: var(--bevel-out); font: 400 12px var(--display); text-transform: none; padding: 6px 16px; backdrop-filter: none;
+}
+html[data-theme="retro90"] .btn:hover:not(:disabled) { transform: none; box-shadow: var(--bevel-out); }
+html[data-theme="retro90"] .btn:active:not(:disabled), html[data-theme="retro90"] .btn.active { box-shadow: var(--bevel-in); transform: none; background: #c0c0c0; }
+html[data-theme="retro90"] .btn.play { font-weight: 700; font-size: 15px; padding: 10px 28px; outline: 1px solid #000; }
+html[data-theme="retro90"] .btn.play svg { fill: #000; }
+html[data-theme="retro90"] .btn.listening { animation: none; box-shadow: var(--bevel-in); }
+html[data-theme="retro90"] input:not([type=checkbox]):not([type=range]) { background: #fff; color: #000; border: 0; border-radius: 0; box-shadow: var(--bevel-in); }
+html[data-theme="retro90"] input:not([type=checkbox]):not([type=range]):focus { box-shadow: var(--bevel-in); }
+html[data-theme="retro90"] .join label, html[data-theme="retro90"] .join .hint { color: #000; }
+html[data-theme="retro90"] .logo-word { background: none; color: #fff; filter: none; font-style: italic; font-weight: 900; letter-spacing: .05em !important; text-shadow: 2px 2px 0 #000 !important; }
+html[data-theme="retro90"] .logo-sub { color: #fff; }
+html[data-theme="retro90"] .topbar { background: #c0c0c0; box-shadow: var(--bevel-out); border: 0; backdrop-filter: none; }
+html[data-theme="retro90"] .topbar .logo-word { color: #000080; text-shadow: none !important; font-size: 20px; }
+html[data-theme="retro90"] .tabs button { color: #000; font: 400 12px var(--display); text-transform: none; border-radius: 0; }
+html[data-theme="retro90"] .tabs button.on { color: #000; box-shadow: var(--bevel-in); background: #d4d4d4; }
+html[data-theme="retro90"] .tabs button.on::after { display: none; }
+html[data-theme="retro90"] .hero-info::before { display: none; }
+html[data-theme="retro90"] .hero-title { color: #fff; text-shadow: 2px 2px 0 #000 !important; }
+html[data-theme="retro90"] .tagline { color: #ffff80; }
+html[data-theme="retro90"] .desc { color: #fff; }
+html[data-theme="retro90"] .status, html[data-theme="retro90"] .playing-now { color: #fff; }
+html[data-theme="retro90"] .chip { background: #c0c0c0; color: #000; border: 0; border-radius: 0; box-shadow: var(--bevel-out); }
+html[data-theme="retro90"] .hero-media { border-radius: 0; box-shadow: var(--bevel-out), 0 0 0 3px #c0c0c0, 4px 4px 0 3px rgba(0,0,0,.35); }
+html[data-theme="retro90"] .card { border-radius: 0; border: 0; box-shadow: var(--bevel-out); padding: 0; filter: none; }
+html[data-theme="retro90"] .card.sel { transform: none; box-shadow: 0 0 0 3px #000080, var(--bevel-out); }
+html[data-theme="retro90"] .card-title { background: #000080; color: #fff; padding: 3px 6px; font: 400 11px var(--display); text-transform: none; }
+html[data-theme="retro90"] .nav-hint, html[data-theme="retro90"] :is(.fame-head p) { color: #fff; }
+html[data-theme="retro90"] :is(.fame-head h1, .settings h1) { background: none; color: #fff; filter: none; text-shadow: 2px 2px 0 #000 !important; }
+html[data-theme="retro90"] .record .rec-score, html[data-theme="retro90"] .ro-score { color: #000080; }
+html[data-theme="retro90"] .controls dd { color: #000; }
+html[data-theme="retro90"] .step .pname, html[data-theme="retro90"] .step .small { color: #fff; }
+html[data-theme="retro90"] .step .block { color: #000; border-radius: 0; box-shadow: var(--bevel-out); border: 0; background: #c0c0c0; }
+html[data-theme="retro90"] .step.s1 .block { background: #ffd700; }
+html[data-theme="retro90"] .table-card li:nth-child(odd) { background: #b4b4b4; }
+html[data-theme="retro90"] .top1 { background: #ffffa0 !important; }
+html[data-theme="retro90"] .sw { border-radius: 0; background: #fff; box-shadow: var(--bevel-in); border: 0; }
+html[data-theme="retro90"] .sw::after { border-radius: 0; background: #c0c0c0; box-shadow: var(--bevel-out); }
+html[data-theme="retro90"] .toggle input:checked + .sw { background: #000080; box-shadow: var(--bevel-in); }
+html[data-theme="retro90"] input[type=range] { accent-color: #000080; }
+html[data-theme="retro90"] .slider b { color: #000080; }
+html[data-theme="retro90"] .theme-card { background: #c0c0c0; border: 0; border-radius: 0; box-shadow: var(--bevel-out); }
+html[data-theme="retro90"] .theme-card.on { box-shadow: var(--bevel-in), 0 0 0 2px #000080; }
+html[data-theme="retro90"] .theme-thumb { border-radius: 0; }
+html[data-theme="retro90"] .msg .t { color: #404040; }
+html[data-theme="retro90"] .count { background: #000080; color: #fff; }
+html[data-theme="retro90"] .version { color: #fff; }
+html[data-theme="retro90"] .sidebar { color: #000; }
+@media (max-width: 900px) { html[data-theme="retro90"] .sidebar { background: #008080; } }
+
+/* --- Arcade hall #1: blacklight carpet, cabinets, chunky neon ------------------------- */
+html[data-theme="arcade1"] {
+  --bg: #0a0014; --ink: #f6eaff; --ink-soft: #eadcff; --muted: #b496e0;
+  --line: rgba(255, 241, 59, .22); --glass: rgba(16, 0, 34, .72); --glass-2: rgba(24, 0, 48, .86);
+  --pink: #ff2bd6; --cyan: #2bfff5; --gold: #fff13b; --shade: 10 0 20; --cover-bg: #12001f;
+  --radius: 22px;
+}
+html[data-theme="arcade1"] .logo-word { background: linear-gradient(180deg, #fff 0%, #fff13b 45%, #ff7a2b 100%); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 10px rgba(255,241,59,.6)); }
+html[data-theme="arcade1"] .logo-sub { color: #ff2bd6; text-shadow: 0 0 12px rgba(255,43,214,.8); }
+html[data-theme="arcade1"] .btn { border-radius: 999px; border-width: 2px; }
+html[data-theme="arcade1"] .btn.play { border-radius: 999px; border: 2px solid #fff13b; }
+html[data-theme="arcade1"] :is(.panel, .online, .chat, .table-card) { border: 2px solid rgba(43, 255, 245, .35); box-shadow: 0 0 22px rgba(43,255,245,.12), inset 0 0 22px rgba(255,43,214,.08); }
+html[data-theme="arcade1"] .tabs button.on::after { background: #fff13b; box-shadow: 0 0 10px #fff13b; height: 3px; }
+html[data-theme="arcade1"] .card { border: 2px solid rgba(255, 241, 59, .25); border-radius: 18px; }
+html[data-theme="arcade1"] .topbar { background: linear-gradient(180deg, rgba(10,0,20,.9), rgba(10,0,20,.4)); border-bottom: 2px solid rgba(255,43,214,.45); box-shadow: 0 2px 20px rgba(255,43,214,.25); }
+
+/* --- Arcade hall #2: red and blue neon tubes on brick ----------------------------------- */
+html[data-theme="arcade2"] {
+  --bg: #140606; --ink: #ffeaea; --ink-strong: #fff; --ink-soft: #ffd9d9; --muted: #c99a9a;
+  --line: rgba(255, 80, 100, .25); --glass: rgba(20, 6, 8, .8); --glass-2: rgba(30, 8, 10, .9);
+  --pink: #ff3355; --cyan: #33c3ff; --gold: #ffcc33; --shade: 16 5 6; --cover-bg: #1a0708;
+  --radius: 10px;
+}
+html[data-theme="arcade2"] .logo-word { background: none; color: #fff; -webkit-text-stroke: 2px #ff3355; filter: drop-shadow(0 0 6px #ff3355) drop-shadow(0 0 16px #ff3355); }
+html[data-theme="arcade2"] .logo-sub { color: #33c3ff; text-shadow: 0 0 10px #33c3ff; }
+html[data-theme="arcade2"] :is(.panel, .online, .chat, .table-card, .join form, .menu-card) {
+  border: 2px solid #ff3355; box-shadow: 0 0 12px rgba(255,51,85,.5), inset 0 0 12px rgba(255,51,85,.25);
+}
+html[data-theme="arcade2"] :is(.panel h2, .panel h3, .online h3, .chat h3) { color: #33c3ff; text-shadow: 0 0 8px rgba(51,195,255,.8); }
+html[data-theme="arcade2"] .btn { background: transparent; border: 2px solid var(--b); box-shadow: 0 0 10px color-mix(in srgb, var(--b) 60%, transparent), inset 0 0 10px color-mix(in srgb, var(--b) 40%, transparent); text-shadow: 0 0 8px var(--b); }
+html[data-theme="arcade2"] .btn.play { background: color-mix(in srgb, var(--accent) 25%, transparent); }
+html[data-theme="arcade2"] .tabs button.on { text-shadow: 0 0 10px #ff3355, 0 0 20px #ff3355; }
+html[data-theme="arcade2"] .tabs button.on::after { background: #33c3ff; box-shadow: 0 0 10px #33c3ff; }
+html[data-theme="arcade2"] .topbar { background: rgba(14,4,5,.85); border-bottom: 2px solid #33c3ff; box-shadow: 0 0 16px rgba(51,195,255,.4); }
+html[data-theme="arcade2"] .card.sel { box-shadow: 0 0 0 2px var(--accent), 0 0 30px var(--accent); }
+
+/* --- Steampunk #1: brass, mahogany and rivets ------------------------------------------- */
+html[data-theme="steampunk1"] {
+  --bg: #1a0f07; --ink: #f3e3c3; --ink-strong: #fff2d6; --ink-soft: #ead6b0; --muted: #b89b6e;
+  --line: rgba(214, 166, 78, .35); --glass: rgba(34, 18, 8, .88); --glass-2: rgba(44, 24, 10, .94);
+  --pink: #d6a64e; --cyan: #e8c27a; --gold: #ffd97a; --shade: 26 14 6; --cover-bg: #221208;
+  --radius: 8px;
+  --display: 'Palatino Linotype', 'Book Antiqua', Palatino, 'URW Palladio L', Georgia, serif;
+  --text: Georgia, 'Times New Roman', 'DejaVu Serif', serif;
+  --rivets: radial-gradient(circle at 8px 8px, #e8c27a 0 2px, #6b4a1a 3px, transparent 4px),
+            radial-gradient(circle at calc(100% - 8px) 8px, #e8c27a 0 2px, #6b4a1a 3px, transparent 4px),
+            radial-gradient(circle at 8px calc(100% - 8px), #e8c27a 0 2px, #6b4a1a 3px, transparent 4px),
+            radial-gradient(circle at calc(100% - 8px) calc(100% - 8px), #e8c27a 0 2px, #6b4a1a 3px, transparent 4px);
+}
+html[data-theme="steampunk1"] :is(h1, h2, h3, .tabs button, .btn, .chip, .card-title, .hero-title, .tagline, .logo-word) { font-variant: small-caps; text-transform: none !important; letter-spacing: .06em !important; }
+html[data-theme="steampunk1"] .logo-word { background: linear-gradient(180deg, #fff2c0, #d6a64e 50%, #7a4a1a); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 2px 0 #2a1408) drop-shadow(0 0 8px rgba(214,166,78,.4)); font-weight: 700; }
+html[data-theme="steampunk1"] .logo-sub { color: #e8c27a; text-shadow: none; }
+html[data-theme="steampunk1"] :is(.panel, .online, .chat, .table-card, .join form, .menu-card, .round-over) {
+  backdrop-filter: none; border: 3px double #b8873a;
+  background: var(--rivets), linear-gradient(180deg, rgba(58,30,12,.92), rgba(30,15,6,.94));
+  box-shadow: 0 10px 30px rgba(0,0,0,.6), inset 0 0 30px rgba(0,0,0,.5);
+}
+html[data-theme="steampunk1"] :is(.panel, .table-card) { padding: 18px 22px; }
+html[data-theme="steampunk1"] :is(.panel h2, .panel h3, .online h3, .chat h3) { color: #e8c27a; font-weight: 700; font-size: 14px; border-bottom: 1px solid rgba(214,166,78,.35); padding-bottom: 6px; }
+html[data-theme="steampunk1"] .btn { background: linear-gradient(180deg, #f0cf86, #b8873a 55%, #7a5222); color: #2a1408; border: 1px solid #4a2e12; border-radius: 6px; text-shadow: 0 1px 0 rgba(255,240,200,.5); box-shadow: 0 3px 0 #3a220e, inset 0 1px 0 rgba(255,255,255,.4); }
+html[data-theme="steampunk1"] .btn:hover:not(:disabled) { box-shadow: 0 3px 0 #3a220e, 0 0 16px rgba(214,166,78,.5), inset 0 1px 0 rgba(255,255,255,.4); }
+html[data-theme="steampunk1"] .btn.play { color: #2a1408; font-size: 20px; background: linear-gradient(180deg, #ffe7a6, #d6a64e 55%, #8a5c22); }
+html[data-theme="steampunk1"] .btn.ghost { background: linear-gradient(180deg, #8a5c3a, #5a3418); color: #f3e3c3; text-shadow: none; }
+html[data-theme="steampunk1"] .chip { background: rgba(214,166,78,.15); border-color: #8a6a3a; border-radius: 4px; }
+html[data-theme="steampunk1"] .card { border: 3px solid #8a6a3a; border-radius: 8px; }
+html[data-theme="steampunk1"] .card.sel { border-color: #ffd97a; box-shadow: 0 0 0 2px #4a2e12, 0 0 24px rgba(255,217,122,.4), 0 20px 40px rgba(0,0,0,.6); }
+html[data-theme="steampunk1"] .hero-media { border: 6px solid #8a6a3a; border-radius: 14px; box-shadow: 0 0 0 2px #2a1408, 0 30px 70px rgba(0,0,0,.6); }
+html[data-theme="steampunk1"] .hero-title { color: #fff2d6; text-shadow: 0 2px 0 #2a1408, 0 0 18px rgba(214,166,78,.4); }
+html[data-theme="steampunk1"] .topbar { background: linear-gradient(180deg, #3a2210, #22130a); border-bottom: 3px double #b8873a; }
+html[data-theme="steampunk1"] .tabs button.on { color: #ffd97a; text-shadow: none; }
+html[data-theme="steampunk1"] .tabs button.on::after { background: #d6a64e; box-shadow: none; }
+html[data-theme="steampunk1"] :is(.fame-head h1, .settings h1) { background: linear-gradient(180deg, #fff2c0, #d6a64e 60%, #7a4a1a); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 2px 0 #2a1408); }
+html[data-theme="steampunk1"] .toggle input:checked + .sw { background: #b8873a; box-shadow: none; }
+
+/* --- Steampunk #2: verdigris copper and dusk ---------------------------------------------- */
+html[data-theme="steampunk2"] {
+  --bg: #0e1c1a; --ink: #f1e6d2; --ink-strong: #fff6e6; --ink-soft: #e8dcc6; --muted: #9fb8ae;
+  --line: rgba(79, 165, 143, .35); --glass: rgba(12, 26, 24, .84); --glass-2: rgba(16, 34, 30, .92);
+  --pink: #c86b3c; --cyan: #5fc2a6; --gold: #e8b45a; --shade: 10 22 20; --cover-bg: #10201d;
+  --radius: 14px;
+  --display: 'Palatino Linotype', 'Book Antiqua', Palatino, 'URW Palladio L', Georgia, serif;
+  --text: 'Palatino Linotype', 'Book Antiqua', Palatino, 'URW Palladio L', Georgia, serif;
+}
+html[data-theme="steampunk2"] :is(h1, h2, h3, .tabs button, .btn, .chip, .card-title, .hero-title, .logo-word) { text-transform: none !important; letter-spacing: .03em !important; font-style: italic; }
+html[data-theme="steampunk2"] .logo-word { background: linear-gradient(180deg, #ffd9b0, #c86b3c 60%, #6a2e12); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 2px 0 #0a1412); font-weight: 700; }
+html[data-theme="steampunk2"] .logo-sub { color: #5fc2a6; text-shadow: none; font-style: italic; }
+html[data-theme="steampunk2"] :is(.panel, .online, .chat, .table-card, .join form, .menu-card, .round-over) {
+  border: 2px solid #4fa58f; outline: 1px solid rgba(200,107,60,.6); outline-offset: -6px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.5);
+}
+html[data-theme="steampunk2"] :is(.panel h2, .panel h3, .online h3, .chat h3) { color: #e8b45a; font-size: 14px; }
+html[data-theme="steampunk2"] .btn { background: linear-gradient(180deg, #e08a58, #a4512a 60%, #6a2e12); color: #fff3e0; border: 1px solid #3a180a; border-radius: 20px; box-shadow: 0 3px 0 #2a1006, inset 0 1px 0 rgba(255,220,190,.5); }
+html[data-theme="steampunk2"] .btn.ghost, html[data-theme="steampunk2"] .btn.active { background: linear-gradient(180deg, #6fc8ae, #357a66 60%, #1d4a3e); border-color: #0e2a22; }
+html[data-theme="steampunk2"] .card { border: 2px solid #4fa58f; border-radius: 14px; }
+html[data-theme="steampunk2"] .hero-media { border: 4px solid #4fa58f; outline: 2px solid #c86b3c; outline-offset: 3px; }
+html[data-theme="steampunk2"] .topbar { background: linear-gradient(180deg, rgba(10,22,20,.9), rgba(10,22,20,.55)); border-bottom: 2px solid #4fa58f; }
+html[data-theme="steampunk2"] .tabs button.on { color: #e8b45a; text-shadow: none; }
+html[data-theme="steampunk2"] .tabs button.on::after { background: #c86b3c; box-shadow: none; }
+html[data-theme="steampunk2"] :is(.fame-head h1, .settings h1) { background: linear-gradient(180deg, #ffe0b8, #e8b45a 55%, #c86b3c); -webkit-background-clip: text; background-clip: text; filter: none; }
+
+/* --- Sci-fi #1: holographic HUD, chamfered cyan frames ------------------------------------ */
+html[data-theme="scifi1"] {
+  --bg: #020814; --ink: #d8f8ff; --ink-soft: #bfefff; --muted: #6fa8bd;
+  --line: rgba(60, 240, 255, .3); --glass: rgba(2, 16, 32, .72); --glass-2: rgba(4, 22, 42, .88);
+  --pink: #3cf0ff; --cyan: #3cf0ff; --gold: #ffd166; --shade: 2 10 22; --cover-bg: #021020;
+  --radius: 0;
+  --chamfer: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+}
+html[data-theme="scifi1"] .logo-word { background: none; color: #d8f8ff; filter: drop-shadow(0 0 8px #3cf0ff); font-weight: 500; letter-spacing: .4em; }
+html[data-theme="scifi1"] .logo-sub { color: #3cf0ff; }
+html[data-theme="scifi1"] :is(.panel, .online, .chat, .table-card, .join form, .menu-card, .round-over, .hero-media, .card, .btn, .toast) { clip-path: var(--chamfer); border-radius: 0; }
+html[data-theme="scifi1"] :is(.panel, .online, .chat, .table-card, .join form, .menu-card, .round-over) {
+  border: 1px solid rgba(60,240,255,.45);
+  background: linear-gradient(135deg, rgba(60,240,255,.5) 0 10px, transparent 10px), linear-gradient(180deg, rgba(4,24,44,.8), rgba(2,12,26,.8));
+}
+html[data-theme="scifi1"] :is(.panel h2, .panel h3, .online h3, .chat h3) { color: #3cf0ff; font-weight: 500; letter-spacing: .3em; }
+html[data-theme="scifi1"] :is(.panel h2, .panel h3)::before { content: '▸ '; }
+html[data-theme="scifi1"] .btn { background: rgba(60,240,255,.08); border: 1px solid var(--b); font-weight: 500; letter-spacing: .25em; }
+html[data-theme="scifi1"] .btn.play { background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 45%, transparent), color-mix(in srgb, var(--accent) 15%, transparent)); }
+html[data-theme="scifi1"] .chip { border-radius: 0; background: transparent; border-color: rgba(60,240,255,.5); }
+html[data-theme="scifi1"] .card { border: 1px solid rgba(60,240,255,.35); }
+html[data-theme="scifi1"] .card.sel { box-shadow: none; border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: -4px; }
+html[data-theme="scifi1"] .hero-title { font-weight: 500; letter-spacing: .12em; color: #fff; }
+html[data-theme="scifi1"] .topbar { background: rgba(2,10,22,.8); border-bottom: 1px solid rgba(60,240,255,.4); }
+html[data-theme="scifi1"] .tabs button { font-weight: 500; letter-spacing: .3em; }
+html[data-theme="scifi1"] .tabs button.on { text-shadow: 0 0 10px #3cf0ff; }
+html[data-theme="scifi1"] .tabs button.on::after { height: 1px; box-shadow: 0 0 8px #3cf0ff; background: #3cf0ff; }
+html[data-theme="scifi1"] :is(.fame-head h1, .settings h1) { background: none; color: #d8f8ff; filter: drop-shadow(0 0 10px rgba(60,240,255,.6)); font-weight: 500; letter-spacing: .25em; }
+html[data-theme="scifi1"] .toggle input:checked + .sw { background: #3cf0ff; box-shadow: 0 0 12px #3cf0ff; }
+html[data-theme="scifi1"] :is(.sw, .sw::after, input, .pill, .avatar, .theme-card, .theme-thumb) { border-radius: 0 !important; }
+
+/* --- Sci-fi #2: industrial station, orange on gunmetal ------------------------------------ */
+html[data-theme="scifi2"] {
+  --bg: #05070b; --ink: #eef2f8; --ink-strong: #fff; --ink-soft: #dbe2ee; --muted: #8a94a6;
+  --line: rgba(200, 210, 225, .16); --glass: rgba(16, 18, 22, .86); --glass-2: rgba(22, 25, 30, .94);
+  --pink: #ff7a1a; --cyan: #ffb066; --gold: #ffc21a; --shade: 8 10 14; --cover-bg: #0e1014;
+  --radius: 3px;
+  --display: 'Orbitron', 'Inter', system-ui, sans-serif;
+  --hazard: repeating-linear-gradient(-45deg, #ff7a1a 0 10px, #111 10px 20px);
+}
+html[data-theme="scifi2"] .logo-word { background: none; color: #fff; filter: none; font-weight: 900; letter-spacing: .3em; }
+html[data-theme="scifi2"] .logo-word::before { content: ''; display: inline-block; width: .5em; height: .5em; margin-right: .4em; background: #ff7a1a; vertical-align: middle; }
+html[data-theme="scifi2"] .logo-sub { color: #ff7a1a; text-shadow: none; }
+html[data-theme="scifi2"] :is(.panel, .online, .chat, .table-card, .join form, .menu-card, .round-over) {
+  border: 1px solid rgba(200,210,225,.14); border-left: 4px solid #ff7a1a; border-radius: 3px;
+  box-shadow: 0 16px 40px rgba(0,0,0,.6); backdrop-filter: blur(10px);
+}
+html[data-theme="scifi2"] .table-card { border-top: 1px solid rgba(200,210,225,.14); border-left-color: var(--accent); }
+html[data-theme="scifi2"] :is(.panel h2, .panel h3, .online h3, .chat h3) { color: #ff9a4a; }
+html[data-theme="scifi2"] .btn { border-radius: 2px; background: #1a1d23; border: 1px solid #3a404c; color: #eef2f8; box-shadow: inset 0 1px 0 rgba(255,255,255,.06); }
+html[data-theme="scifi2"] .btn:hover:not(:disabled) { border-color: #ff7a1a; box-shadow: 0 0 14px rgba(255,122,26,.35); }
+html[data-theme="scifi2"] .btn.play { background: #ff7a1a; color: #111; border: 0; text-shadow: none; box-shadow: 0 6px 24px rgba(255,122,26,.35); }
+html[data-theme="scifi2"] .btn.play svg { fill: #111; }
+html[data-theme="scifi2"] .btn.active { border-color: #ff7a1a; background: rgba(255,122,26,.15); box-shadow: none; }
+html[data-theme="scifi2"] .chip { border-radius: 2px; }
+html[data-theme="scifi2"] .card { border-radius: 3px; border: 1px solid #2a2f38; }
+html[data-theme="scifi2"] .hero-media { border-radius: 4px; }
+html[data-theme="scifi2"] .hero-title { color: #fff; text-shadow: none; }
+html[data-theme="scifi2"] .topbar { background: #0b0d11; border-bottom: 6px solid; border-image: var(--hazard) 6; }
+html[data-theme="scifi2"] .tabs button.on { color: #ff7a1a; text-shadow: none; }
+html[data-theme="scifi2"] .tabs button.on::after { background: #ff7a1a; box-shadow: none; }
+html[data-theme="scifi2"] :is(.fame-head h1, .settings h1) { background: none; color: #fff; filter: none; }
+html[data-theme="scifi2"] :is(.fame-head h1, .settings h1)::after { content: ''; display: block; width: 120px; height: 6px; margin-top: 10px; background: var(--hazard); }
+html[data-theme="scifi2"] .toggle input:checked + .sw { background: #ff7a1a; box-shadow: none; }
