@@ -1,6 +1,6 @@
 # Arcade launcher
 
-One cabinet for sixteen browser games, with a shared menu, a shared hall of
+One cabinet for eighteen browser games, with a shared menu, a shared hall of
 fame, chat, a list of who is online, and one set of keyboard and gamepad
 controls for every game. The launcher is a single static Go binary with a
 Preact UI. It starts each game's server, keeps it running, shows it in a
@@ -29,6 +29,8 @@ own sandboxed process in its own browser origin.
 | Noxxaz | [rom/Noxxaz](https://github.com/rom/Noxxaz) |
 | Patch Tuesday | [rom/Patch-tuesday](https://github.com/rom/Patch-tuesday) |
 | Mad Marbles | [rom/Mad-marbels](https://github.com/rom/Mad-marbels) |
+| Radium | [rom/Radium](https://github.com/rom/Radium) |
+| Undervattensbåt | [rom/Uboat](https://github.com/rom/Uboat) |
 
 ## Quick start
 
@@ -46,7 +48,7 @@ make games
 make run
 ```
 
-The first command builds `bin/arcade`. The second clones and builds the sixteen
+The first command builds `bin/arcade`. The second clones and builds the eighteen
 games into `./games`. The third starts the launcher. Open
 <http://localhost:8080/>, choose a player name and press **Insert coin**.
 
