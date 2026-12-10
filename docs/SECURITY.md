@@ -1,6 +1,6 @@
 # Arcade: security
 
-The Arcade exposes fifteen third-party game servers and a chat to the network.
+The Arcade exposes sixteen third-party game servers and a chat to the network.
 Its job is to keep doing that safely when one of the games, or a player,
 misbehaves. This document gives the threat model and the layers of defence,
 from the browser down to the kernel. Operation is in [USAGE.md](USAGE.md).
@@ -71,7 +71,8 @@ headers on the launcher:
 the `frame-ancestors` directive of a game's CSP, to the launcher origin, so
 a game can be framed by the arcade and by nobody else (clickjacking).
 Every other CSP directive of the game is kept. The iframe gets only
-`gamepad`, `fullscreen` and `autoplay`.
+`gamepad`, `fullscreen`, `autoplay`, and `accelerometer` and `gyroscope`
+for games steered by tilting the phone (Mad Marbles).
 
 **Session.** The session is a 256-bit random token, stored server-side only
 as SHA-256. The cookie is `HttpOnly`, `SameSite=Strict` and `Path=/`, and
