@@ -140,7 +140,7 @@ export function Player({ game, onExit }) {
     <div class="player" style=${{ '--accent': game.color }} onMouseMove=${(e) => { if (e.clientY < 70) showBar(); }}>
       ${url && html`
         <iframe ref=${frame} src=${url} title=${game.title} class=${phase === 'playing' ? 'on' : ''}
-          allow="gamepad; fullscreen; autoplay"
+          allow="gamepad; fullscreen; autoplay; accelerometer; gyroscope"
           referrerpolicy="no-referrer"
           onLoad=${() => { setPhase('playing'); send({ type: 'settings', settings: bridgeSettings(state.settings) }); setTimeout(focusGame, 50); }}></iframe>`}
 
