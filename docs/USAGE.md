@@ -1,6 +1,6 @@
 # Arcade: usage
 
-The Arcade puts eighteen browser games in one cabinet. You get one menu, one
+The Arcade puts nineteen browser games in one cabinet. You get one menu, one
 player name, one chat, one hall of fame and one set of controls for all of
 them. The launcher is a single Go binary. It starts every game server,
 keeps it running, shows it in a frame and takes over again when you leave
@@ -33,6 +33,7 @@ See also [DESIGN.md](DESIGN.md) (how it works) and
 | Mad Marbles | Racing | [rom/Mad-marbels](https://github.com/rom/Mad-marbels) |
 | Radium | Shoot 'em up | [rom/Radium](https://github.com/rom/Radium) |
 | Undervattensbåt | Action | [rom/Uboat](https://github.com/rom/Uboat) |
+| Hoodlum Fighter | Fighting | [rom/Hoodlum-fighter](https://github.com/rom/Hoodlum-fighter) |
 
 ---
 
@@ -60,7 +61,7 @@ make run
 ```
 
 - `make build` builds `bin/arcade`.
-- `make games` clones and builds the eighteen games into `./games`.
+- `make games` clones and builds the nineteen games into `./games`.
 - `make run` starts the launcher on <http://127.0.0.1:8080>. Use
   `make run PORT=9000` for another port; the games then use 9001–9010.
 
