@@ -1,6 +1,6 @@
 # Arcade launcher
 
-One cabinet for twenty-two browser games, with a shared menu, a shared hall of
+One cabinet for twenty-three browser games, with a shared menu, a shared hall of
 fame, chat, a list of who is online, and one set of keyboard and gamepad
 controls for every game. The launcher is a single static Go binary with a
 Preact UI. It starts each game's server, keeps it running, shows it in a
@@ -35,6 +35,7 @@ own sandboxed process in its own browser origin.
 | WW2 Air Battle | [rom/WW2-airbattle](https://github.com/rom/WW2-airbattle) |
 | Battlechess | [rom/Battlechess](https://github.com/rom/Battlechess) |
 | Droid | [rom/Droid](https://github.com/rom/Droid) |
+| 50 Hz | [rom/50Hz](https://github.com/rom/50Hz) |
 
 ## Quick start
 
@@ -52,7 +53,7 @@ make games
 make run
 ```
 
-The first command builds `bin/arcade`. The second clones and builds the twenty-two
+The first command builds `bin/arcade`. The second clones and builds the twenty-three
 games into `./games`. The third starts the launcher. Open
 <http://localhost:8080/>, choose a player name and press **Insert coin**.
 
