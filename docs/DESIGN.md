@@ -1,6 +1,6 @@
 # Arcade: design
 
-This document describes how the Arcade turns twenty independent browser games
+This document describes how the Arcade turns twenty-two independent browser games
 into one cabinet with a shared menu, chat, hall of fame and input settings,
 without changing the games. Usage is in [USAGE.md](USAGE.md). Hardening is
 in [SECURITY.md](SECURITY.md).
@@ -33,7 +33,7 @@ in [SECURITY.md](SECURITY.md).
    │   └─ <iframe src=origin B>  ◄── postMessage ──►  bridge.js│
    │                                  game client (origin B)   │
    └───────────┬────────────────────────────┬──────────────────┘
-               │ :8080                      │ :8081..8100  (or <id>.domain)
+               │ :8080                      │ :8081..8102  (or <id>.domain)
    ┌───────────▼────────────────────────────▼──────────────────┐
    │ arcade (one Go process)                                   │
    │  server ── hub (sessions, presence, chat, SSE)            │
@@ -45,12 +45,12 @@ in [SECURITY.md](SECURITY.md).
    └────┬──────────────────────────────────────────────────────┘
         │ fork+exec "arcade __sandbox-exec" (Landlock, seccomp, rlimits)
         ▼            exec
-   game servers on 127.0.0.1:19100..19119, each with its own data directory
+   game servers on 127.0.0.1:19100..19121, each with its own data directory
 ```
 
 The packages, all under `internal/`, form a reusable engine layer.
 None of them knows about a particular game: the catalog in
-`configs/arcade.json` is the only place where the twenty games are described.
+`configs/arcade.json` is the only place where the twenty-two games are described.
 
 | Package | Responsibility |
 |---------|----------------|
@@ -270,7 +270,7 @@ is Inter. Both are bundled variable fonts under the OFL, so nothing is
 loaded from third parties. Each game's cover art and accent colour drive
 the hero, the rail and the glow. Details:
 
-- twenty themes (`css/themes.css`, `js/themes.js`, `js/bg.js`). The original
+- fifteen themes (`css/themes.css`, `js/themes.js`, `js/bg.js`). The original
   look above is `app.css`; every other theme overrides its colour, font and
   shape variables under `html[data-theme="..."]` and adds a few rules of its
   own, and `bg.js` draws a matching scene. All backdrops are procedural
