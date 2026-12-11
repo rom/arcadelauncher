@@ -24,8 +24,8 @@ func load(t *testing.T, args ...string) *Config {
 
 func TestShippedConfigIsValid(t *testing.T) {
 	cfg := load(t, "-config", "../../configs/arcade.json")
-	if len(cfg.Games) != 20 {
-		t.Fatalf("want 20 games, got %d", len(cfg.Games))
+	if len(cfg.Games) != 22 {
+		t.Fatalf("want 22 games, got %d", len(cfg.Games))
 	}
 	for _, g := range cfg.Games {
 		if g.HighScores == nil || len(g.HighScores.Paths) == 0 {
