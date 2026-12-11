@@ -4,7 +4,7 @@
 # selinux-policy-dev (Debian).
 #
 # Usage: sudo deploy/selinux/build.sh [PUBLIC_PORTS] [GAME_PORTS]
-#   PUBLIC_PORTS  launcher + public game ports  (default 8080-8099)
+#   PUBLIC_PORTS  launcher + public game ports  (default 8080-8149)
 #   GAME_PORTS    loopback ports of the games   (default 19100-19199)
 # Ports 80/443 are already http_port_t, which the module allows as well.
 set -euo pipefail
@@ -14,7 +14,7 @@ if ! command -v make >/dev/null || [ ! -f /usr/share/selinux/devel/Makefile ]; t
   echo "error: SELinux policy development files not found (install selinux-policy-devel)" >&2
   exit 1
 fi
-public=${1:-8080-8099}
+public=${1:-8080-8149}
 games=${2:-19100-19199}
 
 make -f /usr/share/selinux/devel/Makefile arcade.pp

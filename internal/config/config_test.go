@@ -6,6 +6,7 @@ import (
 	"os"
 	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 	"testing"
 )
@@ -23,8 +24,8 @@ func load(t *testing.T, args ...string) *Config {
 
 func TestShippedConfigIsValid(t *testing.T) {
 	cfg := load(t, "-config", "../../configs/arcade.json")
-	if len(cfg.Games) != 19 {
-		t.Fatalf("want 19 games, got %d", len(cfg.Games))
+	if len(cfg.Games) != 20 {
+		t.Fatalf("want 20 games, got %d", len(cfg.Games))
 	}
 	for _, g := range cfg.Games {
 		if g.HighScores == nil || len(g.HighScores.Paths) == 0 {
@@ -35,6 +36,48 @@ func TestShippedConfigIsValid(t *testing.T) {
 		}
 		if g.Source == nil || g.Source.Repo == "" {
 			t.Errorf("%s: no build source", g.ID)
+		}
+	}
+}
+
+// The hardened systemd unit only lets the launcher bind the port ranges it
+// lists. With the shipped configuration every game's public and loopback
+// port must fall inside them, or the last games cannot start there.
+func TestShippedPortsFitSystemdUnit(t *testing.T) {
+	cfg := load(t, "-config", "../../configs/arcade.json")
+	unit, err := os.ReadFile("../../deploy/systemd/arcade.service")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var ranges [][2]int
+	for _, m := range regexp.MustCompile(`(?m)^SocketBindAllow=tcp:(\d+)(?:-(\d+))?$`).FindAllStringSubmatch(string(unit), -1) {
+		lo, _ := strconv.Atoi(m[1])
+		hi := lo
+		if m[2] != "" {
+			hi, _ = strconv.Atoi(m[2])
+		}
+		ranges = append(ranges, [2]int{lo, hi})
+	}
+	allowed := func(port int) bool {
+		for _, r := range ranges {
+			if port >= r[0] && port <= r[1] {
+				return true
+			}
+		}
+		return false
+	}
+	base := cfg.Routing.BasePort
+	if base == 0 {
+		base = cfg.Port + 1
+	}
+	internal := cfg.Routing.InternalBasePort
+	if internal == 0 {
+		t.Fatal("no internal base port in the shipped configuration")
+	}
+	n := len(cfg.Games)
+	for _, p := range []int{cfg.Port, base, base + n - 1, internal, internal + n - 1} {
+		if !allowed(p) {
+			t.Errorf("port %d is not in the SocketBindAllow ranges of arcade.service %v", p, ranges)
 		}
 	}
 }

@@ -45,7 +45,7 @@ type arcade_game_data_t;
 files_type(arcade_game_data_t)
 
 # public ports (launcher, game ports) and the loopback ports of the games:
-#   semanage port -a -t arcade_port_t      -p tcp 8080-8099
+#   semanage port -a -t arcade_port_t      -p tcp 8080-8149
 #   semanage port -a -t arcade_game_port_t -p tcp 19100-19199
 type arcade_port_t;
 corenet_port(arcade_port_t)

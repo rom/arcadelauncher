@@ -1,6 +1,6 @@
 # Arcade: security
 
-The Arcade exposes nineteen third-party game servers and a chat to the network.
+The Arcade exposes twenty third-party game servers and a chat to the network.
 Its job is to keep doing that safely when one of the games, or a player,
 misbehaves. This document gives the threat model and the layers of defence,
 from the browser down to the kernel. Operation is in [USAGE.md](USAGE.md).
@@ -226,7 +226,7 @@ better; a typical unhardened service scores 9.6).
 | `NoExecPaths=/`, `ExecPaths=/usr/local/bin/arcade /usr/local/lib/arcade/games` | nothing else can be executed: no shell, no curl, no interpreter |
 | `PrivateDevices=yes`, `DevicePolicy=closed`, `ProtectKernel*`, `ProtectControlGroups`, `ProtectClock`, `ProtectHostname`, `ProtectProc=invisible`, `ProcSubset=pid` | no devices, no kernel knobs, no view of other processes |
 | `RestrictNamespaces=yes`, `RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX`, `PrivateIPC=yes` | no namespace tricks, no raw or netlink sockets |
-| `SocketBindDeny=any` + `SocketBindAllow=` 80, 443, 8080, 8081-8099, 19100-19199 | even with a bug, no other port can be bound |
+| `SocketBindDeny=any` + `SocketBindAllow=` 80, 443, 8080, 8081-8149, 19100-19199 | even with a bug, no other port can be bound |
 | `SystemCallFilter=@system-service` minus `@privileged @mount @debug @raw-io @module @clock …` | syscall allow-list at the service level |
 | `MemoryDenyWriteExecute=yes`, `LockPersonality=yes`, `RestrictRealtime=yes`, `RestrictSUIDSGID=yes`, `RemoveIPC=yes` | no W^X violations, personality or RT tricks |
 | `MemoryMax=3G`, `TasksMax=1024`, `CPUQuota=400%`, `LimitNOFILE`, `LimitCORE=0` | a runaway game cannot take the host down |
@@ -250,11 +250,11 @@ Games get no outbound network and no execution of other files. They cannot
 read `arcade_var_lib_t`, `arcade_cert_t` or `arcade_etc_t`, and a
 `neverallow` rule guards this. The unit runs with `NoNewPrivileges`, so the
 transition is permitted explicitly with `nnp_transition`. The ports are
-labelled by `build.sh`, which defaults to 8080-8099 public and 19100-19199
+labelled by `build.sh`, which defaults to 8080-8149 public and 19100-19199
 for the games:
 
 ```bash
-sudo deploy/selinux/build.sh 8080-8099 19100-19199
+sudo deploy/selinux/build.sh 8080-8149 19100-19199
 ```
 
 ```bash

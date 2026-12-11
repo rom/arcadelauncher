@@ -82,7 +82,7 @@ SocketBindDeny=any
 SocketBindAllow=tcp:80
 SocketBindAllow=tcp:443
 SocketBindAllow=tcp:8080
-SocketBindAllow=tcp:8081-8099
+SocketBindAllow=tcp:8081-8149
 SocketBindAllow=tcp:19100-19199
 
 # --- system calls ------------------------------------------------------------------------
