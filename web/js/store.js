@@ -17,6 +17,7 @@ export const state = {
   toasts: [],
   unread: 0,
   sidebar: true,
+  boss: null, // {kind, seed} while boss mode hides the arcade
 };
 
 const subs = new Set();

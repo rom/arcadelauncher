@@ -416,3 +416,5 @@ input[type=range] { accent-color: var(--pink); width: 100%; }
 @media (min-width: 3400px) and (min-height: 1900px) { :root { --ui-zoom: 1.85; } }
 @media (min-width: 3800px) and (min-height: 2100px) { :root { --ui-zoom: 2; } }
 .shell, .join, .toasts, .gbar, .gtab, .loading, .hold, .overlay, .round-over, .ingame-chat, .fab-exit { zoom: var(--ui-zoom, 1); }
+.linkish { background: none; border: 0; padding: 0; color: var(--cyan); text-decoration: underline; cursor: pointer; font-size: inherit; }
+.boss-key .kbd { font-size: 14px; }

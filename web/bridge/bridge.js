@@ -10,13 +10,16 @@
 //   * a finished round (score submitted to the game's API) is reported so
 //     the launcher can take over,
 //   * the arcade's shared input settings: keyboard remapping and gamepad
-//     support for games that have none, both by synthesising key events.
+//     support for games that have none, both by synthesising key events,
+//   * boss mode: the boss key is reported to the launcher, which shows a
+//     fake work screen; meanwhile the game is frozen (animation frames held
+//     back, audio suspended, media paused, the page reported as hidden).
 // Messages are only exchanged with the launcher origin (c.launcher).
 /* global c */
 'use strict';
 
 var framed = window.parent && window.parent !== window;
-var settings = { remap: {}, gamepad: true, deadzone: 0.35, exitHold: 900, pad: null };
+var settings = { remap: {}, gamepad: true, deadzone: 0.35, exitHold: 900, pad: null, bossKey: '' };
 var BUTTONS = ['up', 'down', 'left', 'right', 'a', 'b', 'x', 'y', 'start', 'select'];
 var STD_PAD = { a: 0, b: 1, x: 2, y: 3, select: 8, start: 9, up: 12, down: 13, left: 14, right: 15 };
 
@@ -38,6 +41,9 @@ window.addEventListener('message', function (e) {
     settings.deadzone = typeof s.deadzone === 'number' ? s.deadzone : 0.35;
     settings.exitHold = typeof s.exitHold === 'number' ? s.exitHold : 900;
     settings.pad = s.pad && typeof s.pad === 'object' ? s.pad : null;
+    settings.bossKey = typeof s.bossKey === 'string' ? s.bossKey : '';
+  } else if (m.type === 'boss') {
+    freeze(!!m.on);
   } else if (m.type === 'focus') {
     try { window.focus(); } catch (err) { /* ignore */ }
   } else if (m.type === 'release') {
@@ -88,18 +94,19 @@ function releaseAll() { Object.keys(held).forEach(release); }
 // --- keyboard: exit / menu hot keys and remapping ---------------------------
 
 var escDown = 0, escTimer = 0;
+var rAF = window.requestAnimationFrame.bind(window), cAF = window.cancelAnimationFrame.bind(window);
 function holdProgress(start, kind) {
-  cancelAnimationFrame(escTimer);
+  cAF(escTimer);
   function tick() {
     var p = Math.min(1, (performance.now() - start) / settings.exitHold);
     post({ type: 'exitProgress', progress: p, via: kind });
     if (p >= 1) { escDown = 0; releaseAll(); post({ type: 'exit', reason: kind }); return; }
-    escTimer = requestAnimationFrame(tick);
+    escTimer = rAF(tick);
   }
-  escTimer = requestAnimationFrame(tick);
+  escTimer = rAF(tick);
 }
 function holdCancel(kind) {
-  cancelAnimationFrame(escTimer);
+  cAF(escTimer);
   post({ type: 'exitProgress', progress: 0, via: kind });
 }
 
@@ -112,6 +119,13 @@ function isEditable(el) {
 function onKey(e) {
   if (synthetic && synthetic.has(e)) return;
   var down = e.type === 'keydown';
+  if (framed && settings.bossKey && e.code === settings.bossKey && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    e.preventDefault(); e.stopImmediatePropagation();
+    // freeze at once (no round trip); the launcher confirms with boss {on}
+    if (down && !e.repeat) { freeze(true); post({ type: 'boss' }); }
+    return;
+  }
+  if (frozen) { e.preventDefault(); e.stopImmediatePropagation(); return; }
   if (framed && e.code === 'Escape') {
     if (down && !e.repeat && !escDown) { escDown = performance.now(); holdProgress(escDown, 'keyboard'); }
     if (!down && escDown) { escDown = 0; holdCancel('keyboard'); }
@@ -184,7 +198,7 @@ function pollPads() {
   } else if (comboStart) { comboStart = 0; holdCancel('gamepad'); }
   if (any.home && !homeDown) post({ type: 'menu' });
   homeDown = !!any.home;
-  if (settings.gamepad && !c.nativeGamepad && !comboStart) {
+  if (settings.gamepad && !c.nativeGamepad && !comboStart && !frozen) {
     BUTTONS.forEach(function (b) {
       var code = c.keys[b];
       if (!code) return;
@@ -193,9 +207,118 @@ function pollPads() {
       padState[b] = !!any[b];
     });
   }
-  requestAnimationFrame(pollPads);
+  rAF(pollPads);
 }
-if (framed && navigator.getGamepads) requestAnimationFrame(pollPads);
+if (framed && navigator.getGamepads) rAF(pollPads);
+
+// --- boss mode: freeze the game ------------------------------------------------
+// The game must not run on (or make noise) behind the fake work screen. The
+// bridge runs before any game script, so it can wrap the APIs games use:
+//   * requestAnimationFrame callbacks are held back while frozen and
+//     scheduled again on thaw, so rAF game loops stop where they are,
+//   * every AudioContext the game creates is suspended (and resumed after),
+//   * playing <audio>/<video> elements are paused, and new play() calls
+//     wait for the thaw,
+//   * document.hidden / visibilityState report a hidden page and the
+//     visibilitychange and blur events are sent, so games with their own
+//     pause-on-hide logic pause (timer-driven games rely on this).
+
+var frozen = false;
+var frames = {}; // our rAF id -> {cb, real}
+var rafSeq = 0;
+if (framed) {
+  var runFrame = function (id, t) {
+    var h = frames[id];
+    if (!h) return;
+    if (frozen) { h.real = 0; return; }
+    delete frames[id];
+    h.cb(t);
+  };
+  window.requestAnimationFrame = function (cb) {
+    var id = ++rafSeq;
+    frames[id] = { cb: cb, real: frozen ? 0 : rAF(function (t) { runFrame(id, t); }) };
+    return id;
+  };
+  window.cancelAnimationFrame = function (id) {
+    var h = frames[id];
+    if (!h) return;
+    if (h.real) cAF(h.real);
+    delete frames[id];
+  };
+}
+
+var contexts = [], suspended = [], paused = [], pendingPlays = [];
+if (framed && typeof Proxy === 'function' && typeof Reflect === 'object') {
+  ['AudioContext', 'webkitAudioContext'].forEach(function (name) {
+    var C = window[name];
+    if (typeof C !== 'function') return;
+    window[name] = new Proxy(C, {
+      construct: function (target, args, nt) {
+        var ctx = Reflect.construct(target, args, nt);
+        contexts.push(ctx);
+        if (frozen && ctx.suspend) ctx.suspend().catch(function () {});
+        return ctx;
+      }
+    });
+  });
+}
+var mediaPlay = window.HTMLMediaElement && HTMLMediaElement.prototype.play;
+var media = [];
+if (framed && mediaPlay) {
+  HTMLMediaElement.prototype.play = function () {
+    if (media.indexOf(this) < 0) media.push(this);
+    if (frozen) {
+      var el = this;
+      return new Promise(function (resolve, reject) { pendingPlays.push([el, resolve, reject]); });
+    }
+    return mediaPlay.apply(this, arguments);
+  };
+}
+
+function fakeHidden(on) {
+  try {
+    if (on) {
+      Object.defineProperty(document, 'hidden', { configurable: true, get: function () { return true; } });
+      Object.defineProperty(document, 'visibilityState', { configurable: true, get: function () { return 'hidden'; } });
+    } else {
+      delete document.hidden;
+      delete document.visibilityState;
+    }
+  } catch (e) { /* ignore */ }
+}
+
+function freeze(on) {
+  if (!framed || on === frozen) return;
+  frozen = on;
+  if (on) {
+    releaseAll();
+    if (escDown) { escDown = 0; holdCancel('keyboard'); }
+    suspended = [];
+    contexts.forEach(function (ctx) {
+      if (ctx.state === 'running' && ctx.suspend) { suspended.push(ctx); ctx.suspend().catch(function () {}); }
+    });
+    paused = [];
+    var els = media.slice();
+    Array.prototype.forEach.call(document.querySelectorAll('audio, video'), function (el) { if (els.indexOf(el) < 0) els.push(el); });
+    els.forEach(function (el) { if (!el.paused) { paused.push(el); el.pause(); } });
+    fakeHidden(true);
+    document.dispatchEvent(new Event('visibilitychange'));
+    window.dispatchEvent(new Event('blur'));
+  } else {
+    fakeHidden(false);
+    suspended.forEach(function (ctx) { if (ctx.resume) ctx.resume().catch(function () {}); });
+    suspended = [];
+    paused.forEach(function (el) { mediaPlay.call(el).catch(function () {}); });
+    paused = [];
+    pendingPlays.splice(0).forEach(function (p) { mediaPlay.call(p[0]).then(p[1], p[2]); });
+    document.dispatchEvent(new Event('visibilitychange'));
+    window.dispatchEvent(new Event('focus'));
+    Object.keys(frames).forEach(function (id) {
+      var h = frames[id];
+      if (h && !h.real) h.real = rAF(function (t) { runFrame(id, t); });
+    });
+  }
+}
 
 // --- end of round detection ---------------------------------------------------
 

@@ -39,6 +39,8 @@ const DEFAULTS = {
   motion: true,
   autoReturn: 20,
   theme: '', // '' = the arcade's default (config.theme)
+  bossKey: 'F8', // boss mode on/off; '' = off
+  bossView: 'random', // random | excel | powerpoint | word | browser
 };
 
 export function loadSettings() {
@@ -60,7 +62,7 @@ export function effectiveRemap(s) {
 }
 
 export function bridgeSettings(s) {
-  return { remap: effectiveRemap(s), gamepad: s.gamepad, deadzone: s.deadzone, exitHold: s.exitHold };
+  return { remap: effectiveRemap(s), gamepad: s.gamepad, deadzone: s.deadzone, exitHold: s.exitHold, bossKey: s.bossKey || '' };
 }
 
 export function keyLabel(code) {
@@ -70,7 +72,7 @@ export function keyLabel(code) {
   const names = {
     ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', Space: 'Space', Enter: 'Enter',
     Escape: 'Esc', Backspace: '⌫', Tab: 'Tab', ShiftLeft: 'L-Shift', ShiftRight: 'R-Shift',
-    ControlLeft: 'L-Ctrl', ControlRight: 'R-Ctrl', AltLeft: 'Alt', Slash: '/',
+    ControlLeft: 'L-Ctrl', ControlRight: 'R-Ctrl', AltLeft: 'Alt', Slash: '/', Backquote: '`', Pause: 'Pause', ScrollLock: 'Scroll Lock',
   };
   return names[code] || code;
 }

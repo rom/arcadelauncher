@@ -5,7 +5,9 @@ fame, chat, a list of who is online, and one set of keyboard and gamepad
 controls for every game. The launcher is a single static Go binary with a
 Preact UI. It starts each game's server, keeps it running, shows it in a
 frame and takes over again when you leave the game. Each game runs as its
-own sandboxed process in its own browser origin.
+own sandboxed process in its own browser origin. And when someone walks
+by, the boss key (F8) pauses the game behind a spreadsheet, a slide deck, a
+report or a code wiki.
 
 <p align="center">
   <img src="docs/images/arcade-games.webp" alt="The Arcade launcher: game picker, controls, online list and lobby chat" width="900">
