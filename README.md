@@ -7,42 +7,44 @@ Preact UI. It starts each game's server, keeps it running, shows it in a
 frame and takes over again when you leave the game. Each game runs as its
 own sandboxed process in its own browser origin. And when someone walks
 by, the boss key (F8) pauses the game behind a spreadsheet, a slide deck, a
-report or a code wiki.
+report or a code wiki. Players can sort the games, put them in their own
+folders, hide the ones they never play, and lock games (and the settings)
+behind a parent PIN.
 
 <p align="center">
   <img src="docs/images/arcade-games.webp" alt="The Arcade launcher: game picker, controls, online list and lobby chat" width="900">
 </p>
 
-| Game | Repository |
-|------|------------|
-| Crish Crash | [rom/Crishcrash](https://github.com/rom/Crishcrash) |
-| Dashing Boulders | [rom/Dashing-bolders](https://github.com/rom/Dashing-bolders) |
-| Pax Max | [rom/Paxmax](https://github.com/rom/Paxmax) |
-| Stars 'n' Asteroids | [rom/Stars_n_Asteroids](https://github.com/rom/Stars_n_Asteroids) |
-| Tetrox | [rom/Tetrox](https://github.com/rom/Tetrox) |
-| Wizard Pinball | [rom/Wizard_Pinball](https://github.com/rom/Wizard_Pinball) |
-| Lords of the Lowlands | [rom/Lords_of_the_Lowlands](https://github.com/rom/Lords_of_the_Lowlands) |
-| Star Defender | [rom/Star_Defender](https://github.com/rom/Star_Defender) |
-| Star Invaders | [rom/Star_invaders](https://github.com/rom/Star_invaders) |
-| Rivets 'n' Ruin | [rom/rivets_n_ruin](https://github.com/rom/rivets_n_ruin) |
-| Walle the Worm | [rom/walle-the-worm](https://github.com/rom/walle-the-worm) |
-| Minimotors | [rom/minimotors](https://github.com/rom/minimotors) |
-| BZT | [rom/BZT](https://github.com/rom/BZT) |
-| Noxxaz | [rom/Noxxaz](https://github.com/rom/Noxxaz) |
-| Patch Tuesday | [rom/Patch-tuesday](https://github.com/rom/Patch-tuesday) |
-| Mad Marbles | [rom/Mad-marbels](https://github.com/rom/Mad-marbels) |
-| Radium | [rom/Radium](https://github.com/rom/Radium) |
-| Undervattensbåt | [rom/Uboat](https://github.com/rom/Uboat) |
-| Hoodlum Fighter | [rom/Hoodlum-fighter](https://github.com/rom/Hoodlum-fighter) |
-| WW2 Air Battle | [rom/WW2-airbattle](https://github.com/rom/WW2-airbattle) |
-| Battlechess | [rom/Battlechess](https://github.com/rom/Battlechess) |
-| Droid | [rom/Droid](https://github.com/rom/Droid) |
-| 50 Hz | [rom/50Hz](https://github.com/rom/50Hz) |
-| Wolf van Doomstein | [rom/Wolf-van-doomstein](https://github.com/rom/Wolf-van-doomstein) |
-| Backroom Poker | [rom/BackroomPoker](https://github.com/rom/BackroomPoker) |
-| Cat Conflict | [rom/CatConflict](https://github.com/rom/CatConflict) |
-| PetEmulator | [rom/PetEmulator](https://github.com/rom/PetEmulator) |
-| PoolnSnooker | [rom/PoolnSnooker](https://github.com/rom/PoolnSnooker) |
+| Game | Type | Players | What it is | Repository |
+|------|------|---------|------------|------------|
+| Crish Crash | Puzzle | 1 | Match-three with gems, boosters, ice and time bombs; 12 levels | [rom/Crishcrash](https://github.com/rom/Crishcrash) |
+| Dashing Boulders | Action puzzle | 1 | Dig through caves, dodge falling boulders and monsters, collect gems; 12 caves | [rom/Dashing-bolders](https://github.com/rom/Dashing-bolders) |
+| Pax Max | Maze | 1 | Eat every dot in neon mazes while four ghosts chase you | [rom/Paxmax](https://github.com/rom/Paxmax) |
+| Stars 'n' Asteroids | Shooter | 1 | Thrust-and-rotate space shooter against rocks, saucers and bosses; 35 levels | [rom/Stars_n_Asteroids](https://github.com/rom/Stars_n_Asteroids) |
+| Tetrox | Puzzle | 1 | Falling-block puzzle with hold, ghost piece and T-spins; 30 levels | [rom/Tetrox](https://github.com/rom/Tetrox) |
+| Wizard Pinball | Pinball | 1-4 | Physics pinball, 2D or 3D, ten tables, table editor, online multiplayer | [rom/Wizard_Pinball](https://github.com/rom/Wizard_Pinball) |
+| Lords of the Lowlands | Strategy | 1-8 online | Isometric real-time strategy from the Dawn Age to the stars, vs AI or online | [rom/Lords_of_the_Lowlands](https://github.com/rom/Lords_of_the_Lowlands) |
+| Star Defender | Shooter | 1 | Side-scrolling shooter: save your colonists from abduction; 30 waves | [rom/Star_Defender](https://github.com/rom/Star_Defender) |
+| Star Invaders | Shooter | 1 | Fixed shooter against descending alien fleets, bosses and power-ups; 25 levels | [rom/Star_invaders](https://github.com/rom/Star_invaders) |
+| Rivets 'n' Ruin | Shooter | 1-2 | Fly low over enemy capital ships and wreck their guns; upgrades, bosses, co-op | [rom/rivets_n_ruin](https://github.com/rom/rivets_n_ruin) |
+| Walle the Worm | Snake | 1 | Snake game: grow a hungry worm through 30 levels in six worlds | [rom/walle-the-worm](https://github.com/rom/walle-the-worm) |
+| Minimotors | Racing | 1-4 | Top-down mini-car racing on 12 tracks, vs AI or up to four friends | [rom/minimotors](https://github.com/rom/minimotors) |
+| BZT | 3D shooter | 1 | First-person wireframe tank battle across 12 sectors | [rom/BZT](https://github.com/rom/BZT) |
+| Noxxaz | Shooter | 1 | Isometric flying shooter: steer altitude through fortress walls; 24 levels | [rom/Noxxaz](https://github.com/rom/Noxxaz) |
+| Patch Tuesday | Puzzle | 1 | Falling-block puzzle about patching servers before the maintenance window closes | [rom/Patch-tuesday](https://github.com/rom/Patch-tuesday) |
+| Mad Marbles | Racing | 1 | Roll a marble down isometric obstacle courses against the clock | [rom/Mad-marbels](https://github.com/rom/Mad-marbels) |
+| Radium | Shoot 'em up | 1 | Shoot-em-up over giant dreadnoughts, then land to blow the reactor; 12 ships | [rom/Radium](https://github.com/rom/Radium) |
+| Undervattensbåt | Action | 1 | Submarine action: periscope, torpedoes and depth-charge dodging; 24 levels | [rom/Uboat](https://github.com/rom/Uboat) |
+| Hoodlum Fighter | Fighting | 1-2 | 2D street fighter with specials, combos and supers; 20 fighters, 40 levels | [rom/Hoodlum-fighter](https://github.com/rom/Hoodlum-fighter) |
+| WW2 Air Battle | Shoot 'em up | 1 | Vertical-scrolling WW2 air shooter, four planes, 40 missions per campaign | [rom/WW2-airbattle](https://github.com/rom/WW2-airbattle) |
+| Battlechess | Strategy | 1 | Chess where every capture is decided by a real-time duel; 40 armies | [rom/Battlechess](https://github.com/rom/Battlechess) |
+| Droid | Action / Hacking | 1 | Top-down shooter: hack enemy robots and take over their bodies; 40 decks | [rom/Droid](https://github.com/rom/Droid) |
+| 50 Hz | Arcade strategy | 1 | Real-time power-grid balancing: keep the frequency at 50 Hz; 40 levels | [rom/50Hz](https://github.com/rom/50Hz) |
+| Wolf van Doomstein | FPS | 1 | Retro first-person shooter: 40 floors of demons, secrets and bosses | [rom/Wolf-van-doomstein](https://github.com/rom/Wolf-van-doomstein) |
+| Backroom Poker | Cards | 1 | Poker (Hold'em, Omaha, Stud and more) against computer players with personalities | [rom/BackroomPoker](https://github.com/rom/BackroomPoker) |
+| Cat Conflict | Tower defense | 1 | Tower defense with cat clans against big-cat bosses; 40 levels | [rom/CatConflict](https://github.com/rom/CatConflict) |
+| PetEmulator | Action sandbox | 1 | Silly 3D pet sandbox: play a goat, cat, dog or frog through 40 levels of mischief | [rom/PetEmulator](https://github.com/rom/PetEmulator) |
+| PoolnSnooker | Sports | 1 | Pool and snooker with real ball physics against 16 computer opponents | [rom/PoolnSnooker](https://github.com/rom/PoolnSnooker) |
 
 ## Quick start
 

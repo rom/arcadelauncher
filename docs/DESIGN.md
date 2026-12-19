@@ -267,7 +267,7 @@ plenty for this amount of state.
 |------|---------|
 | `js/app.js` | shell, top bar, tabs, event stream, play/exit flow |
 | `js/views/join.js` | "insert coin" screen |
-| `js/views/games.js` | hero, cover art, game rail |
+| `js/views/games.js` | hero, cover art, game rail, folder bar, sort menu |
 | `js/views/fame.js` | podium and per-game tables |
 | `js/views/settings.js` | key binder, presets, pad tester, theme picker, toggles |
 | `js/views/sidebar.js` | online list and chat (also used in game) |
@@ -278,6 +278,8 @@ plenty for this amount of state.
 | `js/themes.js` | the list of themes; applies the active one to `<html data-theme>` |
 | `js/sfx.js` | UI sounds synthesized with WebAudio (no audio files) |
 | `js/settings.js` | input and look settings in localStorage |
+| `js/library.js` | the player's folders, hidden games and sort order; the list of games the lobby shows |
+| `js/childlock.js`, `js/sha256.js` | child lock: the parent PIN (salted SHA-256, own implementation since `crypto.subtle` needs a secure context), locked games, the PIN pad |
 
 **Visual design.** The look is a synthwave arcade at night: a canvas with
 a starfield, a striped sun and a perspective grid scrolling towards the
@@ -306,8 +308,19 @@ the hero, the rail and the glow. Details:
 - a layout that turns the sidebar into a drawer below 900 px.
 
 **Controls.** The menu is fully usable with keyboard and gamepad (D-pad,
-A/B, bumpers for tabs), so the arcade works on a TV. The focus ring follows
-the selection, and the selected card scrolls into view.
+A/B, bumpers for tabs, X/Y for folders and sort), so the arcade works on a
+TV. The focus ring follows the selection, and the selected card scrolls into
+view (except when the mouse picked it: scrolling would slide other cards
+under the pointer and select them in turn).
+
+**Library and child lock.** Folders, hidden games, the sort order and the
+child lock are per browser, in the same localStorage settings as the rest:
+the server knows nothing about them, and games are still identified by
+their catalog id, so a folder survives catalog changes (unknown ids are
+ignored). The selection is a game id, not an index, so it stays put when
+the list is sorted, filtered or reloaded. The lock is a deterrent, checked
+in the UI before a game starts and before Settings render; a game's own
+origin stays reachable.
 
 ## 9. Lifecycle and failure handling
 

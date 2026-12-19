@@ -5,6 +5,8 @@ import { sfx } from '../sfx.js';
 import { THEMES, themeById } from '../themes.js';
 import { BOSS_VIEWS, toggleBoss } from './boss.js';
 import { BUTTONS, BUTTON_LABELS, PRESETS, effectiveRemap, keyLabel, saveSettings } from '../settings.js';
+import { lockOn, isLocked, askPin, requirePin, setPin, disableLock, setGameLock, clearGameLocks } from '../childlock.js';
+import { renameFolder, deleteFolder, setHidden, cleanName, FOLDER_NAME_MAX } from '../library.js';
 
 export function update(patch) {
   const s = { ...state.settings, ...patch };
@@ -125,7 +127,105 @@ function PadTester() {
     </div>`);
 }
 
+function ChildLock() {
+  const s = state.settings;
+  const [confirm, setConfirm] = useState(false);
+  const on = lockOn(s);
+  const games = state.games;
+  async function enable() {
+    const pin = await askPin({ mode: 'new', title: on ? 'Change the PIN' : 'Set a parent PIN' });
+    if (!pin) return;
+    const first = !on;
+    setPin(pin);
+    set({ settingsUnlocked: true });
+    toast(first ? '🔒 Child lock on. Settings now ask for the PIN; pick the games to lock below.' : 'PIN changed.', 'ok');
+  }
+  const locked = on ? s.lock.games.filter((id) => games.some((g) => g.id === id)).length : 0;
+  return html`
+    <div class="panel wide">
+      <h2>Child lock</h2>
+      <p class="small">A parent PIN (${'4–8'} digits) that locked games ask for before they start. While the lock is on, these
+        Settings ask for it too. It is kept in this browser only: a deterrent for children, not a security barrier.</p>
+      ${!on ? html`
+        <div class="row"><button class="btn small" onClick=${enable}>🔒 Set a PIN and turn on</button></div>` : html`
+        <div class="row">
+          <span class="lock-state">🔒 On · ${locked} locked game${locked === 1 ? '' : 's'}</span>
+          <button class="btn small ghost" onClick=${enable}>Change PIN</button>
+          ${locked > 0 && html`<button class="btn small ghost" onClick=${() => { clearGameLocks(); toast('All game locks removed.'); }}>Unlock all games</button>`}
+          ${confirm
+            ? html`<button class="btn small danger" onClick=${() => { disableLock(); setConfirm(false); toast('Child lock turned off.', 'ok'); }}>Turn off the child lock?</button>
+                   <button class="btn small ghost" onClick=${() => setConfirm(false)}>Keep it</button>`
+            : html`<button class="btn small ghost" onClick=${() => setConfirm(true)}>Turn off completely</button>`}
+        </div>
+        <div class="small">Locked games (switch a game off to remove its lock):</div>
+        <div class="lock-games">
+          ${games.map((g) => html`
+            <label class="toggle" key=${g.id}>
+              <input type="checkbox" checked=${isLocked(g.id, s)} onChange=${(e) => setGameLock(g.id, e.target.checked)} />
+              <span class="sw"></span><span>${g.title}</span>
+            </label>`)}
+        </div>`}
+    </div>`;
+}
+
+function Library() {
+  const lib = state.settings.library;
+  const [edit, setEdit] = useState(null);
+  const [name, setName] = useState('');
+  const title = (id) => { const g = state.games.find((x) => x.id === id); return g ? g.title : id; };
+  const hidden = lib.hidden.filter((id) => state.games.some((g) => g.id === id));
+  return html`
+    <div class="panel">
+      <h2>Game library</h2>
+      <p class="small">Folders and hidden games, kept in this browser. In the games list, use <b>📁 Folders</b>
+        and <b>🙈 Hide</b> on a game, or drag its card onto a folder.</p>
+      <div class="small">Folders</div>
+      ${lib.folders.length === 0 && html`<p class="small">None yet.</p>`}
+      <ul class="lib-list">
+        ${lib.folders.map((f) => html`
+          <li key=${f.id}>
+            ${edit === f.id
+              ? html`<form class="row" onSubmit=${(e) => { e.preventDefault(); if (renameFolder(f.id, name)) setEdit(null); }}>
+                  <input value=${name} maxlength=${FOLDER_NAME_MAX} aria-label="Folder name" onInput=${(e) => setName(e.target.value)} />
+                  <button class="btn small" disabled=${!cleanName(name)}>Save</button>
+                </form>`
+              : html`<span>📁 ${f.name} <small>${f.games.length}</small></span>
+                <button class="btn small ghost" onClick=${() => { setEdit(f.id); setName(f.name); }}>Rename</button>
+                <button class="btn small ghost" onClick=${() => { deleteFolder(f.id); toast('Folder “' + f.name + '” deleted.'); }}>Delete</button>`}
+          </li>`)}
+      </ul>
+      <div class="small">Hidden games</div>
+      ${hidden.length === 0 && html`<p class="small">None: every game is in the list.</p>`}
+      <ul class="lib-list">
+        ${hidden.map((id) => html`
+          <li key=${id}><span>🙈 ${title(id)}</span>
+            <button class="btn small ghost" onClick=${() => setHidden(id, false)}>Show again</button></li>`)}
+      </ul>
+    </div>`;
+}
+
+// LockedSettings stands in for Settings until the parent PIN is entered.
+function LockedSettings() {
+  const ask = async () => { if (await requirePin('Settings are locked')) set({ settingsUnlocked: true }); };
+  useEffect(() => { if (!state.pin) ask(); }, []);
+  return html`
+    <section class="settings">
+      <h1>Settings</h1>
+      <div class="panel locked-settings">
+        <div class="pin-lock" aria-hidden="true">🔒</div>
+        <h2>Locked by a parent</h2>
+        <p class="small">The child lock is on. Enter the parent PIN to change settings.</p>
+        <button class="btn" onClick=${ask}>Enter PIN</button>
+      </div>
+    </section>`;
+}
+
 export function Settings() {
+  if (lockOn() && !state.settingsUnlocked) return html`<${LockedSettings} />`;
+  return html`<${SettingsPanels} />`;
+}
+
+function SettingsPanels() {
   const s = state.settings;
   const [name, setName] = useState(state.me ? state.me.name : '');
   async function rename(e) {
@@ -209,6 +309,9 @@ export function Settings() {
             ${s.bossKey ? html` Press <kbd>${keyLabel(s.bossKey)}</kbd> to try it, or ` : ' '}
             <button class="linkish" onClick=${() => toggleBoss(true)}>preview it now</button> (close the window with ✕ to come back).</p>
         </div>
+
+        <${ChildLock} />
+        <${Library} />
 
         <div class="panel wide">
           <h2>Theme</h2>

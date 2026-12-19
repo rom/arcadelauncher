@@ -24,6 +24,7 @@ type GameInfo struct {
 	Description   string            `json:"description"`
 	Genre         string            `json:"genre"`
 	Year          int               `json:"year,omitempty"`
+	Released      string            `json:"released,omitempty"`
 	Color         string            `json:"color"`
 	Cover         string            `json:"cover,omitempty"`
 	Players       string            `json:"players"`
@@ -68,7 +69,7 @@ func (s *Server) games(r *http.Request) []GameInfo {
 		}
 		gi := GameInfo{
 			ID: g.ID, Title: g.Title, Tagline: g.Tagline, Description: g.Description, Genre: g.Genre,
-			Year: g.Year, Color: g.Color, Cover: g.Cover, Players: g.Players, Tags: g.Tags,
+			Year: g.Year, Released: g.Released, Color: g.Color, Cover: g.Cover, Players: g.Players, Tags: g.Tags,
 			Controls: g.Controls, Keys: g.Keys, NativeGamepad: g.NativeGamepad,
 			Origin: s.cfg.GameOrigin(i, r.Host), HasScores: g.HighScores != nil,
 			Playing: playing[g.ID],

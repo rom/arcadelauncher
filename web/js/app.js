@@ -14,6 +14,8 @@ import { Settings } from './views/settings.js';
 import { Sidebar } from './views/sidebar.js';
 import { Player } from './views/player.js';
 import { Boss, toggleBoss } from './views/boss.js';
+import { selectedGame, moveSelection, cycleView, cycleSort } from './library.js';
+import { PinDialog, isLocked, requirePin, navPin } from './childlock.js';
 
 set({ settings: loadSettings() });
 
@@ -23,9 +25,7 @@ const TABS = [['games', 'Games'], ['fame', 'Hall of Fame'], ['settings', 'Settin
 
 async function loadGames() {
   const r = await api.games();
-  const keep = state.games[state.selected] && state.games[state.selected].id;
-  const idx = keep ? Math.max(0, r.games.findIndex((g) => g.id === keep)) : state.selected;
-  set({ games: r.games, selected: idx });
+  set({ games: r.games });
 }
 async function loadScores() {
   set({ scores: await api.scores() });
@@ -68,8 +68,10 @@ function applyStatuses(list) {
 
 // --- actions -----------------------------------------------------------------
 
-function play(g) {
-  if (!g || state.view === 'play') return;
+async function play(g) {
+  if (!g || state.view === 'play' || state.pin) return;
+  if (isLocked(g.id) && !(await requirePin(g.title + ' is locked', 'Enter the parent PIN to play'))) return;
+  if (state.view === 'play') return;
   sfx.select();
   set({ view: 'play', playing: g, prevView: state.view === 'play' ? 'games' : state.view });
 }
@@ -85,6 +87,7 @@ function exitGame() {
 
 function onButton(b) {
   if (!state.me || state.view === 'play' || state.boss) return false;
+  if (state.pin) return navPin(b);
   const tabs = TABS.map((t) => t[0]);
   const ti = tabs.indexOf(state.view);
   if (b === 'next' || b === 'prev') {
@@ -97,11 +100,11 @@ function onButton(b) {
     if (b === 'b') { sfx.back(); set({ view: 'games' }); return true; }
     return false;
   }
-  const n = state.games.length;
-  if (!n) return false;
-  if (b === 'left' || b === 'up') { sfx.move(); set({ selected: (state.selected + n - 1) % n }); return true; }
-  if (b === 'right' || b === 'down') { sfx.move(); set({ selected: (state.selected + 1) % n }); return true; }
-  if (b === 'a' || b === 'start') { play(state.games[state.selected]); return true; }
+  if (b === 'x') { sfx.move(); cycleView(1); return true; }
+  if (b === 'y') { sfx.move(); cycleSort(); return true; }
+  if (b === 'left' || b === 'up') { if (moveSelection(-1)) sfx.move(); return true; }
+  if (b === 'right' || b === 'down') { if (moveSelection(1)) sfx.move(); return true; }
+  if (b === 'a' || b === 'start') { play(selectedGame()); return true; }
   return false;
 }
 
@@ -139,7 +142,7 @@ function App() {
   const bg = useRef();
   useEffect(() => {
     bg.current = startBackground(canvas.current, () => {
-      const g = state.view === 'games' ? state.games[state.selected] : null;
+      const g = state.view === 'games' ? selectedGame() : null;
       return g ? g.color : '#ff4fd8';
     }, () => activeTheme(state.settings, state.config).id);
     // the boss key works everywhere: lobby, settings, join screen and, via
@@ -168,7 +171,9 @@ function App() {
     if (s.view === 'play' || s.boss) bg.current.pause();
     else if (s.settings.motion) bg.current.resume();
     else bg.current.still();
-  }, [s.view, s.settings, s.selected, s.config, !!s.boss]);
+  }, [s.view, s.settings, s.selectedId, s.config, !!s.boss]);
+  // the PIN opens Settings for one visit only
+  useEffect(() => { if (s.view !== 'settings' && s.settingsUnlocked) set({ settingsUnlocked: false }); }, [s.view]);
 
   const joined = !!s.me;
   return html`
@@ -188,6 +193,7 @@ function App() {
         </div>
       </div>
       ${s.view === 'play' && s.playing && html`<${Player} game=${gameById(s.playing.id) || s.playing} onExit=${exitGame} />`}`}
+    ${s.pin && html`<${PinDialog} key=${s.pin.title + s.pin.mode} />`}
     <${Toasts} />
     ${s.boss && html`<${Boss} key=${s.boss.seed} />`}`;
 }

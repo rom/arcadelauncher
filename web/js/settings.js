@@ -41,12 +41,39 @@ const DEFAULTS = {
   theme: '', // '' = the arcade's default (config.theme)
   bossKey: 'F8', // boss mode on/off; '' = off
   bossView: 'random', // random | excel | powerpoint | word | browser
+  // the player's own arrangement of the catalog (see library.js)
+  library: { folders: [], hidden: [], sort: 'arcade', folder: 'all' },
+  // child lock: a salted SHA-256 of the parent PIN and the locked games;
+  // an empty hash means the lock is off (see childlock.js)
+  lock: { salt: '', hash: '', games: [] },
 };
+
+const strings = (a) => (Array.isArray(a) ? a.filter((x) => typeof x === 'string') : []);
+
+function cleanLibrary(l) {
+  l = l && typeof l === 'object' ? l : {};
+  const folders = (Array.isArray(l.folders) ? l.folders : [])
+    .filter((f) => f && typeof f.id === 'string' && typeof f.name === 'string')
+    .map((f) => ({ id: f.id, name: f.name.slice(0, 24), games: strings(f.games) }));
+  const folder = typeof l.folder === 'string' ? l.folder : 'all';
+  return {
+    folders,
+    hidden: strings(l.hidden),
+    sort: typeof l.sort === 'string' ? l.sort : 'arcade',
+    folder: folder === 'all' || folder === 'hidden' || folders.some((f) => f.id === folder) ? folder : 'all',
+  };
+}
+
+function cleanLock(l) {
+  l = l && typeof l === 'object' ? l : {};
+  const hash = typeof l.hash === 'string' && /^[0-9a-f]{64}$/.test(l.hash) ? l.hash : '';
+  return { salt: hash && typeof l.salt === 'string' ? l.salt : '', hash, games: hash ? strings(l.games) : [] };
+}
 
 export function loadSettings() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || '{}');
-    return { ...DEFAULTS, ...s, remap: { ...(s.remap || {}) } };
+    return { ...DEFAULTS, ...s, remap: { ...(s.remap || {}) }, library: cleanLibrary(s.library), lock: cleanLock(s.lock) };
   } catch {
     return { ...DEFAULTS };
   }

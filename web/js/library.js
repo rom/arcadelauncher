@@ -1,0 +1,207 @@
+// The player's game library: user-named folders, hidden games and the sort
+// order. Everything lives in the browser's settings (localStorage), so each
+// browser keeps its own arrangement of the arcade's catalog.
+import { state, set } from './store.js';
+import { saveSettings } from './settings.js';
+
+export const SORTS = [
+  ['arcade', 'Arcade order'],
+  ['az', 'A → Z'],
+  ['za', 'Z → A'],
+  ['category', 'Category'],
+  ['newest', 'Newest first'],
+  ['oldest', 'Oldest first'],
+];
+
+export const ALL = 'all';
+export const HIDDEN = 'hidden';
+export const FOLDER_NAME_MAX = 24;
+
+// patchSettings saves a change to the settings and publishes it.
+export function patchSettings(patch) {
+  const s = { ...state.settings, ...patch };
+  saveSettings(s);
+  set({ settings: s });
+}
+
+function patchLibrary(fn) {
+  patchSettings({ library: fn(state.settings.library) });
+}
+
+export function library() {
+  return state.settings.library;
+}
+
+const byTitle = (a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base', numeric: true });
+
+function sorted(list, sort) {
+  const out = [...list];
+  switch (sort) {
+    case 'az': return out.sort(byTitle);
+    case 'za': return out.sort((a, b) => byTitle(b, a));
+    case 'category': return out.sort((a, b) => (a.genre || '').localeCompare(b.genre || '') || byTitle(a, b));
+    // games without a date go last either way
+    case 'newest': return out.sort((a, b) => (b.released || '').localeCompare(a.released || '') || byTitle(a, b));
+    case 'oldest': return out.sort((a, b) => (a.released || '\uffff').localeCompare(b.released || '\uffff') || byTitle(a, b));
+    default: return out;
+  }
+}
+
+let memo = { games: null, lib: null, list: [] };
+
+// visibleGames is the list the lobby shows: the current folder's games,
+// without hidden ones (or only hidden ones in the Hidden view), sorted.
+export function visibleGames(s = state) {
+  const lib = s.settings.library;
+  if (memo.games === s.games && memo.lib === lib) return memo.list;
+  const hidden = new Set(lib.hidden);
+  let list;
+  if (lib.folder === HIDDEN) list = s.games.filter((g) => hidden.has(g.id));
+  else {
+    const f = lib.folders.find((x) => x.id === lib.folder);
+    const inFolder = f ? new Set(f.games) : null;
+    list = s.games.filter((g) => !hidden.has(g.id) && (!inFolder || inFolder.has(g.id)));
+  }
+  list = sorted(list, lib.sort);
+  memo = { games: s.games, lib, list };
+  return list;
+}
+
+// selectedGame is the highlighted game, or the first visible one.
+export function selectedGame(s = state) {
+  const list = visibleGames(s);
+  return list.find((g) => g.id === s.selectedId) || list[0] || null;
+}
+
+export function selectIndex(i) {
+  const list = visibleGames();
+  if (list[i]) set({ selectedId: list[i].id });
+}
+
+export function moveSelection(step) {
+  const list = visibleGames();
+  if (!list.length) return false;
+  const cur = Math.max(0, list.findIndex((g) => g.id === state.selectedId));
+  set({ selectedId: list[(cur + step + list.length) % list.length].id });
+  return true;
+}
+
+// --- folders -------------------------------------------------------------------
+
+export function folders() {
+  return library().folders;
+}
+
+export function folderById(id) {
+  return library().folders.find((f) => f.id === id) || null;
+}
+
+export function cleanName(name) {
+  return String(name || '').replace(/\s+/g, ' ').trim().slice(0, FOLDER_NAME_MAX);
+}
+
+// addFolder creates a folder (with the given games in it) and returns its id,
+// or '' when the name is empty.
+export function addFolder(name, games = []) {
+  name = cleanName(name);
+  if (!name) return '';
+  const id = 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  patchLibrary((l) => ({ ...l, folders: [...l.folders, { id, name, games: [...games] }] }));
+  return id;
+}
+
+export function renameFolder(id, name) {
+  name = cleanName(name);
+  if (!name) return false;
+  patchLibrary((l) => ({ ...l, folders: l.folders.map((f) => (f.id === id ? { ...f, name } : f)) }));
+  return true;
+}
+
+// deleteFolder removes the folder; its games stay in the arcade.
+export function deleteFolder(id) {
+  patchLibrary((l) => ({ ...l, folders: l.folders.filter((f) => f.id !== id), folder: l.folder === id ? ALL : l.folder }));
+}
+
+export function inFolder(folderId, gameId) {
+  const f = folderById(folderId);
+  return !!f && f.games.includes(gameId);
+}
+
+export function setInFolder(folderId, gameId, on) {
+  patchLibrary((l) => ({
+    ...l,
+    folders: l.folders.map((f) => {
+      if (f.id !== folderId) return f;
+      const games = f.games.filter((x) => x !== gameId);
+      return { ...f, games: on ? [...games, gameId] : games };
+    }),
+  }));
+}
+
+export function foldersOf(gameId) {
+  return library().folders.filter((f) => f.games.includes(gameId));
+}
+
+// --- view ----------------------------------------------------------------------
+
+// views lists what the folder bar offers: all games, each folder and, when
+// any game is hidden, the hidden ones.
+export function views() {
+  const l = library();
+  const out = [{ id: ALL, name: 'All games' }, ...l.folders.map((f) => ({ id: f.id, name: f.name }))];
+  if (l.hidden.length) out.push({ id: HIDDEN, name: 'Hidden' });
+  return out;
+}
+
+export function openView(id) {
+  if (id === library().folder) return;
+  patchLibrary((l) => ({ ...l, folder: id }));
+}
+
+export function cycleView(step = 1) {
+  const v = views();
+  const i = Math.max(0, v.findIndex((x) => x.id === library().folder));
+  openView(v[(i + step + v.length) % v.length].id);
+}
+
+export function setSort(sort) {
+  if (!SORTS.some(([k]) => k === sort)) return;
+  patchLibrary((l) => ({ ...l, sort }));
+}
+
+export function cycleSort() {
+  const i = SORTS.findIndex(([k]) => k === library().sort);
+  setSort(SORTS[(i + 1) % SORTS.length][0]);
+}
+
+export function sortLabel(sort) {
+  const e = SORTS.find(([k]) => k === sort);
+  return e ? e[1] : SORTS[0][1];
+}
+
+// --- hidden games --------------------------------------------------------------
+
+export function isHidden(gameId) {
+  return library().hidden.includes(gameId);
+}
+
+export function setHidden(gameId, on) {
+  patchLibrary((l) => {
+    const hidden = l.hidden.filter((x) => x !== gameId);
+    if (on) hidden.push(gameId);
+    // leaving the Hidden view once it is empty
+    const folder = l.folder === HIDDEN && hidden.length === 0 ? ALL : l.folder;
+    return { ...l, hidden, folder };
+  });
+}
+
+// countIn is the number of games a view would show (catalog games only).
+export function countIn(id) {
+  const l = library();
+  const ids = new Set(state.games.map((g) => g.id));
+  const hidden = new Set(l.hidden);
+  if (id === HIDDEN) return l.hidden.filter((x) => ids.has(x)).length;
+  if (id === ALL) return state.games.filter((g) => !hidden.has(g.id)).length;
+  const f = folderById(id);
+  return f ? f.games.filter((x) => ids.has(x) && !hidden.has(x)).length : 0;
+}

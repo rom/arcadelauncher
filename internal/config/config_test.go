@@ -37,6 +37,9 @@ func TestShippedConfigIsValid(t *testing.T) {
 		if g.Source == nil || g.Source.Repo == "" {
 			t.Errorf("%s: no build source", g.ID)
 		}
+		if g.Released == "" {
+			t.Errorf("%s: no release date (the UI sorts by it)", g.ID)
+		}
 	}
 }
 
@@ -158,6 +161,7 @@ func TestValidate(t *testing.T) {
 		"absolute command":    func(c *Config) { c.Games[0].Command = "/bin/sh" },
 		"bad address":         func(c *Config) { c.Address = "example.com" },
 		"no games":            func(c *Config) { c.Games = nil },
+		"bad release date":    func(c *Config) { c.Games[0].Released = "12/11/2026" },
 	}
 	for name, mutate := range cases {
 		c := validConfig()

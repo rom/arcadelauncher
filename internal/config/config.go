@@ -175,17 +175,19 @@ type Sandbox struct {
 
 // Game describes one game of the catalog.
 type Game struct {
-	ID          string   `json:"id"`
-	Title       string   `json:"title"`
-	Tagline     string   `json:"tagline"`
-	Description string   `json:"description"`
-	Genre       string   `json:"genre"`
-	Year        int      `json:"year,omitempty"`
-	Color       string   `json:"color"`   // accent colour, #rrggbb
-	Cover       string   `json:"cover"`   // image under the UI's img/covers, optional
-	Players     string   `json:"players"` // e.g. "1", "1-2", "1-4 online"
-	Disabled    bool     `json:"disabled,omitempty"`
-	Tags        []string `json:"tags,omitempty"`
+	ID          string `json:"id"`
+	Title       string `json:"title"`
+	Tagline     string `json:"tagline"`
+	Description string `json:"description"`
+	Genre       string `json:"genre"`
+	Year        int    `json:"year,omitempty"`
+	// Released is the release date, YYYY-MM-DD; the UI can sort by it.
+	Released string   `json:"released,omitempty"`
+	Color    string   `json:"color"`   // accent colour, #rrggbb
+	Cover    string   `json:"cover"`   // image under the UI's img/covers, optional
+	Players  string   `json:"players"` // e.g. "1", "1-2", "1-4 online"
+	Disabled bool     `json:"disabled,omitempty"`
+	Tags     []string `json:"tags,omitempty"`
 
 	// Mode "managed": the launcher starts and supervises the game process.
 	// Mode "external": the game runs elsewhere (e.g. its own systemd unit);
@@ -557,6 +559,11 @@ func (c *Config) Validate() error {
 			bad("%s: duplicate id", where)
 		}
 		seen[g.ID] = true
+		if g.Released != "" {
+			if _, err := time.Parse(time.DateOnly, g.Released); err != nil {
+				bad("%s: released must be a date like 2026-12-31", where)
+			}
+		}
 		if g.Title == "" {
 			bad("%s: title is required", where)
 		}

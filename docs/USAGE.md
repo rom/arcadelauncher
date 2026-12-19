@@ -94,9 +94,9 @@ those games. Run `scripts/build-games.sh -h` for all options.
 
 | Area | What it does |
 |------|--------------|
-| **Games** | The big hero shows the selected game: description, controls, the arcade record and its state (ready, starting, crashed, unavailable). The rail at the bottom lists all games. |
+| **Games** | The big hero shows the selected game: description, controls, the arcade record and its state (ready, starting, crashed, unavailable). The rail at the bottom lists the games of the open folder, in the chosen order. |
 | **Hall of Fame** | Best scores of every game and the arcade champions. A gold medal is worth 3 points, silver 2 and bronze 1. |
-| **Settings** | Player name, the shared key mapping, gamepad, leaving games, theme, look and sound. |
+| **Settings** | Player name, the shared key mapping, gamepad, leaving games, boss mode, child lock, game library, theme, look and sound. |
 | **Online** | Who is in the arcade and what they are playing. |
 | **Lobby chat** | Chat with everyone. System lines announce new records and who started which game. |
 
@@ -106,8 +106,65 @@ Keyboard and gamepad work everywhere in the menu:
 |-------|--------|
 | ← → (D-pad, stick) | choose a game |
 | Enter (A) | play the selected game |
+| F (X) | next folder |
+| R (Y) | next sort order |
 | Q / E (LB / RB) | switch tab |
 | Esc (B) | back |
+
+### Folders, sorting and hiding games
+
+Above the rail sits the folder bar: **All games**, your own folders and,
+once you have hidden a game, **Hidden**. Each shows how many games it holds.
+
+- **New folder**: **＋ Folder**, type a name (up to 24 characters), Enter.
+- **Put a game in a folder or take it out**: **📁 Folders** next to the
+  Play button lists every folder with a switch; you can also name a new
+  folder there, which gets the game straight away. A game can be in several
+  folders. With a mouse you can also drag a game's card onto a folder, or,
+  while a folder is open, onto **All games** to take it out of that folder.
+- **Rename or delete a folder**: open it and use **✎ Rename** (or
+  double-click its name) and **🗑 Delete**. Deleting a folder never removes
+  games: they stay in **All games**.
+- **Hide a game**: **🙈 Hide** takes it out of the game list and every
+  folder view. **🙈 Hidden** lists hidden games; **👁 Show again** brings one
+  back (or drag its card onto **All games**).
+- **Sort**: the menu on the right of the folder bar. **Arcade order** is
+  the order of the catalog, then **A → Z**, **Z → A**, **Category** (by
+  genre, with a label at the start of each genre) and **Newest first** /
+  **Oldest first** by release date (shown on the game while sorting by
+  date).
+
+**Settings → Game library** lists your folders (rename, delete) and the
+hidden games (show again). Folders, hidden games and the sort order are kept
+in this browser, like the other settings, so each device can be arranged
+differently.
+
+### Child lock
+
+A parent PIN can lock chosen games and the Settings tab.
+
+1. **Settings → Child lock → Set a PIN and turn on**. Enter a PIN of 4 to
+   8 digits twice (on the keyboard or the on-screen keypad).
+2. Switch on the games to lock in the list below. A locked game shows 🔒 on
+   its card and its Play button; once the lock is on, the **🔒 Lock** /
+   **🔓 Remove lock** button next to a game does the same after asking for
+   the PIN.
+3. Starting a locked game asks for the PIN first. Cancel and you stay in
+   the lobby.
+
+While the lock is on, **Settings** asks for the PIN as well, each time you
+open the tab. Remove a single game's lock by switching it off in the list,
+remove all of them with **Unlock all games**, change the PIN with **Change
+PIN**, and switch the whole child lock off with **Turn off completely**
+(which also forgets the PIN and every game lock). After three wrong PINs
+each further try has to wait: 5 s, then 10 s, 20 s and so on up to 5 min.
+
+The PIN is stored as a salted SHA-256 hash in this browser's storage and
+locks this browser only. It keeps children on a shared screen out of games
+you chose, but it is not a security barrier: anyone who can clear the
+browser's site data, or open a game's address directly, gets past it. To
+keep a game away from everyone, remove it from the catalog (or set
+`"disabled": true`).
 
 ### In a game
 
@@ -306,6 +363,7 @@ Each entry of `games` describes one game:
   "id": "tetrox",                       // [a-z][a-z0-9-]*, also the subdomain
   "title": "Tetrox", "tagline": "...", "description": "...",
   "genre": "Puzzle", "color": "#7c5cff", "cover": "tetrox.jpg",
+  "released": "2026-12-08",             // optional, YYYY-MM-DD: sorting by release date
   "command": "tetrox",                  // relative to gamesDir/<id>/
   "args": ["-listen", "{address}", "-port", "{port}", "-data-dir", "{data}"],
   "healthPath": "/healthz",             // any status < 500 counts as up
