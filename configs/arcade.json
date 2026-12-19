@@ -1372,6 +1372,204 @@
           ]
         }
       }
+    },
+    {
+      "id": "arrowsnaxes",
+      "title": "ArrowsnAxes",
+      "tagline": "Darts, axes, knives, arrows and balls",
+      "description": "Throw your way through 40 levels in the pub, the tivoli, the amusement park, the club, the barn and the target range. Beat three bosses and the Grand Marshal von Bullseye. Six difficulties, three camera views.",
+      "genre": "Sports",
+      "released": "2026-12-19",
+      "color": "#e6a84a",
+      "cover": "arrowsnaxes.jpg",
+      "players": "1",
+      "tags": ["darts", "axes", "archery", "40 levels", "6 difficulties"],
+      "command": "arrowsnaxes",
+      "args": ["-listen", "{address}", "-port", "{port}", "-data-dir", "{data}", "-trusted-proxies", "127.0.0.1/32,::1/128"],
+      "healthPath": "/healthz",
+      "nativeGamepad": true,
+      "highScores": {
+        "paths": ["/api/scores?difficulty=all"],
+        "list": "entries", "name": "name", "score": "score", "date": "date", "detail": "difficulty",
+        "submitPath": "/api/scores"
+      },
+      "controls": [
+        { "keys": "Arrows / mouse / touch", "action": "Aim" },
+        { "keys": "Space (hold)", "action": "Charge and throw" },
+        { "keys": "Shift", "action": "Fine aim" },
+        { "keys": "K", "action": "Call killshot" },
+        { "keys": "V", "action": "Switch view" },
+        { "keys": "Esc / P", "action": "Pause" }
+      ],
+      "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "Escape", "x": "KeyK", "y": "KeyV", "start": "Enter", "select": "Escape" },
+      "source": { "repo": "https://github.com/rom/ArrowsnAxes", "build": "make build", "install": ["bin/arrowsnaxes:arrowsnaxes"] },
+      "translations": {
+        "sv": {
+          "tagline": "Dart, yxor, knivar, pilar och bollar",
+          "description": "Kasta dig igenom 40 nivåer på puben, tivolit, nöjesfältet, klubben, ladan och skjutbanan. Besegra tre bossar och storfältmarskalk von Bullseye. Sex svårighetsgrader, tre kameravyer.",
+          "genre": "Sport",
+          "players": "1",
+          "tags": ["dart", "yxor", "bågskytte", "40 nivåer", "6 svårighetsgrader"],
+          "controls": [
+            { "keys": "Piltangenter / mus / pek", "action": "Sikta" },
+            { "keys": "Mellanslag (håll)", "action": "Ladda och kasta" },
+            { "keys": "Shift", "action": "Finsikte" },
+            { "keys": "K", "action": "Utlys killshot" },
+            { "keys": "V", "action": "Byt vy" },
+            { "keys": "Esc / P", "action": "Paus" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "mastermahjong",
+      "title": "Master Mahjong",
+      "tagline": "Tiles, tea and a thousand layouts",
+      "description": "Mahjong solitaire on dozens of layouts, Connect, Triples, Memory and Zen variants, and the four-seat table game against characters with Hong Kong, Riichi, Chinese and classic scoring. 2D and 3D views, five scenes from a smoky club to a neon city, six difficulties from Super Easy to Insane.",
+      "genre": "Puzzle",
+      "released": "2026-12-19",
+      "color": "#d4a947",
+      "cover": "mastermahjong.jpg",
+      "players": "1-4",
+      "tags": ["mahjong", "solitaire", "2D / 3D", "6 difficulties"],
+      "command": "mastermahjong",
+      "args": ["-listen", "{address}", "-port", "{port}", "-data-dir", "{data}", "-trusted-proxies", "127.0.0.1/32,::1/128", "-sandbox-drop-caps=false"],
+      "healthPath": "/healthz",
+      "nativeGamepad": true,
+      "highScores": {
+        "paths": ["/api/scores?difficulty=all"],
+        "list": "entries", "name": "name", "score": "score", "date": "date", "detail": "difficulty",
+        "submitPath": "/api/scores"
+      },
+      "controls": [
+        { "keys": "Mouse / touch", "action": "Pick tiles" },
+        { "keys": "Arrows + Space", "action": "Cursor and select" },
+        { "keys": "H", "action": "Hint" },
+        { "keys": "Z / R", "action": "Undo / shuffle" },
+        { "keys": "V", "action": "2D / 3D view" },
+        { "keys": "Esc / P", "action": "Pause" }
+      ],
+      "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "KeyH", "x": "KeyZ", "y": "KeyR", "start": "Enter", "select": "Escape" },
+      "source": { "repo": "https://github.com/rom/MasterMahjong", "build": "make build", "install": ["bin/mastermahjong:mastermahjong"] },
+      "translations": {
+        "sv": {
+          "tagline": "Brickor, te och tusen uppläggningar",
+          "description": "Mahjong-patiens på dussintals uppläggningar, varianterna Connect, Triples, Memory och Zen, och bordsspelet för fyra mot spelfigurer med Hongkong-, Riichi-, kinesisk och klassisk poängräkning. 2D- och 3D-vy, fem miljöer från en rökig klubb till en neonstad, sex svårighetsgrader från Superlätt till Galen.",
+          "genre": "Pussel",
+          "players": "1-4",
+          "tags": ["mahjong", "patiens", "2D / 3D", "6 svårighetsgrader"],
+          "controls": [
+            { "keys": "Mus / pek", "action": "Välj brickor" },
+            { "keys": "Piltangenter + Mellanslag", "action": "Markör och välj" },
+            { "keys": "H", "action": "Tips" },
+            { "keys": "Z / R", "action": "Ångra / blanda" },
+            { "keys": "V", "action": "2D- / 3D-vy" },
+            { "keys": "Esc / P", "action": "Paus" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "dominoes-caliente",
+      "title": "Dominoes Caliente",
+      "tagline": "Slam the bones, feel the heat",
+      "description": "Latin-flavoured dominoes in six variants (Draw, Block, All Fives, Fives & Threes, Cuban and Mexican Train) across 40 campaign levels with a boss every ten levels and a megaboss at level 40. Play in a Havana garden, a Florida garden, a latino café, a club, a pub, a small town or the big city by night, in 2D or 3D. Six difficulties from Super Easy to Insane, XP, stamina and strength.",
+      "genre": "Board game",
+      "released": "2026-12-19",
+      "color": "#ff6a3d",
+      "cover": "dominoes-caliente.jpg",
+      "players": "1",
+      "tags": ["dominoes", "6 variants", "40 levels", "bosses", "2D/3D", "6 difficulties", "gamepad"],
+      "command": "dominoes",
+      "args": ["-listen", "{address}", "-port", "{port}", "-data-dir", "{data}", "-trusted-proxies", "127.0.0.1/32,::1/128"],
+      "healthPath": "/healthz",
+      "nativeGamepad": true,
+      "highScores": {
+        "paths": ["/api/scores?difficulty=all"],
+        "list": "entries", "name": "name", "score": "score", "date": "date", "detail": "difficulty",
+        "submitPath": "/api/scores"
+      },
+      "controls": [
+        { "keys": "Mouse / touch", "action": "Pick a tile, tap an open end to play it" },
+        { "keys": "Arrows", "action": "Choose a tile and an end" },
+        { "keys": "Space / Enter", "action": "Place the tile" },
+        { "keys": "D", "action": "Draw from the boneyard" },
+        { "keys": "P", "action": "Pass" },
+        { "keys": "V", "action": "Toggle 2D / 3D view" },
+        { "keys": "Esc", "action": "Pause menu" }
+      ],
+      "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "KeyD", "x": "KeyP", "y": "KeyV", "start": "Enter", "select": "Escape" },
+      "source": { "repo": "https://github.com/rom/DominoesCaliente", "build": "make build", "install": ["bin/dominoes:dominoes"] },
+      "translations": {
+        "sv": {
+          "tagline": "Smäll i brickorna, känn hettan",
+          "description": "Domino med latinsk känsla i sex varianter (Draw, Block, All Fives, Fives & Threes, kubansk och Mexican Train) genom 40 kampanjnivåer med en boss var tionde nivå och en megaboss på nivå 40. Spela i en trädgård i Havanna, en trädgård i Florida, ett latinokafé, en klubb, en pub, en småstad eller storstaden om natten, i 2D eller 3D. Sex svårighetsgrader från Superlätt till Galen, XP, uthållighet och styrka.",
+          "genre": "Brädspel",
+          "players": "1",
+          "tags": ["domino", "6 varianter", "40 nivåer", "bossar", "2D/3D", "6 svårighetsgrader", "handkontroll"],
+          "controls": [
+            { "keys": "Mus / pek", "action": "Välj en bricka, tryck på en öppen ände för att lägga den" },
+            { "keys": "Piltangenter", "action": "Välj en bricka och en ände" },
+            { "keys": "Mellanslag / Enter", "action": "Lägg brickan" },
+            { "keys": "D", "action": "Dra från högen" },
+            { "keys": "P", "action": "Passa" },
+            { "keys": "V", "action": "Växla 2D- / 3D-vy" },
+            { "keys": "Esc", "action": "Pausmeny" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "grandmastergo",
+      "title": "Grandmaster Go",
+      "tagline": "The ancient game of Go, with masters, dragons and castles",
+      "description": "Play Go (Baduk, Weiqi) on 9×9, 13×13 or 19×19 boards against six masters from Japan, Korea and China, from a gentle temple novice to the dragon Ryūjin. Japanese, Chinese, Korean, AGA, New Zealand, Ing, Tromp–Taylor and stone-counting rules; 2D and 3D boards; six difficulties from Super Easy to Insane.",
+      "genre": "Strategy",
+      "released": "2026-12-19",
+      "color": "#d8a04a",
+      "cover": "grandmastergo.jpg",
+      "players": "1-2",
+      "tags": ["go", "baduk", "weiqi", "board game", "6 masters", "6 difficulties", "2D / 3D", "gamepad"],
+      "command": "grandmastergo",
+      "args": ["-listen", "{address}", "-port", "{port}", "-data-dir", "{data}", "-trusted-proxies", "127.0.0.1/32,::1/128"],
+      "healthPath": "/healthz",
+      "nativeGamepad": true,
+      "highScores": {
+        "paths": ["/api/scores?difficulty=all"],
+        "list": "entries", "name": "name", "score": "score", "date": "date", "detail": "difficulty",
+        "submitPath": "/api/scores"
+      },
+      "controls": [
+        { "keys": "Mouse / touch", "action": "Place a stone" },
+        { "keys": "Arrows / WASD", "action": "Move the cursor" },
+        { "keys": "Space / Enter", "action": "Place a stone" },
+        { "keys": "P", "action": "Pass" },
+        { "keys": "U", "action": "Undo" },
+        { "keys": "H", "action": "Hint" },
+        { "keys": "V", "action": "2D / 3D" },
+        { "keys": "Esc", "action": "Pause" }
+      ],
+      "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "KeyP", "x": "KeyH", "y": "KeyV", "start": "Enter", "select": "Escape" },
+      "source": { "repo": "https://github.com/rom/GrandmasterGo", "build": "make build", "install": ["bin/grandmastergo:grandmastergo"] },
+      "translations": {
+        "sv": {
+          "tagline": "Det urgamla spelet go, med mästare, drakar och slott",
+          "description": "Spela go (baduk, weiqi) på 9×9-, 13×13- eller 19×19-bräden mot sex mästare från Japan, Korea och Kina, från en vänlig tempelnovis till draken Ryūjin. Japanska, kinesiska, koreanska, AGA-, nyzeeländska, Ing-, Tromp–Taylor- och stenräkningsregler; bräden i 2D och 3D; sex svårighetsgrader från Superlätt till Galen.",
+          "genre": "Strategi",
+          "players": "1-2",
+          "tags": ["go", "baduk", "weiqi", "brädspel", "6 mästare", "6 svårighetsgrader", "2D / 3D", "handkontroll"],
+          "controls": [
+            { "keys": "Mus / pek", "action": "Lägg en sten" },
+            { "keys": "Piltangenter / WASD", "action": "Flytta markören" },
+            { "keys": "Mellanslag / Enter", "action": "Lägg en sten" },
+            { "keys": "P", "action": "Passa" },
+            { "keys": "U", "action": "Ångra" },
+            { "keys": "H", "action": "Tips" },
+            { "keys": "V", "action": "2D / 3D" },
+            { "keys": "Esc", "action": "Paus" }
+          ]
+        }
+      }
     }
   ]
 }

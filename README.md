@@ -1,6 +1,6 @@
 # Arcade launcher
 
-One cabinet for twenty-eight browser games, with a shared menu, a shared hall of
+One cabinet for thirty-two browser games, with a shared menu, a shared hall of
 fame, chat, a list of who is online, and one set of keyboard and gamepad
 controls for every game. The launcher is a single static Go binary with a
 Preact UI. It starts each game's server, keeps it running, shows it in a
@@ -46,6 +46,10 @@ speaks English and Swedish.
 | Cat Conflict | Tower defense | 1 | Tower defense with cat clans against big-cat bosses; 40 levels | [rom/CatConflict](https://github.com/rom/CatConflict) |
 | PetEmulator | Action sandbox | 1 | Silly 3D pet sandbox: play a goat, cat, dog or frog through 40 levels of mischief | [rom/PetEmulator](https://github.com/rom/PetEmulator) |
 | PoolnSnooker | Sports | 1 | Pool and snooker with real ball physics against 16 computer opponents | [rom/PoolnSnooker](https://github.com/rom/PoolnSnooker) |
+| ArrowsnAxes | Sports | 1 | Throw darts, axes, knives and arrows through 40 levels and four bosses | [rom/ArrowsnAxes](https://github.com/rom/ArrowsnAxes) |
+| Master Mahjong | Puzzle | 1-4 | Mahjong solitaire on dozens of layouts plus the four-seat table game, in 2D or 3D | [rom/MasterMahjong](https://github.com/rom/MasterMahjong) |
+| Dominoes Caliente | Board game | 1 | Six dominoes variants across a 40-level campaign with bosses, in 2D or 3D | [rom/DominoesCaliente](https://github.com/rom/DominoesCaliente) |
+| Grandmaster Go | Strategy | 1-2 | Go on 9×9, 13×13 or 19×19 against six masters, with eight rule sets | [rom/GrandmasterGo](https://github.com/rom/GrandmasterGo) |
 
 ## Quick start
 
@@ -63,7 +67,7 @@ make games
 make run
 ```
 
-The first command builds `bin/arcade`. The second clones and builds the twenty-eight
+The first command builds `bin/arcade`. The second clones and builds the thirty-two
 games into `./games`. The third starts the launcher. Open
 <http://localhost:8080/>, choose a player name and press **Insert coin**.
 
