@@ -8,6 +8,13 @@ no version numbers yet, so each entry is dated and names its pull request.
 
 ### Added
 
+- **Games.** ArrowsnAxes, Master Mahjong, Dominoes Caliente and Grandmaster
+  Go, with Swedish catalog texts. The arcade now has thirty-two games.
+
+## 2026-12-19 ([#17](https://github.com/rom/arcadelauncher/pull/17))
+
+### Added
+
 - **Languages.** The menu is available in English and Swedish (svenska).
   It follows the browser's language unless you pick one under
   **Settings → Language** or on the join screen.
@@ -49,7 +56,7 @@ no version numbers yet, so each entry is dated and names its pull request.
 
 - `web/js/sha256.js`: hashing PINs in the browser is no longer needed.
 
-## 2026-12-19
+## 2026-12-19 ([#15](https://github.com/rom/arcadelauncher/pull/15), [#16](https://github.com/rom/arcadelauncher/pull/16))
 
 ### Added
 

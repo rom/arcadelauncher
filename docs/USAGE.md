@@ -1,6 +1,6 @@
 # Arcade: usage
 
-The Arcade puts twenty-eight browser games in one cabinet. You get one menu, one
+The Arcade puts thirty-two browser games in one cabinet. You get one menu, one
 player name, one chat, one hall of fame and one set of controls for all of
 them. The launcher is a single Go binary. It starts every game server,
 keeps it running, shows it in a frame and takes over again when you leave
@@ -43,6 +43,10 @@ See also [DESIGN.md](DESIGN.md) (how it works) and
 | Cat Conflict | Tower defense | [rom/CatConflict](https://github.com/rom/CatConflict) |
 | PetEmulator | Action sandbox | [rom/PetEmulator](https://github.com/rom/PetEmulator) |
 | PoolnSnooker | Sports | [rom/PoolnSnooker](https://github.com/rom/PoolnSnooker) |
+| ArrowsnAxes | Sports | [rom/ArrowsnAxes](https://github.com/rom/ArrowsnAxes) |
+| Master Mahjong | Puzzle | [rom/MasterMahjong](https://github.com/rom/MasterMahjong) |
+| Dominoes Caliente | Board game | [rom/DominoesCaliente](https://github.com/rom/DominoesCaliente) |
+| Grandmaster Go | Strategy | [rom/GrandmasterGo](https://github.com/rom/GrandmasterGo) |
 
 ---
 
@@ -70,7 +74,7 @@ make run
 ```
 
 - `make build` builds `bin/arcade`.
-- `make games` clones and builds the twenty-eight games into `./games`.
+- `make games` clones and builds the thirty-two games into `./games`.
 - `make run` starts the launcher on <http://127.0.0.1:8080>. Use
   `make run PORT=9000` for another port; the games then use 9001–9010.
 
