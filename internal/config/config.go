@@ -311,6 +311,7 @@ var Themes = []string{
 	"steampunk1", "steampunk2", "scifi1", "scifi2", "scifi3",
 	"cyberpunk1", "cyberpunk2", "pcb1", "pcb2",
 	"flipper60", "flipper70", "flipper80",
+	"park1", "park2", "park3", "room1", "room2",
 }
 
 // VirtualButtons are the buttons of the arcade's input layer.

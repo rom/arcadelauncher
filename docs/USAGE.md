@@ -190,6 +190,11 @@ and the animated backdrop. The games themselves keep their own look.
 | 60s flipper hall | electromechanical pinball machines with chasing bulbs and clicking score reels, wood panels, atomic wallpaper and a checkered floor; chrome-trimmed panels and italic serif titles |
 | 70s flipper & arcade hall | pinball machines next to the first video games (bouncing-ball tennis), orange supergraphic stripes, a mirror ball and shag carpet; rounded, striped panels |
 | 80s flipper & arcade hall | pinball machines with scrolling segment displays and colour video games, Memphis shapes and neon tubes; square panels with hard offset shadows |
+| Amusement park #1 | a sunny day: a turning Ferris wheel, a roller coaster train, drifting clouds, balloons and bunting; candy-striped panels |
+| Amusement park #2 | the park at night: a Ferris wheel and carousel lit by bulbs, string lights and fireworks; panels framed in bulbs |
+| Amusement park #3 | a seaside pier at sunset: a helter-skelter, a swing ride, lamp posts and gulls; vintage poster panels in slab serif |
+| Boy's room #1 | a sunny bedroom: rocket and dinosaur posters, a toy shelf with a robot, a rug and a toy train going round; toy-block panels |
+| Boy's room #2 | the same kind of room at night: a star projector, glow-in-the-dark stars, a lava lamp, a game on the monitor and a robot with blinking eyes |
 
 **Arcade default** follows the operator's choice (`theme` in the
 configuration, see below). A choice in Settings is stored in the browser
@@ -270,7 +275,7 @@ effective one.
 | `scores.pollInterval` | | `60s` | how often the hall of fame reads the games' score tables |
 | `scores.keepPerGame` | | `50` | entries kept per game |
 | `sandbox.*` | `-no-sandbox` | all on | see [SECURITY.md](SECURITY.md) |
-| `theme` | `-theme` / `ARCADE_THEME` | `original` | default look for players who did not pick one: `original`, `retro70`, `retro80`, `retro90`, `arcade1`, `arcade2`, `steampunk1`, `steampunk2`, `scifi1`, `scifi2`, `scifi3`, `cyberpunk1`, `cyberpunk2`, `pcb1`, `pcb2`, `flipper60`, `flipper70` or `flipper80` |
+| `theme` | `-theme` / `ARCADE_THEME` | `original` | default look for players who did not pick one: `original`, `retro70`, `retro80`, `retro90`, `arcade1`, `arcade2`, `steampunk1`, `steampunk2`, `scifi1`, `scifi2`, `scifi3`, `cyberpunk1`, `cyberpunk2`, `pcb1`, `pcb2`, `flipper60`, `flipper70`, `flipper80`, `park1`, `park2`, `park3`, `room1` or `room2` |
 | `logLevel` / `logFormat` | `-log-level` | `info` / `text` | `json` for log shippers |
 
 ### Routing: one origin per game

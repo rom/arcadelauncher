@@ -20,6 +20,11 @@ export const THEMES = [
   { id: 'flipper60', label: '60s flipper hall', group: 'Flipper halls', hint: 'Wood panels, score reels and a checkered floor', color: '#1f2a2a' },
   { id: 'flipper70', label: '70s flipper & arcade hall', group: 'Flipper halls', hint: 'Orange stripes, a mirror ball and the first video games', color: '#1a0d05' },
   { id: 'flipper80', label: '80s flipper & arcade hall', group: 'Flipper halls', hint: 'Memphis shapes, neon tubes and segment displays', color: '#07040c' },
+  { id: 'park1', label: 'Amusement park #1', group: 'Amusement parks', hint: 'A sunny day: Ferris wheel, roller coaster and balloons', color: '#4aa8f0' },
+  { id: 'park2', label: 'Amusement park #2', group: 'Amusement parks', hint: 'The park at night: bulbs, a carousel and fireworks', color: '#0e0824' },
+  { id: 'park3', label: 'Amusement park #3', group: 'Amusement parks', hint: 'A seaside pier at sunset with a helter-skelter', color: '#2a2a5a' },
+  { id: 'room1', label: "Boy's room #1", group: "Boy's rooms", hint: 'Posters, a toy shelf and a train on the floor', color: '#7ec3ef' },
+  { id: 'room2', label: "Boy's room #2", group: "Boy's rooms", hint: 'Night: star projector, glow stars and a lava lamp', color: '#0a1030' },
 ];
 
 export function themeById(id) {

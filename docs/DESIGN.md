@@ -287,7 +287,7 @@ is Inter. Both are bundled variable fonts under the OFL, so nothing is
 loaded from third parties. Each game's cover art and accent colour drive
 the hero, the rail and the glow. Details:
 
-- eighteen themes (`css/themes.css`, `js/themes.js`, `js/bg.js`). The original
+- twenty-three themes (`css/themes.css`, `js/themes.js`, `js/bg.js`). The original
   look above is `app.css`; every other theme overrides its colour, font and
   shape variables under `html[data-theme="..."]` and adds a few rules of its
   own, and `bg.js` draws a matching scene. All backdrops are procedural
