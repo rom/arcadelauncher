@@ -1049,6 +1049,16 @@ const SCENES = {
       chip: '#1d1d21', pin: '#b89a5a', pulse: (t, i) => `hsl(${(t * 40 + i * 37) % 360} 100% 65%)`, leds: null, rgb: true,
     });
   },
+
+  // 60s flipper hall: wood panels and atomic wallpaper, a row of
+  // electromechanical pinball machines with score reels, a checkered floor.
+  flipper60() { return hallScene(HALLS.flipper60); },
+  // 70s flipper and arcade hall: supergraphic stripes, a mirror ball, pinball
+  // machines next to the first video games, shag carpet.
+  flipper70() { return hallScene(HALLS.flipper70); },
+  // 80s flipper and arcade hall: Memphis shapes and neon tubes, pinball
+  // machines with segment displays, colour video games.
+  flipper80() { return hallScene(HALLS.flipper80); },
 };
 
 // A circuit board, drawn once per size into an offscreen canvas; signal
@@ -1168,6 +1178,350 @@ function pcbScene(seed, P) {
         }
       }
       c.shadowBlur = 0;
+      vignette(c, w, h, 0.5);
+    },
+  };
+}
+
+// --- flipper halls ----------------------------------------------------------------------
+// A row of pinball machines (and, from the 70s, arcade cabinets) against the
+// back wall of a hall. Wall, floor and machine bodies are drawn once per size
+// into an offscreen canvas; the lights, displays and screens are animated.
+
+const HALLS = {
+  flipper60: {
+    seed: 1962, mix: 'PPPP', bulbs: ['#ffe9a8', '#ff6b4a'], glow: 'rgba(255,214,140,', reels: true,
+    names: ['Beach Party', 'Rocket Club', 'Twin Stars', 'Jet Set', 'Wild Card', 'Moon Hop', 'Hula Hula', 'Coney Lane'],
+    art: [['#f6e7c8', '#e0412f'], ['#2ec4b6', '#f6e7c8'], ['#f2b632', '#c22d2d'], ['#e85d75', '#fff3d6'], ['#4f8fd6', '#ffe08a']],
+    cab: ['#8a1f1f', '#d9d2c0', '#2a7f7a'], play: ['#1d4f7a', '#c23b2e', '#2f7a4a'],
+    wall(o, w, h, fy, r) {
+      o.fillStyle = vgrad(o, 0, fy, [[0, '#3c2a1c'], [0.12, '#2f5c58'], [1, '#244744']]);
+      o.fillRect(0, 0, w, fy);
+      // atomic wallpaper: boomerangs and starbursts
+      for (let i = 0, n = Math.round(w * fy / 5200); i < n; i++) {
+        const x = r() * w, y = fy * (0.14 + r() * 0.38), s = 6 + r() * 9;
+        o.strokeStyle = r() < 0.5 ? 'rgba(246,231,200,.45)' : 'rgba(240,110,90,.5)'; o.lineWidth = 2;
+        o.save(); o.translate(x, y); o.rotate(r() * 6.3); o.beginPath();
+        if (r() < 0.5) { for (let k = 0; k < 8; k++) { o.moveTo(0, 0); o.lineTo(Math.cos(k * 0.785) * s, Math.sin(k * 0.785) * s); } }
+        else { o.moveTo(-s, 0); o.quadraticCurveTo(0, -s * 0.9, s, 0); o.quadraticCurveTo(0, -s * 0.3, -s, 0); }
+        o.stroke(); o.restore();
+      }
+      // wood panelling
+      const py = fy * 0.55;
+      o.fillStyle = vgrad(o, py, fy, [[0, '#7a4a26'], [1, '#4d2c15']]);
+      o.fillRect(0, py, w, fy - py);
+      for (let x = 0; x < w; x += 26 + r() * 10) { o.fillStyle = 'rgba(30,14,4,.45)'; o.fillRect(x, py, 2, fy - py); }
+      o.fillStyle = '#3a210f'; o.fillRect(0, py - 6, w, 8);
+      o.fillStyle = '#c9a36a'; o.fillRect(0, py - 6, w, 2);
+      o.fillStyle = '#2d1708'; o.fillRect(0, 0, w, fy * 0.1);
+    },
+    floor(o, w, h, fy) {
+      o.fillStyle = '#efe6d2'; o.fillRect(0, fy, w, h - fy);
+      const rows = 14;
+      for (let j = 0; j < rows; j++) {
+        const y0 = fy + (h - fy) * (j / rows) ** 1.6, y1 = fy + (h - fy) * ((j + 1) / rows) ** 1.6;
+        const sc0 = 0.5 + (j / rows) * 1.5, sc1 = 0.5 + ((j + 1) / rows) * 1.5;
+        for (let i = -20; i < 20; i++) {
+          if ((i + j) % 2) continue;
+          const tw = w / 18;
+          o.fillStyle = '#b8322a';
+          o.beginPath();
+          o.moveTo(w / 2 + i * tw * sc0, y0); o.lineTo(w / 2 + (i + 1) * tw * sc0, y0);
+          o.lineTo(w / 2 + (i + 1) * tw * sc1, y1); o.lineTo(w / 2 + i * tw * sc1, y1); o.fill();
+        }
+      }
+      o.fillStyle = vgrad(o, fy, h, [[0, 'rgba(40,20,8,.55)'], [0.4, 'rgba(40,20,8,.1)'], [1, 'rgba(0,0,0,.35)']]);
+      o.fillRect(0, fy, w, h - fy);
+    },
+    lamps: true,
+  },
+  flipper70: {
+    seed: 1977, mix: 'PAPPA', bulbs: ['#ffd23b', '#ff7a1a', '#ff3b2f'], glow: 'rgba(255,170,60,', reels: true, mirror: true, screen: 'pong',
+    names: ['Funk City', 'Roller Jam', 'Sun Dance', 'Star Trucker', 'Dragster', 'Cosmic Cowboy', 'Groove Ride'],
+    arcade: ['PADDLE PRO', 'ROAD RACE', 'BRICK BUST', 'TANK DUEL'],
+    art: [['#ff7a1a', '#2a1306'], ['#ffd23b', '#7a2e0e'], ['#8a9a2a', '#ffe7a8'], ['#d84a1b', '#ffd23b'], ['#5a2a6a', '#ff9a3b']],
+    cab: ['#3a2210', '#c8541a', '#6b6b1e', '#20140a'], play: ['#5a2a0e', '#7a5a10', '#2a3a10'],
+    wall(o, w, h, fy, r) {
+      o.fillStyle = vgrad(o, 0, fy, [[0, '#1a0d05'], [1, '#3a1f0c']]);
+      o.fillRect(0, 0, w, fy);
+      // supergraphic: wide stripes sweeping across the wall
+      const bands = ['#f2b632', '#e8791e', '#c8401a', '#7a2a10'], bw = fy * 0.045;
+      bands.forEach((col, i) => {
+        o.strokeStyle = col; o.lineWidth = bw;
+        o.beginPath();
+        o.moveTo(-20, fy * 0.62 + i * bw);
+        o.bezierCurveTo(w * 0.3, fy * 0.62 + i * bw, w * 0.4, fy * 0.2 + i * bw, w * 0.7, fy * 0.22 + i * bw);
+        o.lineTo(w + 20, fy * 0.22 + i * bw);
+        o.stroke();
+      });
+      o.fillStyle = '#120802'; o.fillRect(0, 0, w, fy * 0.08);
+    },
+    floor(o, w, h, fy, r) {
+      o.fillStyle = vgrad(o, fy, h, [[0, '#4a2508'], [1, '#7a3e10']]);
+      o.fillRect(0, fy, w, h - fy);
+      for (let i = 0, n = Math.round(w * (h - fy) / 30); i < n; i++) {
+        const x = r() * w, y = fy + r() * (h - fy);
+        o.fillStyle = r() < 0.5 ? 'rgba(230,140,40,.35)' : 'rgba(30,12,2,.4)';
+        o.fillRect(x, y, 1.5, 2 + r() * 3);
+      }
+      o.fillStyle = vgrad(o, fy, h, [[0, 'rgba(0,0,0,.45)'], [0.5, 'rgba(0,0,0,0)']]);
+      o.fillRect(0, fy, w, h - fy);
+    },
+  },
+  flipper80: {
+    seed: 1984, mix: 'PAAPA', bulbs: ['#ff3bd4', '#3bf2ff', '#fff23b'], glow: 'rgba(255,60,212,', segments: true, screen: 'sprites', neon: true,
+    names: ['NEON KNIGHT', 'LASER RUN', 'CYBER DUEL', 'TURBO', 'SPACE QUEEN', 'MIDNIGHT', 'POWER PLAY'],
+    arcade: ['ASTRO RUN', 'MAZE BUG', 'STAR SWARM', 'BIT RACER', 'ROCK DROP'],
+    art: [['#ff3bd4', '#1a0630'], ['#3bf2ff', '#20084a'], ['#fff23b', '#ff3b6a'], ['#7a3bff', '#3bf2ff'], ['#111', '#ff3bd4']],
+    cab: ['#111116', '#1d1040', '#2a0a2a', '#0a2030'], play: ['#1a0a3a', '#0a1a3a', '#3a0a2a'],
+    wall(o, w, h, fy, r) {
+      o.fillStyle = vgrad(o, 0, fy, [[0, '#07040c'], [1, '#140a24']]);
+      o.fillRect(0, 0, w, fy);
+      // Memphis confetti: triangles, squiggles, dots and grids
+      const cols = ['#ff3bd4', '#3bf2ff', '#fff23b', '#7a3bff', '#ffffff'];
+      for (let i = 0, n = Math.round(w * fy / 4200); i < n; i++) {
+        const x = r() * w, y = fy * (0.12 + r() * 0.46), s = 6 + r() * 12, k = Math.floor(r() * 4);
+        o.save(); o.translate(x, y); o.rotate(r() * 6.3);
+        o.strokeStyle = o.fillStyle = cols[Math.floor(r() * cols.length)]; o.globalAlpha = 0.45; o.lineWidth = 2.5;
+        o.beginPath();
+        if (k === 0) { o.moveTo(-s, s * 0.7); o.lineTo(0, -s * 0.7); o.lineTo(s, s * 0.7); o.closePath(); o.stroke(); }
+        else if (k === 1) { o.moveTo(-s * 1.4, 0); for (let q = -1.4; q <= 1.4; q += 0.35) o.lineTo(q * s, (Math.round(q / 0.35) % 2 ? -1 : 1) * s * 0.35); o.stroke(); }
+        else if (k === 2) { o.arc(0, 0, s * 0.3, 0, 7); o.fill(); }
+        else { for (let a = -1; a <= 1; a++) { o.moveTo(-s, a * s * 0.5); o.lineTo(s, a * s * 0.5); o.moveTo(a * s * 0.5, -s); o.lineTo(a * s * 0.5, s); } o.stroke(); }
+        o.restore();
+      }
+      o.globalAlpha = 1;
+    },
+    floor(o, w, h, fy, r) {
+      o.fillStyle = vgrad(o, fy, h, [[0, '#0b0614'], [1, '#160a26']]);
+      o.fillRect(0, fy, w, h - fy);
+      const cols = ['#ff3bd4', '#3bf2ff', '#fff23b'];
+      for (let i = 0, n = Math.round(w * (h - fy) / 2600); i < n; i++) {
+        const d = r(), y = fy + (h - fy) * d * d, x = r() * w, s = 2 + d * 7;
+        o.strokeStyle = cols[Math.floor(r() * 3)]; o.globalAlpha = 0.25 + d * 0.4; o.lineWidth = 1.5;
+        o.beginPath(); o.moveTo(x - s, y); o.lineTo(x, y - s * 0.4); o.lineTo(x + s, y); o.stroke();
+      }
+      o.globalAlpha = 1;
+    },
+  },
+};
+
+function hallScene(E) {
+  let off = null, ow = 0, oh = 0, ms = [], fy = 0, sparkles = [];
+  function build(w, h) {
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    off = document.createElement('canvas');
+    off.width = Math.round(w * dpr); off.height = Math.round(h * dpr);
+    const o = off.getContext('2d');
+    o.scale(dpr, dpr);
+    const r = rng(E.seed);
+    fy = h * 0.6;
+    E.wall(o, w, h, fy, r);
+    E.floor(o, w, h, fy, r);
+    // machines along the back wall
+    const n = Math.max(5, Math.min(14, Math.round(w / 175)));
+    const sw = w / n, base = h * 0.7, unit = Math.min(h, sw * 2.1);
+    ms = [];
+    for (let i = 0; i < n; i++) {
+      const kind = E.mix[i % E.mix.length], cx = (i + 0.5) * sw;
+      const art = E.art[Math.floor(r() * E.art.length)];
+      const m = { kind, cx, ph: r() * 7, sp: 0.6 + r() * 0.8, art };
+      // shadow on the floor
+      o.fillStyle = 'rgba(0,0,0,.35)';
+      o.beginPath(); o.ellipse(cx, base + 2, sw * 0.42, h * 0.015, 0, 0, 7); o.fill();
+      if (kind === 'P') {
+        const mw = sw * 0.74, legH = unit * 0.12, front = unit * 0.05, deck = unit * 0.07, boxH = unit * 0.21;
+        const yB = base - legH, yT = yB - front, yBack = yT - deck, bw = mw * 0.84;
+        const cab = E.cab[Math.floor(r() * E.cab.length)];
+        o.fillStyle = '#c9c9cf';
+        for (const lx of [cx - mw * 0.44, cx + mw * 0.4]) o.fillRect(lx, yB, mw * 0.04, legH);
+        o.fillStyle = '#9a9aa2'; for (const lx of [cx - mw * 0.46, cx + mw * 0.38]) o.fillRect(lx, base - 3, mw * 0.08, 3);
+        o.fillStyle = cab; o.fillRect(cx - mw / 2, yT, mw, front);
+        o.fillStyle = '#c9c9cf'; o.fillRect(cx - mw / 2, yT, mw, 2);
+        o.fillStyle = 'rgba(0,0,0,.45)'; o.fillRect(cx - mw * 0.1, yT + front * 0.25, mw * 0.2, front * 0.6);
+        o.fillStyle = '#ffd23b'; o.fillRect(cx - mw * 0.06, yT + front * 0.4, mw * 0.03, front * 0.25); o.fillRect(cx + mw * 0.03, yT + front * 0.4, mw * 0.03, front * 0.25);
+        // playfield seen at a steep angle under the glass
+        const pf = E.play[Math.floor(r() * E.play.length)];
+        o.fillStyle = pf;
+        o.beginPath(); o.moveTo(cx - mw / 2, yT); o.lineTo(cx + mw / 2, yT); o.lineTo(cx + bw / 2, yBack); o.lineTo(cx - bw / 2, yBack); o.fill();
+        m.bumpers = [[-0.18, 0.75], [0.16, 0.7], [0, 0.55]].map(([dx, dy]) => [cx + dx * mw, yT - deck * dy, mw * 0.07]);
+        for (const [bx, by, br] of m.bumpers) { o.fillStyle = art[1]; o.beginPath(); o.ellipse(bx, by, br, br * 0.35, 0, 0, 7); o.fill(); }
+        o.strokeStyle = '#fff'; o.lineWidth = Math.max(1.5, mw * 0.025); o.lineCap = 'round';
+        o.beginPath(); o.moveTo(cx - mw * 0.2, yT - deck * 0.12); o.lineTo(cx - mw * 0.05, yT - deck * 0.04);
+        o.moveTo(cx + mw * 0.2, yT - deck * 0.12); o.lineTo(cx + mw * 0.05, yT - deck * 0.04); o.stroke();
+        o.fillStyle = 'rgba(255,255,255,.12)';
+        o.beginPath(); o.moveTo(cx - mw * 0.3, yT); o.lineTo(cx - mw * 0.1, yT); o.lineTo(cx, yBack); o.lineTo(cx - bw * 0.2, yBack); o.fill();
+        o.fillStyle = cab;
+        o.beginPath(); o.moveTo(cx - mw / 2, yT); o.lineTo(cx - bw / 2, yBack); o.lineTo(cx - bw / 2 - 3, yBack); o.lineTo(cx - mw / 2 - 3, yT); o.fill();
+        o.beginPath(); o.moveTo(cx + mw / 2, yT); o.lineTo(cx + bw / 2, yBack); o.lineTo(cx + bw / 2 + 3, yBack); o.lineTo(cx + mw / 2 + 3, yT); o.fill();
+        // back box with the backglass
+        const bx0 = cx - bw / 2, by0 = yBack - boxH;
+        o.fillStyle = cab; o.fillRect(bx0, by0, bw, boxH);
+        const gx = bx0 + bw * 0.07, gy = by0 + boxH * 0.07, gw = bw * 0.86, gh = boxH * 0.86;
+        o.fillStyle = vgrad(o, gy, gy + gh, [[0, art[0]], [1, art[1]]]);
+        o.fillRect(gx, gy, gw, gh);
+        o.globalAlpha = 0.35; o.fillStyle = art[1];
+        for (let k = 0; k < 5; k++) { o.beginPath(); o.arc(gx + r() * gw, gy + gh * (0.35 + r() * 0.3), gw * (0.05 + r() * 0.12), 0, 7); o.fill(); }
+        o.globalAlpha = 1;
+        const name = E.names[Math.floor(r() * E.names.length)];
+        o.font = `${E.segments ? '900' : 'italic 900'} ${Math.round(Math.min(gh * 0.3, gw * (E.segments ? 0.17 : 0.2)))}px ${E.segments ? 'Orbitron, sans-serif' : E.mirror ? "'Cooper Black', 'Arial Rounded MT Bold', Georgia, serif" : 'Georgia, serif'}`;
+        o.textAlign = 'center'; o.textBaseline = 'middle'; o.lineWidth = 3; o.strokeStyle = art[1]; o.fillStyle = art[0] === '#111' ? '#fff' : '#fff8e8';
+        o.strokeText(name, cx, gy + gh * 0.32, gw * 0.92); o.fillText(name, cx, gy + gh * 0.32, gw * 0.92);
+        m.disp = { x: gx + gw * 0.12, y: gy + gh * 0.62, w: gw * 0.76, h: gh * 0.2 };
+        m.glass = { x: gx, y: gy, w: gw, h: gh };
+        o.fillStyle = '#0b0b0b'; o.fillRect(m.disp.x, m.disp.y, m.disp.w, m.disp.h);
+        o.fillStyle = 'rgba(255,255,255,.08)'; o.fillRect(bx0, by0, bw * 0.4, boxH);
+        m.score = Math.floor(r() * 900) * 10;
+      } else {
+        const mw = sw * 0.6, H = unit * 0.5, top = base - H, cab = E.cab[Math.floor(r() * E.cab.length)];
+        o.fillStyle = cab; o.fillRect(cx - mw / 2, top, mw, H);
+        o.fillStyle = art[0]; o.fillRect(cx - mw / 2, top, mw * 0.06, H); o.fillRect(cx + mw / 2 - mw * 0.06, top, mw * 0.06, H);
+        m.marquee = { x: cx - mw * 0.44, y: top + H * 0.03, w: mw * 0.88, h: H * 0.1, name: E.arcade[Math.floor(r() * E.arcade.length)] };
+        o.fillStyle = '#050505';
+        o.fillRect(cx - mw * 0.42, top + H * 0.17, mw * 0.84, H * 0.36);
+        m.screen = { x: cx - mw * 0.35, y: top + H * 0.2, w: mw * 0.7, h: H * 0.3 };
+        // control panel
+        o.fillStyle = '#1a1a1a';
+        o.beginPath(); o.moveTo(cx - mw * 0.5, top + H * 0.56); o.lineTo(cx + mw * 0.5, top + H * 0.56); o.lineTo(cx + mw * 0.56, top + H * 0.64); o.lineTo(cx - mw * 0.56, top + H * 0.64); o.fill();
+        o.fillStyle = '#c22'; o.beginPath(); o.arc(cx - mw * 0.2, top + H * 0.585, mw * 0.045, 0, 7); o.fill();
+        o.fillStyle = '#222'; o.fillRect(cx - mw * 0.21, top + H * 0.59, mw * 0.02, H * 0.03);
+        for (let k = 0; k < 2; k++) { o.fillStyle = E.bulbs[k % E.bulbs.length]; o.beginPath(); o.arc(cx + mw * (0.08 + k * 0.14), top + H * 0.6, mw * 0.04, 0, 7); o.fill(); }
+        o.fillStyle = 'rgba(0,0,0,.5)'; o.fillRect(cx - mw * 0.14, top + H * 0.72, mw * 0.28, H * 0.16);
+        o.fillStyle = '#ff3b2f'; o.fillRect(cx - mw * 0.1, top + H * 0.76, mw * 0.06, H * 0.03); o.fillRect(cx + mw * 0.04, top + H * 0.76, mw * 0.06, H * 0.03);
+      }
+      ms.push(m);
+    }
+    sparkles = Array.from({ length: 40 }, () => ({ a: r() * 6.3, d: 0.2 + r() * 0.8, y: r(), s: 0.5 + r() }));
+    ow = w; oh = h;
+  }
+
+  function segText(c, d, text, t) {
+    // a scrolling 7-segment style display (drawn as glowing blocky text)
+    c.save();
+    c.beginPath(); c.rect(d.x, d.y, d.w, d.h); c.clip();
+    c.font = `700 ${Math.round(d.h * 0.8)}px ui-monospace, Menlo, Consolas, monospace`;
+    c.fillStyle = '#ff8a1a'; c.shadowColor = '#ff8a1a'; c.shadowBlur = 8; c.textBaseline = 'middle';
+    const tw = c.measureText(text).width, x = d.x + d.w - ((t * d.h * 2.2) % (tw + d.w));
+    c.fillText(text, x, d.y + d.h / 2);
+    c.restore();
+  }
+
+  return {
+    draw(c, w, h, t, accent) {
+      if (!off || ow !== w || oh !== h) build(w, h);
+      c.drawImage(off, 0, 0, w, h);
+      // ceiling lamps (60s): soft pools of light
+      if (E.lamps) {
+        for (let i = 0; i < 5; i++) {
+          const x = (i + 0.5) * w / 5, y = fy * 0.1;
+          const g = c.createRadialGradient(x, y, 0, x, y, h * 0.45);
+          g.addColorStop(0, `rgba(255,236,190,${0.22 + 0.03 * Math.sin(t * 1.3 + i)})`); g.addColorStop(1, 'rgba(255,236,190,0)');
+          c.fillStyle = g; c.fillRect(x - h * 0.45, 0, h * 0.9, h);
+          c.fillStyle = '#fff6dc'; c.beginPath(); c.arc(x, y + 8, Math.max(6, h * 0.014), 0, 7); c.fill();
+          c.fillStyle = '#2d1708'; c.fillRect(x - 1, 0, 2, y);
+        }
+      }
+      // neon tubes (80s)
+      if (E.neon) {
+        const flick = Math.sin(t * 31) > 0.97 ? 0.3 : 1;
+        [['#ff3bd4', fy * 0.06], ['#3bf2ff', fy * 0.09]].forEach(([col, y], i) => {
+          c.strokeStyle = col; c.shadowColor = col; c.shadowBlur = 18; c.lineWidth = 3; c.globalAlpha = i ? 1 : flick;
+          c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke();
+        });
+        c.globalAlpha = 1;
+      }
+      // mirror ball (70s): sparkles sweeping over the wall
+      if (E.mirror) {
+        const bx = w / 2, by = fy * 0.13, br = Math.max(12, h * 0.035);
+        c.fillStyle = '#ccc'; c.fillRect(bx - 1, 0, 2, by - br);
+        const g = c.createRadialGradient(bx - br * 0.3, by - br * 0.3, 1, bx, by, br);
+        g.addColorStop(0, '#fff'); g.addColorStop(1, '#6b6b6b');
+        c.fillStyle = g; c.beginPath(); c.arc(bx, by, br, 0, 7); c.fill();
+        c.shadowColor = '#fff'; c.shadowBlur = 8;
+        for (const s of sparkles) {
+          const a = s.a + t * 0.25, x = bx + Math.cos(a) * w * 0.6 * s.d, y = fy * (0.15 + s.y * 0.8);
+          if (x < 0 || x > w) continue;
+          c.fillStyle = `rgba(255,250,220,${0.35 + 0.35 * Math.sin(t * 3 * s.s + s.a)})`;
+          c.fillRect(x, y, 3, 3);
+        }
+        c.shadowBlur = 0;
+      }
+      for (const m of ms) {
+        if (m.kind === 'P') {
+          const gl = m.glass, per = 2 * (gl.w + gl.h), step = Math.max(8, per / 34), N = Math.floor(per / step);
+          // chasing bulbs around the backglass
+          for (let k = 0; k < N; k++) {
+            let d = k * step, x, y;
+            if (d < gl.w) { x = gl.x + d; y = gl.y; } else if ((d -= gl.w) < gl.h) { x = gl.x + gl.w; y = gl.y + d; }
+            else if ((d -= gl.h) < gl.w) { x = gl.x + gl.w - d; y = gl.y + gl.h; } else { x = gl.x; y = gl.y + gl.h - (d - gl.w); }
+            const on = (k + Math.floor(t * 8 * m.sp)) % 4 === 0;
+            const col = E.bulbs[k % E.bulbs.length];
+            c.fillStyle = on ? col : 'rgba(60,40,20,.8)'; c.shadowColor = col; c.shadowBlur = on ? 10 : 0;
+            c.beginPath(); c.arc(x, y, Math.max(1.6, step * 0.22), 0, 7); c.fill();
+          }
+          c.shadowBlur = 0;
+          // pop bumpers flash now and then
+          m.bumpers.forEach(([bx, by, br], k) => {
+            if (Math.sin(t * 4 * m.sp + m.ph + k * 2) > 0.7) {
+              c.fillStyle = E.bulbs[k % E.bulbs.length]; c.shadowColor = c.fillStyle; c.shadowBlur = 12;
+              c.beginPath(); c.ellipse(bx, by, br, br * 0.35, 0, 0, 7); c.fill();
+            }
+          });
+          c.shadowBlur = 0;
+          const d = m.disp;
+          if (E.segments) segText(c, d, `HIGH SCORE ${String(1000000 + Math.floor(m.ph * 1e6)).slice(1)}  PRESS START  `, t * m.sp + m.ph);
+          else {
+            // score reels: the score clicks up now and then
+            const score = m.score + Math.floor((t * m.sp + m.ph) / 1.7) * 10 * (1 + (Math.floor(m.ph * 3) % 3));
+            const digits = String(score % 100000).padStart(5, '0'), cw = d.w / 5;
+            c.font = `700 ${Math.round(d.h * 0.78)}px Georgia, serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+            for (let k = 0; k < 5; k++) {
+              c.fillStyle = '#f3ecd8'; c.fillRect(d.x + k * cw + 1, d.y + 1, cw - 2, d.h - 2);
+              c.fillStyle = '#111'; c.fillText(digits[k], d.x + (k + 0.5) * cw, d.y + d.h / 2 + 1);
+            }
+          }
+        } else {
+          const q = m.marquee;
+          c.fillStyle = m.art[0]; c.shadowColor = m.art[0]; c.shadowBlur = 10 + 4 * Math.sin(t * 2 + m.ph);
+          c.fillRect(q.x, q.y, q.w, q.h);
+          c.shadowBlur = 0;
+          c.fillStyle = m.art[1] === '#111' ? '#fff' : m.art[1];
+          c.font = `900 ${Math.round(q.h * 0.62)}px ${E.neon ? 'Orbitron, sans-serif' : 'Arial Black, Impact, sans-serif'}`;
+          c.textAlign = 'center'; c.textBaseline = 'middle';
+          c.fillText(q.name, q.x + q.w / 2, q.y + q.h / 2 + 1, q.w * 0.92);
+          const s = m.screen;
+          c.save(); c.beginPath(); c.rect(s.x, s.y, s.w, s.h); c.clip();
+          c.fillStyle = '#020302'; c.fillRect(s.x, s.y, s.w, s.h);
+          const tt = t * m.sp + m.ph;
+          if (E.screen === 'pong') {
+            const bx = s.x + s.w * (0.1 + 0.8 * Math.abs(((tt * 0.45) % 2) - 1)), by = s.y + s.h * (0.1 + 0.8 * Math.abs(((tt * 0.7) % 2) - 1));
+            c.fillStyle = '#e8ffe8'; c.shadowColor = '#e8ffe8'; c.shadowBlur = 6;
+            c.fillRect(s.x + s.w * 0.06, by - s.h * 0.12, s.w * 0.04, s.h * 0.24);
+            c.fillRect(s.x + s.w * 0.9, s.y + s.h * (0.4 + 0.3 * Math.sin(tt * 1.3)), s.w * 0.04, s.h * 0.24);
+            c.fillRect(bx, by, s.w * 0.04, s.w * 0.04);
+            for (let y = s.y; y < s.y + s.h; y += s.h / 8) c.fillRect(s.x + s.w / 2 - 1, y, 2, s.h / 16);
+          } else {
+            // little invaders marching over a starfield, a ship at the bottom
+            const cs = ['#ff3bd4', '#3bf2ff', '#fff23b', '#5bff7a'], u = s.w / 22;
+            for (let row = 0; row < 3; row++) for (let col = 0; col < 6; col++) {
+              const x = s.x + u * 2 + col * u * 3 + Math.sin(tt) * u * 2, y = s.y + u * 2 + row * u * 2.4 + ((tt * 0.3) % 1) * u;
+              c.fillStyle = cs[row % 4]; c.fillRect(x, y, u * 1.6, u); c.fillRect(x - u * 0.3, y + u * 0.5, u * 0.3, u * 0.6); c.fillRect(x + u * 1.6, y + u * 0.5, u * 0.3, u * 0.6);
+            }
+            c.fillStyle = '#5bff7a';
+            const px = s.x + s.w * (0.5 + 0.35 * Math.sin(tt * 0.8));
+            c.fillRect(px - u, s.y + s.h - u * 1.6, u * 2, u); c.fillRect(px - u * 0.25, s.y + s.h - u * 2.2, u * 0.5, u * 0.6);
+            c.fillStyle = '#fff'; c.fillRect(px - u * 0.1, s.y + s.h - u * (3 + ((tt * 6) % 1) * 8), u * 0.2, u * 0.6);
+          }
+          c.shadowBlur = 0;
+          c.fillStyle = 'rgba(255,255,255,.06)'; c.fillRect(s.x, s.y, s.w, s.h * 0.4);
+          for (let y = s.y; y < s.y + s.h; y += 3) { c.fillStyle = 'rgba(0,0,0,.25)'; c.fillRect(s.x, y, s.w, 1); }
+          c.restore();
+        }
+      }
+      // the selected game's colour on the floor in front of the machines
+      const g = c.createLinearGradient(0, h * 0.7, 0, h);
+      g.addColorStop(0, hexA(accent, 0.18)); g.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = g; c.fillRect(0, h * 0.7, w, h * 0.3);
       vignette(c, w, h, 0.5);
     },
   };

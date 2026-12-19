@@ -17,6 +17,9 @@ export const THEMES = [
   { id: 'cyberpunk2', label: 'Cyberpunk #2', group: 'Cyberpunk', hint: 'Jacked in: a wireframe data city in cyberspace', color: '#010806' },
   { id: 'pcb1', label: 'Circuit board #1', group: 'Circuit boards', hint: 'Green board, copper traces and signal pulses', color: '#06381c' },
   { id: 'pcb2', label: 'Circuit board #2', group: 'Circuit boards', hint: 'Matte black board, gold traces and RGB lights', color: '#08080a' },
+  { id: 'flipper60', label: '60s flipper hall', group: 'Flipper halls', hint: 'Wood panels, score reels and a checkered floor', color: '#1f2a2a' },
+  { id: 'flipper70', label: '70s flipper & arcade hall', group: 'Flipper halls', hint: 'Orange stripes, a mirror ball and the first video games', color: '#1a0d05' },
+  { id: 'flipper80', label: '80s flipper & arcade hall', group: 'Flipper halls', hint: 'Memphis shapes, neon tubes and segment displays', color: '#07040c' },
 ];
 
 export function themeById(id) {

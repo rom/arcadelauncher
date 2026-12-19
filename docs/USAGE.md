@@ -187,6 +187,9 @@ and the animated backdrop. The games themselves keep their own look.
 | Cyberpunk #2 | a wireframe data city in cyberspace; teal and magenta terminal panels in monospace |
 | Circuit board #1 | a green board with copper traces, chips and signal pulses; gold pads |
 | Circuit board #2 | a matte black board with gold traces and an RGB light strip; panels as chips |
+| 60s flipper hall | electromechanical pinball machines with chasing bulbs and clicking score reels, wood panels, atomic wallpaper and a checkered floor; chrome-trimmed panels and italic serif titles |
+| 70s flipper & arcade hall | pinball machines next to the first video games (bouncing-ball tennis), orange supergraphic stripes, a mirror ball and shag carpet; rounded, striped panels |
+| 80s flipper & arcade hall | pinball machines with scrolling segment displays and colour video games, Memphis shapes and neon tubes; square panels with hard offset shadows |
 
 **Arcade default** follows the operator's choice (`theme` in the
 configuration, see below). A choice in Settings is stored in the browser
@@ -267,7 +270,7 @@ effective one.
 | `scores.pollInterval` | | `60s` | how often the hall of fame reads the games' score tables |
 | `scores.keepPerGame` | | `50` | entries kept per game |
 | `sandbox.*` | `-no-sandbox` | all on | see [SECURITY.md](SECURITY.md) |
-| `theme` | `-theme` / `ARCADE_THEME` | `original` | default look for players who did not pick one: `original`, `retro70`, `retro80`, `retro90`, `arcade1`, `arcade2`, `steampunk1`, `steampunk2`, `scifi1`, `scifi2`, `scifi3`, `cyberpunk1`, `cyberpunk2`, `pcb1` or `pcb2` |
+| `theme` | `-theme` / `ARCADE_THEME` | `original` | default look for players who did not pick one: `original`, `retro70`, `retro80`, `retro90`, `arcade1`, `arcade2`, `steampunk1`, `steampunk2`, `scifi1`, `scifi2`, `scifi3`, `cyberpunk1`, `cyberpunk2`, `pcb1`, `pcb2`, `flipper60`, `flipper70` or `flipper80` |
 | `logLevel` / `logFormat` | `-log-level` | `info` / `text` | `json` for log shippers |
 
 ### Routing: one origin per game
