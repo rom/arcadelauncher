@@ -8,6 +8,13 @@ no version numbers yet, so each entry is dated and names its pull request.
 
 ### Added
 
+- **Games.** Raccoon Rally and Laser Cats, with Swedish catalog texts. The
+  arcade now has thirty-four games.
+
+## 2026-12-19 ([#18](https://github.com/rom/arcadelauncher/pull/18))
+
+### Added
+
 - **Games.** ArrowsnAxes, Master Mahjong, Dominoes Caliente and Grandmaster
   Go, with Swedish catalog texts. The arcade now has thirty-two games.
 

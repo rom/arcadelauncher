@@ -1570,6 +1570,106 @@
           ]
         }
       }
+    },
+    {
+      "id": "raccoonrally",
+      "title": "Raccoon Rally",
+      "tagline": "Sneaky raccoons, stolen snacks, total chaos",
+      "description": "Eight very different raccoons raid backyards, bakeries and dumpsters while the humans are at work: 40 levels of snack heists, gang fights, races, joyrides in first person, eating contests and dance-offs, a boss every ten levels and the RoboSweeper 9000 mega boss. Six difficulties from Super Easy to Insane.",
+      "genre": "Platformer",
+      "released": "2026-12-19",
+      "color": "#ffb43b",
+      "cover": "raccoonrally.jpg",
+      "players": "1",
+      "tags": ["2D + first person", "40 levels", "4 bosses", "6 difficulties", "gamepad"],
+      "command": "raccoonrally",
+      "args": ["-listen", "{address}", "-port", "{port}", "-data-dir", "{data}", "-trusted-proxies", "127.0.0.1/32,::1/128"],
+      "healthPath": "/healthz",
+      "nativeGamepad": true,
+      "highScores": {
+        "paths": ["/api/scores?difficulty=all"],
+        "list": "scores", "name": "name", "score": "score", "date": "date", "detail": "difficulty",
+        "submitPath": "/api/scores"
+      },
+      "controls": [
+        { "keys": "A D / ← →", "action": "Run (steer in first person)" },
+        { "keys": "W S / ↑ ↓", "action": "Climb, sneak (throttle, brake)" },
+        { "keys": "Space", "action": "Jump" },
+        { "keys": "J", "action": "Attack" },
+        { "keys": "K", "action": "Special move" },
+        { "keys": "E", "action": "Hide, search, use" },
+        { "keys": "Esc / P", "action": "Pause" }
+      ],
+      "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "KeyK", "x": "KeyJ", "y": "KeyE", "start": "Enter", "select": "Escape" },
+      "source": { "repo": "https://github.com/rom/RaccoonRally", "build": "make build", "install": ["bin/raccoonrally:raccoonrally"] },
+      "translations": {
+        "sv": {
+          "tagline": "Lömska tvättbjörnar, snodda snacks, totalt kaos",
+          "description": "Åtta väldigt olika tvättbjörnar plundrar trädgårdar, bagerier och soptunnor medan människorna är på jobbet: 40 banor med snacksstölder, gängslagsmål, race, joyrides i förstapersonsvy, ätartävlingar och danstävlingar, en boss var tionde bana och megabossen RoboSoparen 9000. Sex svårighetsgrader från Superlätt till Galen.",
+          "genre": "Plattformsspel",
+          "players": "1",
+          "tags": ["2D + förstapersonsvy", "40 banor", "4 bossar", "6 svårighetsgrader", "handkontroll"],
+          "controls": [
+            { "keys": "A D / ← →", "action": "Spring (styr i förstapersonsvy)" },
+            { "keys": "W S / ↑ ↓", "action": "Klättra, smyg (gasa, bromsa)" },
+            { "keys": "Mellanslag", "action": "Hoppa" },
+            { "keys": "J", "action": "Attack" },
+            { "keys": "K", "action": "Specialattack" },
+            { "keys": "E", "action": "Göm dig, leta, använd" },
+            { "keys": "Esc / P", "action": "Paus" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "laser-cats",
+      "title": "Laser Cats",
+      "tagline": "Chase the dot. Knock it off the table.",
+      "description": "A quirky cat comedy in 40 levels: chase laser dots, wand toys, wind-up mice and dogs, round up kittens, steal yarn from rival cats, knock things off tables and do tricks for applause. Bosses every 10 levels and the MegaMouse megaboss at level 40. 2D and 3D views, six difficulties from Super Easy to Insane, XP, stamina and strength that grow with every level you win.",
+      "genre": "Action / party",
+      "released": "2026-12-19",
+      "color": "#ff4a6e",
+      "cover": "laser-cats.jpg",
+      "players": "1",
+      "tags": ["cats", "40 levels", "6 difficulties", "bosses", "2D / 3D"],
+      "command": "lasercats",
+      "args": ["-listen", "{address}", "-port", "{port}", "-data-dir", "{data}", "-trusted-proxies", "127.0.0.1/32,::1/128"],
+      "healthPath": "/healthz",
+      "nativeGamepad": true,
+      "highScores": {
+        "paths": ["/api/scores?difficulty=all&limit=50"],
+        "list": "entries", "name": "name", "score": "score", "date": "date", "detail": "difficulty",
+        "submitPath": "/api/scores"
+      },
+      "controls": [
+        { "keys": "Arrows / WASD", "action": "Move the cat" },
+        { "keys": "Space", "action": "Pounce, swat things off tables" },
+        { "keys": "Shift", "action": "Sprint" },
+        { "keys": "E", "action": "Do a trick for a human" },
+        { "keys": "Q", "action": "Meow: call kittens, scare dogs" },
+        { "keys": "V", "action": "Switch 2D / 3D view" },
+        { "keys": "P / Esc", "action": "Pause menu" }
+      ],
+      "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "ShiftLeft", "x": "KeyE", "y": "KeyQ", "start": "KeyP", "select": "Escape" },
+      "source": { "repo": "https://github.com/rom/LaserCats", "build": "make build", "install": ["bin/lasercats:lasercats"] },
+      "translations": {
+        "sv": {
+          "tagline": "Jaga pricken. Knuffa ner den från bordet.",
+          "description": "En knasig kattkomedi i 40 nivåer: jaga laserprickar, kattspön, uppdragbara möss och hundar, samla ihop kattungar, sno garn från rivaliserande katter, knuffa ner saker från bord och gör trick för applåder. Bossar var tionde nivå och megabossen MegaMusen på nivå 40. 2D- och 3D-vy, sex svårighetsgrader från Superlätt till Galen, XP, uthållighet och styrka som växer med varje nivå du vinner.",
+          "genre": "Action / party",
+          "players": "1",
+          "tags": ["katter", "40 nivåer", "6 svårighetsgrader", "bossar", "2D / 3D"],
+          "controls": [
+            { "keys": "Piltangenter / WASD", "action": "Flytta katten" },
+            { "keys": "Mellanslag", "action": "Kasta dig, slå ner saker från bord" },
+            { "keys": "Shift", "action": "Spurta" },
+            { "keys": "E", "action": "Gör ett trick för en människa" },
+            { "keys": "Q", "action": "Jama: kalla på kattungar, skräm hundar" },
+            { "keys": "V", "action": "Växla 2D- / 3D-vy" },
+            { "keys": "P / Esc", "action": "Pausmeny" }
+          ]
+        }
+      }
     }
   ]
 }

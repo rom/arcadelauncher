@@ -1,6 +1,6 @@
 # Arcade: usage
 
-The Arcade puts thirty-two browser games in one cabinet. You get one menu, one
+The Arcade puts thirty-four browser games in one cabinet. You get one menu, one
 player name, one chat, one hall of fame and one set of controls for all of
 them. The launcher is a single Go binary. It starts every game server,
 keeps it running, shows it in a frame and takes over again when you leave
@@ -47,6 +47,8 @@ See also [DESIGN.md](DESIGN.md) (how it works) and
 | Master Mahjong | Puzzle | [rom/MasterMahjong](https://github.com/rom/MasterMahjong) |
 | Dominoes Caliente | Board game | [rom/DominoesCaliente](https://github.com/rom/DominoesCaliente) |
 | Grandmaster Go | Strategy | [rom/GrandmasterGo](https://github.com/rom/GrandmasterGo) |
+| Raccoon Rally | Platformer | [rom/RaccoonRally](https://github.com/rom/RaccoonRally) |
+| Laser Cats | Action / party | [rom/LaserCats](https://github.com/rom/LaserCats) |
 
 ---
 
@@ -74,7 +76,7 @@ make run
 ```
 
 - `make build` builds `bin/arcade`.
-- `make games` clones and builds the thirty-two games into `./games`.
+- `make games` clones and builds the thirty-four games into `./games`.
 - `make run` starts the launcher on <http://127.0.0.1:8080>. Use
   `make run PORT=9000` for another port; the games then use 9001–9010.
 
