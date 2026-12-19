@@ -1,6 +1,6 @@
 # Arcade: security
 
-The Arcade exposes twenty-five third-party game servers and a chat to the network.
+The Arcade exposes twenty-eight third-party game servers and a chat to the network.
 Its job is to keep doing that safely when one of the games, or a player,
 misbehaves. This document gives the threat model and the layers of defence,
 from the browser down to the kernel. Operation is in [USAGE.md](USAGE.md).
@@ -104,6 +104,14 @@ exempt.
 - `ReadHeaderTimeout` against slowloris, plus idle timeouts;
 - HTML rewriting capped at 8 MiB per page;
 - score responses read with a size limit and a 5 s timeout.
+
+**Child lock.** The child lock is a parental convenience, not an access
+control: a game's own origin is not gated by it. Its PINs are still kept
+carefully. `<dataDir>/childlock.json` is mode 0600 and holds only salted
+PBKDF2-SHA256 hashes (120 000 rounds). Wrong PINs are delayed on the
+server (5 s after three misses, doubling up to 5 min), and changes need a
+token that a correct master PIN returns. That token is bound to the player
+session and expires after 30 minutes.
 
 **Client IPs.** `X-Forwarded-For` is ignored unless `trustProxyHeaders` is
 set. When it is set, the *last* entry is used (the one your proxy added).

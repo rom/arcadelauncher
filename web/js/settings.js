@@ -1,16 +1,18 @@
+import { N_, t } from './i18n.js';
+
 // Launcher settings, kept in localStorage. The input part is sent to every
 // game's bridge, so one configuration covers all games.
 export const BUTTONS = ['up', 'down', 'left', 'right', 'a', 'b', 'x', 'y', 'start', 'select'];
 export const BUTTON_LABELS = {
-  up: 'Up', down: 'Down', left: 'Left', right: 'Right',
-  a: 'A · Action', b: 'B · Special', x: 'X', y: 'Y', start: 'Start', select: 'Select · Pause',
+  up: N_('Up'), down: N_('Down'), left: N_('Left'), right: N_('Right'),
+  a: N_('A · Action'), b: N_('B · Special'), x: 'X', y: 'Y', start: 'Start', select: N_('Select · Pause'),
 };
 
 // Physical keys -> virtual buttons.
 export const PRESETS = {
-  off: { label: 'Game defaults', remap: {} },
+  off: { label: N_('Game defaults'), remap: {} },
   arcade: {
-    label: 'Arcade layout',
+    label: N_('Arcade layout'),
     remap: {
       KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right',
       ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right',
@@ -18,7 +20,7 @@ export const PRESETS = {
     },
   },
   lefty: {
-    label: 'Left-handed',
+    label: N_('Left-handed'),
     remap: {
       KeyI: 'up', KeyK: 'down', KeyJ: 'left', KeyL: 'right',
       KeyF: 'a', KeyD: 'b', KeyS: 'x', KeyE: 'y', Space: 'start', Tab: 'select',
@@ -41,12 +43,32 @@ const DEFAULTS = {
   theme: '', // '' = the arcade's default (config.theme)
   bossKey: 'F8', // boss mode on/off; '' = off
   bossView: 'random', // random | excel | powerpoint | word | browser
+  // the player's own arrangement of the catalog (see library.js)
+  library: { folders: [], hidden: [], sort: 'arcade', folder: 'all' },
+  lang: '', // '' = the browser's language when supported, else English
+  chat: true, // show the lobby chat (and the chat button in games)
 };
+
+const strings = (a) => (Array.isArray(a) ? a.filter((x) => typeof x === 'string') : []);
+
+function cleanLibrary(l) {
+  l = l && typeof l === 'object' ? l : {};
+  const folders = (Array.isArray(l.folders) ? l.folders : [])
+    .filter((f) => f && typeof f.id === 'string' && typeof f.name === 'string')
+    .map((f) => ({ id: f.id, name: f.name.slice(0, 24), games: strings(f.games) }));
+  const folder = typeof l.folder === 'string' ? l.folder : 'all';
+  return {
+    folders,
+    hidden: strings(l.hidden),
+    sort: typeof l.sort === 'string' ? l.sort : 'arcade',
+    folder: folder === 'all' || folder === 'hidden' || folders.some((f) => f.id === folder) ? folder : 'all',
+  };
+}
 
 export function loadSettings() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || '{}');
-    return { ...DEFAULTS, ...s, remap: { ...(s.remap || {}) } };
+    return { ...DEFAULTS, ...s, remap: { ...(s.remap || {}) }, library: cleanLibrary(s.library) };
   } catch {
     return { ...DEFAULTS };
   }
@@ -70,9 +92,9 @@ export function keyLabel(code) {
   const m = /^Key([A-Z])$/.exec(code) || /^Digit(\d)$/.exec(code);
   if (m) return m[1];
   const names = {
-    ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', Space: 'Space', Enter: 'Enter',
-    Escape: 'Esc', Backspace: '⌫', Tab: 'Tab', ShiftLeft: 'L-Shift', ShiftRight: 'R-Shift',
-    ControlLeft: 'L-Ctrl', ControlRight: 'R-Ctrl', AltLeft: 'Alt', Slash: '/', Backquote: '`', Pause: 'Pause', ScrollLock: 'Scroll Lock',
+    ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', Space: t('Space'), Enter: 'Enter',
+    Escape: 'Esc', Backspace: '⌫', Tab: 'Tab', ShiftLeft: t('L-Shift'), ShiftRight: t('R-Shift'),
+    ControlLeft: t('L-Ctrl'), ControlRight: t('R-Ctrl'), AltLeft: 'Alt', Slash: '/', Backquote: '`', Pause: 'Pause', ScrollLock: 'Scroll Lock',
   };
   return names[code] || code;
 }

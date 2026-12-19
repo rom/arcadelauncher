@@ -24,8 +24,8 @@ func load(t *testing.T, args ...string) *Config {
 
 func TestShippedConfigIsValid(t *testing.T) {
 	cfg := load(t, "-config", "../../configs/arcade.json")
-	if len(cfg.Games) != 25 {
-		t.Fatalf("want 25 games, got %d", len(cfg.Games))
+	if len(cfg.Games) != 28 {
+		t.Fatalf("want 28 games, got %d", len(cfg.Games))
 	}
 	for _, g := range cfg.Games {
 		if g.HighScores == nil || len(g.HighScores.Paths) == 0 {
@@ -36,6 +36,9 @@ func TestShippedConfigIsValid(t *testing.T) {
 		}
 		if g.Source == nil || g.Source.Repo == "" {
 			t.Errorf("%s: no build source", g.ID)
+		}
+		if g.Released == "" {
+			t.Errorf("%s: no release date (the UI sorts by it)", g.ID)
 		}
 	}
 }
@@ -158,6 +161,7 @@ func TestValidate(t *testing.T) {
 		"absolute command":    func(c *Config) { c.Games[0].Command = "/bin/sh" },
 		"bad address":         func(c *Config) { c.Address = "example.com" },
 		"no games":            func(c *Config) { c.Games = nil },
+		"bad release date":    func(c *Config) { c.Games[0].Released = "12/11/2026" },
 	}
 	for name, mutate := range cases {
 		c := validConfig()

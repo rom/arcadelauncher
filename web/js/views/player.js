@@ -8,6 +8,7 @@ import { fmt } from '../util.js';
 import { Chat, Online } from './sidebar.js';
 import { sfx } from '../sfx.js';
 import { toggleBoss } from './boss.js';
+import { t, th } from '../i18n.js';
 
 export function Player({ game, onExit }) {
   const frame = useRef();
@@ -28,7 +29,7 @@ export function Player({ game, onExit }) {
     api.presence(game.id).catch(() => {});
     api.start(game.id)
       .then((r) => { if (alive) { setUrl(r.url); setPhase('loading'); } })
-      .catch((e) => { if (alive) { setError((e.data && e.data.detail) || e.message); setPhase('error'); } });
+      .catch((e) => { if (alive) { setError(e.data && e.data.detail ? t(e.data.detail) : e.message); setPhase('error'); } });
     return () => { alive = false; api.presence('').catch(() => {}); };
   }, [game.id]);
 
@@ -103,8 +104,8 @@ export function Player({ game, onExit }) {
   useEffect(() => {
     if (!over || over.left == null || bossOn) return;
     if (over.left <= 0) { onExit(); return; }
-    const t = setTimeout(() => setOver((o) => o && { ...o, left: o.left - 1 }), 1000);
-    return () => clearTimeout(t);
+    const tm = setTimeout(() => setOver((o) => o && { ...o, left: o.left - 1 }), 1000);
+    return () => clearTimeout(tm);
   }, [over, bossOn]);
 
   // keyboard while the launcher (not the game) has focus
@@ -140,8 +141,8 @@ export function Player({ game, onExit }) {
   const showBar = () => { setBar(true); setBarKick((k) => k + 1); };
   useEffect(() => {
     if (!bar || menu || barHover) return;
-    const t = setTimeout(() => setBar(false), 5000);
-    return () => clearTimeout(t);
+    const tm = setTimeout(() => setBar(false), 5000);
+    return () => clearTimeout(tm);
   }, [bar, menu, barHover, barKick]);
 
   function fullscreen() {
@@ -151,6 +152,7 @@ export function Player({ game, onExit }) {
   }
 
   const R = 46, C = 2 * Math.PI * R;
+  const chatOn = state.settings.chat && !(state.config && !state.config.chat);
   return html`
     <div class="player" style=${{ '--accent': game.color }} onMouseMove=${(e) => { if (e.clientY < 70) showBar(); }}>
       ${url && html`
@@ -163,51 +165,51 @@ export function Player({ game, onExit }) {
         <div class="loading">
           <div class="loading-title">${game.title}</div>
           ${phase === 'error'
-            ? html`<p class="error">This game could not be started.</p><p class="small">${error}</p>
-                   <button class="btn" onClick=${onExit}>Back to the arcade</button>`
-            : html`<div class="spinner"></div><p class="small">${phase === 'starting' ? 'Powering up the cabinet…' : 'Loading…'}</p>`}
+            ? html`<p class="error">${t('This game could not be started.')}</p><p class="small">${error}</p>
+                   <button class="btn" onClick=${onExit}>${t('Back to the arcade')}</button>`
+            : html`<div class="spinner"></div><p class="small">${phase === 'starting' ? t('Powering up the cabinet…') : t('Loading…')}</p>`}
         </div>`}
 
       <button class=${'gtab' + (bar || menu ? ' hide' : '')} onClick=${showBar} onMouseEnter=${showBar}
-        aria-label="Show the arcade bar" title="Back to the arcade">▾ Arcade</button>
+        aria-label=${t('Show the arcade bar')} title=${t('Back to the arcade')}>▾ ${t('Arcade')}</button>
       <div class=${'gbar' + (bar || menu ? ' show' : '')} onMouseEnter=${() => setBarHover(true)} onMouseLeave=${() => setBarHover(false)}>
-        <button class="btn small exit" onClick=${onExit} title="Back to the arcade (hold Esc)">⏏ <span class="wide-only">Back to the arcade</span><span class="narrow-only">Arcade</span></button>
+        <button class="btn small exit" onClick=${onExit} title=${t('Back to the arcade (hold Esc)')}>⏏ <span class="wide-only">${t('Back to the arcade')}</span><span class="narrow-only">${t('Arcade')}</span></button>
         <span class="gtitle">${game.title}</span>
-        <span class="hint">Hold <kbd>Esc</kbd> or 🎮 <kbd>Select</kbd>+<kbd>Start</kbd> to exit · <kbd>F9</kbd> menu</span>
-        <button class="btn small ghost" onClick=${() => setChat((v) => !v)} title="Chat">💬</button>
-        <button class="btn small ghost" onClick=${fullscreen} title="Full screen">⛶</button>
+        <span class="hint">${th('Hold {esc} or 🎮 {select}+{start} to exit · {f9} menu', { esc: html`<kbd>Esc</kbd>`, select: html`<kbd>Select</kbd>`, start: html`<kbd>Start</kbd>`, f9: html`<kbd>F9</kbd>` })}</span>
+        ${chatOn && html`<button class="btn small ghost" onClick=${() => setChat((v) => !v)} title=${t('Chat')} aria-label=${t('Chat')}>💬</button>`}
+        <button class="btn small ghost" onClick=${fullscreen} title=${t('Full screen')} aria-label=${t('Full screen')}>⛶</button>
       </div>
-      <button class="fab-exit" onClick=${onExit} aria-label="Back to the arcade">⏏</button>
+      <button class="fab-exit" onClick=${onExit} aria-label=${t('Back to the arcade')}>⏏</button>
 
       ${hold > 0 && html`
         <div class="hold" aria-hidden="true">
           <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r=${R} class="bg" />
             <circle cx="50" cy="50" r=${R} class="fg" style=${{ strokeDasharray: C, strokeDashoffset: C * (1 - hold) }} /></svg>
-          <span>Back to the arcade</span>
+          <span>${t('Back to the arcade')}</span>
         </div>`}
 
-      ${chat && html`<div class="ingame-chat"><${Chat} compact /></div>`}
+      ${chat && chatOn && html`<div class="ingame-chat"><${Chat} compact /></div>`}
 
       ${menu && html`
         <div class="overlay" onClick=${(e) => { if (e.target === e.currentTarget) { setMenu(false); focusGame(); } }}>
           <div class="menu-card">
             <h2>${game.title}</h2>
-            <button class="btn" onClick=${() => { setMenu(false); focusGame(); }}>Resume</button>
-            <button class="btn ghost" onClick=${() => { setMenu(false); setChat(true); }}>Open chat</button>
-            <button class="btn ghost" onClick=${fullscreen}>Toggle full screen</button>
-            <button class="btn danger" onClick=${onExit}>Exit to the arcade</button>
+            <button class="btn" onClick=${() => { setMenu(false); focusGame(); }}>${t('Resume')}</button>
+            ${chatOn && html`<button class="btn ghost" onClick=${() => { setMenu(false); setChat(true); }}>${t('Open chat')}</button>`}
+            <button class="btn ghost" onClick=${fullscreen}>${t('Toggle full screen')}</button>
+            <button class="btn danger" onClick=${onExit}>${t('Exit to the arcade')}</button>
             <div class="menu-online"><${Online} /></div>
           </div>
         </div>`}
 
       ${over && html`
         <div class="round-over">
-          <div class="ro-title">Round over</div>
+          <div class="ro-title">${t('Round over')}</div>
           ${over.score != null && html`<div class="ro-score">${fmt(over.score)}</div>`}
-          ${game.best && over.score != null && over.score >= game.best.score && html`<div class="ro-record">New arcade record?</div>`}
+          ${game.best && over.score != null && over.score >= game.best.score && html`<div class="ro-record">${t('New arcade record?')}</div>`}
           <div class="row">
-            <button class="btn" onClick=${() => { sfx.select(); setOver(null); focusGame(); }}>Keep playing</button>
-            <button class="btn ghost" onClick=${onExit}>${over.left != null ? `Arcade (${over.left})` : 'Arcade'}</button>
+            <button class="btn" onClick=${() => { sfx.select(); setOver(null); focusGame(); }}>${t('Keep playing')}</button>
+            <button class="btn ghost" onClick=${onExit}>${over.left != null ? t('Arcade ({n})', { n: over.left }) : t('Arcade')}</button>
           </div>
         </div>`}
     </div>`;

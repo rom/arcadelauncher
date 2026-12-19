@@ -75,6 +75,9 @@ func run() error {
 		fmt.Println("configuration OK")
 		return nil
 	}
+	if opts.ChildlockCommand() {
+		return childlockCommand(cfg, opts, os.Stdin, os.Stdout, os.Stderr)
+	}
 
 	log := newLogger(cfg)
 	slog.SetDefault(log)
@@ -170,7 +173,8 @@ func run() error {
 	}
 	hof := halloffame.New(cfg.DataDir, cfg.Scores.KeepPerGame, cfg.Scores.PollInterval.Duration, sources, log.With("component", "halloffame"))
 	hof.OnRecord(func(game, title string, e halloffame.Entry) {
-		h.System(fmt.Sprintf("🏆 %s set a new arcade record in %s: %s", e.Name, title, groupThousands(e.Score)), game)
+		h.SystemKey("record", map[string]string{"name": e.Name, "game": title, "score": strconv.FormatInt(int64(e.Score), 10)},
+			fmt.Sprintf("🏆 %s set a new arcade record in %s: %s", e.Name, title, groupThousands(e.Score)), game)
 	})
 	hof.OnUpdate(func() { h.Publish(hub.Event{Type: "scores", Data: nil}) })
 	sup.OnChange(func(st supervisor.Status) { h.Publish(hub.Event{Type: "game", Data: st}) })

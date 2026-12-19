@@ -14,18 +14,20 @@ import { Settings } from './views/settings.js';
 import { Sidebar } from './views/sidebar.js';
 import { Player } from './views/player.js';
 import { Boss, toggleBoss } from './views/boss.js';
+import { selectedGame, moveSelection, cycleView, cycleSort } from './library.js';
+import { PinDialog, requireGamePin, navPin, loadLock } from './childlock.js';
+import { t, N_, loadLang, detectLang } from './i18n.js';
+import { systemText } from './views/sidebar.js';
 
 set({ settings: loadSettings() });
 
-const TABS = [['games', 'Games'], ['fame', 'Hall of Fame'], ['settings', 'Settings']];
+const TABS = [['games', N_('Games')], ['fame', N_('Hall of Fame')], ['settings', N_('Settings')]];
 
 // --- data --------------------------------------------------------------------
 
 async function loadGames() {
   const r = await api.games();
-  const keep = state.games[state.selected] && state.games[state.selected].id;
-  const idx = keep ? Math.max(0, r.games.findIndex((g) => g.id === keep)) : state.selected;
-  set({ games: r.games, selected: idx });
+  set({ games: r.games });
 }
 async function loadScores() {
   set({ scores: await api.scores() });
@@ -50,15 +52,16 @@ function connect() {
   });
   es.addEventListener('chat', (e) => {
     const m = JSON.parse(e.data);
-    set((s) => ({ chat: [...s.chat, m].slice(-200), unread: s.view === 'play' || !s.sidebar ? s.unread + 1 : 0 }));
-    if (m.kind === 'chat' && (!state.me || m.from !== state.me.name)) sfx.chat();
+    set((s) => ({ chat: [...s.chat, m].slice(-200), unread: !s.settings.chat ? 0 : s.view === 'play' || !s.sidebar ? s.unread + 1 : 0 }));
+    if (m.kind === 'chat' && state.settings.chat && (!state.me || m.from !== state.me.name)) sfx.chat();
     if (m.kind === 'announce') toast('📣 ' + m.text, 'announce', 8000);
-    if (m.kind === 'system' && m.text.startsWith('🏆')) { toast(m.text, 'record', 7000); sfx.fanfare(); }
+    if (m.kind === 'system' && (m.key === 'record' || m.text.startsWith('🏆'))) { toast(systemText(m), 'record', 7000); sfx.fanfare(); }
   });
   es.addEventListener('chatCleared', () => set({ chat: [] }));
   es.addEventListener('game', (e) => applyStatuses([JSON.parse(e.data)]));
   es.addEventListener('scores', () => { loadScores().catch(() => {}); loadGames().catch(() => {}); });
-  es.addEventListener('kicked', () => { es.close(); set({ me: null }); toast('You were removed from the arcade.', 'error', 10000); });
+  es.addEventListener('kicked', () => { es.close(); set({ me: null }); toast(t('You were removed from the arcade.'), 'error', 10000); });
+  es.addEventListener('childlock', () => { loadLock(); });
 }
 
 function applyStatuses(list) {
@@ -68,8 +71,10 @@ function applyStatuses(list) {
 
 // --- actions -----------------------------------------------------------------
 
-function play(g) {
-  if (!g || state.view === 'play') return;
+async function play(g) {
+  if (!g || state.view === 'play' || state.pin) return;
+  if (!(await requireGamePin(g))) return;
+  if (state.view === 'play') return;
   sfx.select();
   set({ view: 'play', playing: g, prevView: state.view === 'play' ? 'games' : state.view });
 }
@@ -85,7 +90,8 @@ function exitGame() {
 
 function onButton(b) {
   if (!state.me || state.view === 'play' || state.boss) return false;
-  const tabs = TABS.map((t) => t[0]);
+  if (state.pin) return navPin(b);
+  const tabs = TABS.map((x) => x[0]);
   const ti = tabs.indexOf(state.view);
   if (b === 'next' || b === 'prev') {
     const n = (ti + (b === 'next' ? 1 : tabs.length - 1)) % tabs.length;
@@ -97,11 +103,11 @@ function onButton(b) {
     if (b === 'b') { sfx.back(); set({ view: 'games' }); return true; }
     return false;
   }
-  const n = state.games.length;
-  if (!n) return false;
-  if (b === 'left' || b === 'up') { sfx.move(); set({ selected: (state.selected + n - 1) % n }); return true; }
-  if (b === 'right' || b === 'down') { sfx.move(); set({ selected: (state.selected + 1) % n }); return true; }
-  if (b === 'a' || b === 'start') { play(state.games[state.selected]); return true; }
+  if (b === 'x') { sfx.move(); cycleView(1); return true; }
+  if (b === 'y') { sfx.move(); cycleSort(); return true; }
+  if (b === 'left' || b === 'up') { if (moveSelection(-1)) sfx.move(); return true; }
+  if (b === 'right' || b === 'down') { if (moveSelection(1)) sfx.move(); return true; }
+  if (b === 'a' || b === 'start') { play(selectedGame()); return true; }
   return false;
 }
 
@@ -115,11 +121,11 @@ function TopBar() {
       <nav class="tabs" role="tablist">
         ${TABS.map(([k, label]) => html`
           <button role="tab" aria-selected=${s.view === k} class=${s.view === k ? 'on' : ''}
-            onClick=${() => { sfx.move(); set({ view: k }); }}>${label}</button>`)}
+            onClick=${() => { sfx.move(); set({ view: k }); }}>${t(label)}</button>`)}
       </nav>
       <div class="topbar-me">
-        <span class=${'conn ' + (s.connected ? 'ok' : 'down')} title=${s.connected ? 'Connected' : 'Reconnecting…'}></span>
-        <button class="pill" onClick=${() => set((x) => ({ sidebar: !x.sidebar, unread: 0 }))} title="Players and chat">
+        <span class=${'conn ' + (s.connected ? 'ok' : 'down')} title=${s.connected ? t('Connected') : t('Reconnecting…')}></span>
+        <button class="pill" onClick=${() => set((x) => ({ sidebar: !x.sidebar, unread: 0 }))} title=${s.settings.chat ? t('Players and chat') : t('Players')}>
           👥 ${s.online.length} ${s.unread > 0 && html`<b class="unread">${s.unread}</b>`}
         </button>
         ${s.me && html`<button class="pill name" style=${{ '--c': s.me.color }} onClick=${() => set({ view: 'settings' })}>${s.me.name}</button>`}
@@ -139,7 +145,7 @@ function App() {
   const bg = useRef();
   useEffect(() => {
     bg.current = startBackground(canvas.current, () => {
-      const g = state.view === 'games' ? state.games[state.selected] : null;
+      const g = state.view === 'games' ? selectedGame() : null;
       return g ? g.color : '#ff4fd8';
     }, () => activeTheme(state.settings, state.config).id);
     // the boss key works everywhere: lobby, settings, join screen and, via
@@ -168,13 +174,15 @@ function App() {
     if (s.view === 'play' || s.boss) bg.current.pause();
     else if (s.settings.motion) bg.current.resume();
     else bg.current.still();
-  }, [s.view, s.settings, s.selected, s.config, !!s.boss]);
+  }, [s.view, s.settings, s.selectedId, s.config, !!s.boss]);
+  // the PIN opens Settings for one visit only
+  useEffect(() => { if (s.view !== 'settings' && (s.settingsUnlocked || s.lockToken)) set({ settingsUnlocked: false, lockToken: '' }); }, [s.view]);
 
   const joined = !!s.me;
   return html`
     <canvas class="bg" ref=${canvas} aria-hidden="true"></canvas>
     <div class="crt-overlay" aria-hidden="true"></div>
-    ${!joined && s.config && html`<${Join} onJoined=${() => { connect(); }} />`}
+    ${!joined && s.config && html`<${Join} onJoined=${() => { connect(); loadLock(); }} />`}
     ${joined && html`
       <div class=${'shell' + (s.view === 'play' ? ' behind' : '')}>
         <${TopBar} />
@@ -188,6 +196,7 @@ function App() {
         </div>
       </div>
       ${s.view === 'play' && s.playing && html`<${Player} game=${gameById(s.playing.id) || s.playing} onExit=${exitGame} />`}`}
+    ${s.pin && html`<${PinDialog} key=${s.pin.title + s.pin.mode} />`}
     <${Toasts} />
     ${s.boss && html`<${Boss} key=${s.boss.seed} />`}`;
 }
@@ -198,14 +207,21 @@ async function boot() {
   try {
     const [config, me] = await Promise.all([api.config(), api.me()]);
     set({ config, me: me.player, needPassphrase: !!(config.needPassphrase && !me.player) });
-    await Promise.all([loadGames(), loadScores()]);
+    await Promise.all([loadGames(), loadScores(), me.player ? loadLock() : null]);
     if (me.player) connect();
   } catch (e) {
-    toast('The arcade server is not reachable: ' + e.message, 'error', 60000);
+    toast(t('The arcade server is not reachable: {error}', { error: e.message }), 'error', 60000);
   }
   if (matchMedia('(max-width: 900px)').matches) set({ sidebar: false });
 }
 
-render(html`<${App} />`, document.getElementById('app'));
-boot();
-setInterval(() => { if (state.me && state.view !== 'play') loadGames().catch(() => {}); }, 30000);
+// the language first, so the first screen is already in it
+loadLang(detectLang(state.settings.lang)).finally(() => {
+  render(html`<${App} />`, document.getElementById('app'));
+  boot();
+});
+setInterval(() => {
+  if (!state.me || state.view === 'play') return;
+  loadGames().catch(() => {});
+  loadLock(); // the command line may have changed it
+}, 30000);

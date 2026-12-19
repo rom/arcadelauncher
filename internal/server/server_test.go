@@ -169,3 +169,72 @@ func TestClientIPUsesLastForwardedEntry(t *testing.T) {
 		t.Errorf("untrusted: %s", got)
 	}
 }
+
+func TestChildLockAPI(t *testing.T) {
+	dir := t.TempDir()
+	_, h := newServer(t, func(c *config.Config) { c.DataDir = dir })
+	hdr := map[string]string{"X-Arcade": "1", "Sec-Fetch-Site": "same-origin"}
+	w := do(h, req{"POST", "/api/session", `{"name":"Parent"}`, hdr})
+	if w.Code != http.StatusOK {
+		t.Fatalf("join: %d", w.Code)
+	}
+	hdr["Cookie"] = "arcade_sid=" + w.Result().Cookies()[0].Value
+	call := func(path, body string) (int, map[string]any) {
+		m := "POST"
+		if body == "" {
+			m = "GET"
+		}
+		w := do(h, req{m, path, body, hdr})
+		var out map[string]any
+		json.Unmarshal(w.Body.Bytes(), &out)
+		return w.Code, out
+	}
+
+	// no master yet: the settings are open
+	code, out := call("/api/childlock", `{"op":"setMaster","pin":"2468"}`)
+	if code != http.StatusOK || out["token"] == "" {
+		t.Fatalf("set master: %d %v", code, out)
+	}
+	tok := out["token"].(string)
+	// with a master, changes need the token
+	if code, _ := call("/api/childlock", `{"op":"lockGame","game":"demo","on":true}`); code != http.StatusUnauthorized {
+		t.Fatalf("change without token: %d", code)
+	}
+	if code, out := call("/api/childlock", `{"op":"lockGame","game":"demo","on":true,"token":"`+tok+`"}`); code != http.StatusOK {
+		t.Fatalf("lock game: %d %v", code, out)
+	}
+	if code, _ := call("/api/childlock", `{"op":"lockGame","game":"nope","on":true,"token":"`+tok+`"}`); code != http.StatusNotFound {
+		t.Fatalf("unknown game: %d", code)
+	}
+	code, out = call("/api/childlock", "")
+	if code != http.StatusOK || out["master"] != true || out["games"].(map[string]any)["demo"] == nil {
+		t.Fatalf("status: %d %v", code, out)
+	}
+	// the hashes never leave the server
+	if strings.Contains(do(h, req{"GET", "/api/childlock", "", hdr}).Body.String(), "hash") {
+		t.Fatal("status leaks hashes")
+	}
+	if code, _ := call("/api/childlock/check", `{"game":"demo","pin":"1111"}`); code != http.StatusForbidden {
+		t.Fatalf("wrong game PIN: %d", code)
+	}
+	if code, _ := call("/api/childlock/check", `{"game":"demo","pin":"2468"}`); code != http.StatusOK {
+		t.Fatalf("game PIN: %d", code)
+	}
+	code, out = call("/api/childlock/check", `{"pin":"2468"}`)
+	if code != http.StatusOK || out["token"] == nil {
+		t.Fatalf("settings PIN: %d %v", code, out)
+	}
+	// three wrong PINs make the next try wait
+	for i := 0; i < 3; i++ {
+		call("/api/childlock/check", `{"pin":"0000"}`)
+	}
+	if code, out := call("/api/childlock/check", `{"pin":"2468"}`); code != http.StatusTooManyRequests || out["wait"] == nil {
+		t.Fatalf("after three misses: %d %v", code, out)
+	}
+	if code, _ := call("/api/childlock", `{"op":"off","token":"`+tok+`"}`); code != http.StatusOK {
+		t.Fatalf("off: %d", code)
+	}
+	if code, out := call("/api/childlock", ""); code != http.StatusOK || out["master"] != false {
+		t.Fatalf("after off: %v", out)
+	}
+}

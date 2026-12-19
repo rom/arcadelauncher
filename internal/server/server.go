@@ -22,6 +22,7 @@ import (
 	"sync/atomic"
 	"time"
 
+	"github.com/rom/arcadelauncher/internal/childlock"
 	"github.com/rom/arcadelauncher/internal/config"
 	"github.com/rom/arcadelauncher/internal/gateway"
 	"github.com/rom/arcadelauncher/internal/halloffame"
@@ -51,6 +52,8 @@ type Server struct {
 	cookieName string
 	started    time.Time
 	streams    atomic.Int64
+	lock       *childlock.Lock
+	lockTokens lockTokens
 }
 
 // Options for New.
@@ -85,6 +88,7 @@ func New(o Options) (*Server, error) {
 		adminToken: []byte(o.AdminToken),
 		cookieName: CookieName(o.Config),
 		started:    time.Now(),
+		lock:       childlock.Open(o.Config.DataDir),
 	}
 	if o.Config.TLS.Enabled {
 		c, err := NewCertReloader(o.Config.TLS.CertFile, o.Config.TLS.KeyFile)
@@ -123,6 +127,9 @@ func (s *Server) LauncherHandler() http.Handler {
 	api.HandleFunc("POST /api/presence", s.withPlayer(s.handlePresence))
 	api.HandleFunc("POST /api/games/{id}/start", s.withPlayer(s.handleStart))
 	api.HandleFunc("POST /api/games/{id}/played", s.withPlayer(s.handlePlayed))
+	api.HandleFunc("GET /api/childlock", s.withPlayer(s.handleLockStatus))
+	api.HandleFunc("POST /api/childlock/check", s.withPlayer(s.handleLockCheck))
+	api.HandleFunc("POST /api/childlock", s.withPlayer(s.handleLockChange))
 	api.HandleFunc("GET /api/admin/status", s.withAdmin(s.handleAdminStatus))
 	api.HandleFunc("GET /api/admin/games/{id}/logs", s.withAdmin(s.handleAdminLogs))
 	api.HandleFunc("POST /api/admin/games/{id}/restart", s.withAdmin(s.handleAdminRestart))

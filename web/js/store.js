@@ -11,7 +11,12 @@ export const state = {
   chat: [],
   scores: null,
   view: 'games', // games | fame | settings | play
-  selected: 0,
+  selectedId: '', // highlighted game in the lobby (see library.js)
+  pin: null, // the PIN pad while it is open (see childlock.js)
+  settingsUnlocked: false, // the master PIN was entered for this visit to Settings
+  lock: { master: false, games: {} }, // the child lock (see childlock.js)
+  lockToken: '', // settings token from the master PIN
+  lang: 'en', // the UI language (see i18n.js)
   playing: null, // game object while a game is open
   connected: false,
   toasts: [],

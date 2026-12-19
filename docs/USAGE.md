@@ -1,6 +1,6 @@
 # Arcade: usage
 
-The Arcade puts twenty-five browser games in one cabinet. You get one menu, one
+The Arcade puts twenty-eight browser games in one cabinet. You get one menu, one
 player name, one chat, one hall of fame and one set of controls for all of
 them. The launcher is a single Go binary. It starts every game server,
 keeps it running, shows it in a frame and takes over again when you leave
@@ -40,6 +40,9 @@ See also [DESIGN.md](DESIGN.md) (how it works) and
 | 50 Hz | Arcade strategy | [rom/50Hz](https://github.com/rom/50Hz) |
 | Wolf van Doomstein | FPS | [rom/Wolf-van-doomstein](https://github.com/rom/Wolf-van-doomstein) |
 | Backroom Poker | Cards | [rom/BackroomPoker](https://github.com/rom/BackroomPoker) |
+| Cat Conflict | Tower defense | [rom/CatConflict](https://github.com/rom/CatConflict) |
+| PetEmulator | Action sandbox | [rom/PetEmulator](https://github.com/rom/PetEmulator) |
+| PoolnSnooker | Sports | [rom/PoolnSnooker](https://github.com/rom/PoolnSnooker) |
 
 ---
 
@@ -67,7 +70,7 @@ make run
 ```
 
 - `make build` builds `bin/arcade`.
-- `make games` clones and builds the twenty-five games into `./games`.
+- `make games` clones and builds the twenty-eight games into `./games`.
 - `make run` starts the launcher on <http://127.0.0.1:8080>. Use
   `make run PORT=9000` for another port; the games then use 9001–9010.
 
@@ -91,9 +94,9 @@ those games. Run `scripts/build-games.sh -h` for all options.
 
 | Area | What it does |
 |------|--------------|
-| **Games** | The big hero shows the selected game: description, controls, the arcade record and its state (ready, starting, crashed, unavailable). The rail at the bottom lists all games. |
+| **Games** | The big hero shows the selected game: description, controls, the arcade record and its state (ready, starting, crashed, unavailable). The rail at the bottom lists the games of the open folder, in the chosen order. |
 | **Hall of Fame** | Best scores of every game and the arcade champions. A gold medal is worth 3 points, silver 2 and bronze 1. |
-| **Settings** | Player name, the shared key mapping, gamepad, leaving games, theme, look and sound. |
+| **Settings** | Player name, language, the shared key mapping, gamepad, leaving games, boss mode, child lock, game library, theme, look, sound and chat. |
 | **Online** | Who is in the arcade and what they are playing. |
 | **Lobby chat** | Chat with everyone. System lines announce new records and who started which game. |
 
@@ -103,8 +106,86 @@ Keyboard and gamepad work everywhere in the menu:
 |-------|--------|
 | ← → (D-pad, stick) | choose a game |
 | Enter (A) | play the selected game |
+| F (X) | next folder |
+| R (Y) | next sort order |
 | Q / E (LB / RB) | switch tab |
 | Esc (B) | back |
+
+### Folders, sorting and hiding games
+
+Above the rail sits the folder bar: **All games**, your own folders and,
+once you have hidden a game, **Hidden**. Each shows how many games it holds.
+
+- **New folder**: **＋ Folder**, type a name (up to 24 characters), Enter.
+- **Put a game in a folder or take it out**: **📁 Folders** next to the
+  Play button lists every folder with a switch; you can also name a new
+  folder there, which gets the game straight away. A game can be in several
+  folders. With a mouse you can also drag a game's card onto a folder, or,
+  while a folder is open, onto **All games** to take it out of that folder.
+- **Rename or delete a folder**: open it and use **✎ Rename** (or
+  double-click its name) and **🗑 Delete**. Deleting a folder never removes
+  games: they stay in **All games**.
+- **Hide a game**: **🙈 Hide** takes it out of the game list and every
+  folder view. **🙈 Hidden** lists hidden games; **👁 Show again** brings one
+  back (or drag its card onto **All games**).
+- **Sort**: the menu on the right of the folder bar. **Arcade order** is
+  the order of the catalog, then **A → Z**, **Z → A**, **Category** (by
+  genre, with a label at the start of each genre) and **Newest first** /
+  **Oldest first** by release date (shown on the game while sorting by
+  date).
+
+**Settings → Game library** lists your folders (rename, delete) and the
+hidden games (show again). Folders, hidden games and the sort order are kept
+in this browser, like the other settings, so each device can be arranged
+differently.
+
+### Child lock
+
+A master PIN guards the Settings tab and can lock chosen games. A game can
+also get a PIN of its own, for example so an older child can play it while
+a younger one cannot.
+
+1. **Settings → Child lock → Set a master PIN and turn on**. Enter a PIN of
+   4 to 8 digits twice (on the keyboard or the on-screen keypad).
+2. Switch on the games to lock in the list below. A locked game shows 🔒 on
+   its card and its Play button. The **🔒 Lock** / **🔓 Remove lock** button
+   next to a game does the same after asking for the master PIN.
+3. Starting a locked game asks for a PIN first: the game's own PIN if it has
+   one, or the master PIN. Cancel and you stay in the lobby.
+4. **own PIN…** next to a locked game gives it a PIN of its own; **use the
+   master PIN** takes it away again.
+
+While a master PIN is set, **Settings** asks for it each time you open the
+tab. Remove a single game's lock by switching it off in the list, remove
+all of them with **Unlock all games**, change the PIN with **Change master
+PIN**, and switch the whole child lock off with **Turn off completely**
+(which also forgets every PIN and game lock). After three wrong PINs each
+further try has to wait: 5 s, then 10 s, 20 s and so on up to 5 min.
+
+The lock is kept by the arcade server, in `<dataDir>/childlock.json`
+(mode 0600, PINs stored as salted PBKDF2-SHA256 hashes), so it applies to
+every browser and device. A forgotten PIN is reset on the server's command
+line, see [Child lock from the command line](#child-lock-from-the-command-line).
+The lock keeps children on a shared screen out of games you chose, but it
+is not a security barrier: anyone who opens a game's own address directly
+gets past it. To keep a game away from everyone, remove it from the catalog
+(or set `"disabled": true`).
+
+### Language
+
+The arcade speaks English and Swedish (svenska). By default it follows the
+browser's language; **Settings → Language** (or the language buttons on the
+join screen) picks one for this browser. Game descriptions, tags and
+controls are translated where the catalog has a `translations` entry (see
+[Adding or changing a game](#adding-or-changing-a-game)); the games
+themselves keep their own language.
+
+### Chat
+
+**Settings → Look, sound & chat → Show the chat** turns the chat off in this
+browser: the lobby chat, the chat button and menu entry in games, and the
+chat sound disappear, while the list of players stays. To turn the chat off
+for everyone, set `"chat": {"enabled": false}` in the configuration.
 
 ### In a game
 
@@ -184,6 +265,14 @@ and the animated backdrop. The games themselves keep their own look.
 | Cyberpunk #2 | a wireframe data city in cyberspace; teal and magenta terminal panels in monospace |
 | Circuit board #1 | a green board with copper traces, chips and signal pulses; gold pads |
 | Circuit board #2 | a matte black board with gold traces and an RGB light strip; panels as chips |
+| 60s flipper hall | electromechanical pinball machines with chasing bulbs and clicking score reels, wood panels, atomic wallpaper and a checkered floor; chrome-trimmed panels and italic serif titles |
+| 70s flipper & arcade hall | pinball machines next to the first video games (bouncing-ball tennis), orange supergraphic stripes, a mirror ball and shag carpet; rounded, striped panels |
+| 80s flipper & arcade hall | pinball machines with scrolling segment displays and colour video games, Memphis shapes and neon tubes; square panels with hard offset shadows |
+| Amusement park #1 | a sunny day: a turning Ferris wheel, a roller coaster train, drifting clouds, balloons and bunting; candy-striped panels |
+| Amusement park #2 | the park at night: a Ferris wheel and carousel lit by bulbs, string lights and fireworks; panels framed in bulbs |
+| Amusement park #3 | a seaside pier at sunset: a helter-skelter, a swing ride, lamp posts and gulls; vintage poster panels in slab serif |
+| Boy's room #1 | a sunny bedroom: rocket and dinosaur posters, a toy shelf with a robot, a rug and a toy train going round; toy-block panels |
+| Boy's room #2 | the same kind of room at night: a star projector, glow-in-the-dark stars, a lava lamp, a game on the monitor and a robot with blinking eyes |
 
 **Arcade default** follows the operator's choice (`theme` in the
 configuration, see below). A choice in Settings is stored in the browser
@@ -264,8 +353,36 @@ effective one.
 | `scores.pollInterval` | | `60s` | how often the hall of fame reads the games' score tables |
 | `scores.keepPerGame` | | `50` | entries kept per game |
 | `sandbox.*` | `-no-sandbox` | all on | see [SECURITY.md](SECURITY.md) |
-| `theme` | `-theme` / `ARCADE_THEME` | `original` | default look for players who did not pick one: `original`, `retro70`, `retro80`, `retro90`, `arcade1`, `arcade2`, `steampunk1`, `steampunk2`, `scifi1`, `scifi2`, `scifi3`, `cyberpunk1`, `cyberpunk2`, `pcb1` or `pcb2` |
+| `theme` | `-theme` / `ARCADE_THEME` | `original` | default look for players who did not pick one: `original`, `retro70`, `retro80`, `retro90`, `arcade1`, `arcade2`, `steampunk1`, `steampunk2`, `scifi1`, `scifi2`, `scifi3`, `cyberpunk1`, `cyberpunk2`, `pcb1`, `pcb2`, `flipper60`, `flipper70`, `flipper80`, `park1`, `park2`, `park3`, `room1` or `room2` |
 | `logLevel` / `logFormat` | `-log-level` | `info` / `text` | `json` for log shippers |
+
+### Child lock from the command line
+
+The child lock lives in `<dataDir>/childlock.json`. These flags change it
+and exit without starting the arcade; a running arcade picks the change up
+at once. Run them as the user the service runs as (or as root: the file is
+then handed to the owner of the data directory).
+
+| Flag | What it does |
+|------|--------------|
+| `-childlock-status` | show the master PIN and the locked games |
+| `-childlock-reset-master` | set a new master PIN, read from the terminal (asked twice) or from stdin |
+| `-childlock-remove-master` | remove the master PIN: Settings open again, games with their own PIN stay locked |
+| `-childlock-reset-game <id>` | give a game a new PIN of its own (locks it if it was not) |
+| `-childlock-remove-game <ids>` | remove the lock of these games (comma separated, or `all`) |
+| `-childlock-off` | remove every PIN and game lock |
+
+```bash
+sudo -u arcade /usr/local/bin/arcade -config /etc/arcade/config.json -childlock-status
+```
+
+```bash
+sudo -u arcade /usr/local/bin/arcade -config /etc/arcade/config.json -childlock-reset-master
+```
+
+```bash
+echo 2468 | bin/arcade -config configs/arcade.json -childlock-reset-game tetrox
+```
 
 ### Routing: one origin per game
 
@@ -295,6 +412,7 @@ Each entry of `games` describes one game:
   "id": "tetrox",                       // [a-z][a-z0-9-]*, also the subdomain
   "title": "Tetrox", "tagline": "...", "description": "...",
   "genre": "Puzzle", "color": "#7c5cff", "cover": "tetrox.jpg",
+  "released": "2026-12-08",             // optional, YYYY-MM-DD: sorting by release date
   "command": "tetrox",                  // relative to gamesDir/<id>/
   "args": ["-listen", "{address}", "-port", "{port}", "-data-dir", "{data}"],
   "healthPath": "/healthz",             // any status < 500 counts as up
@@ -308,6 +426,10 @@ Each entry of `games` describes one game:
   "keys": { "up": "ArrowUp", "a": "Space", "start": "Enter", "select": "Escape" },
   "nativeGamepad": false,
   "controls": [{ "keys": "← →", "action": "Move" }],
+  "translations": {                     // optional, per language code
+    "sv": { "tagline": "...", "description": "...", "genre": "Pussel", "players": "1",
+            "tags": ["..."], "controls": [{ "keys": "← →", "action": "Flytta" }] }
+  },
   "source": { "repo": "https://github.com/rom/Tetrox", "build": "make build", "install": ["bin/tetrox:tetrox"] }
 }
 ```
@@ -315,6 +437,10 @@ Each entry of `games` describes one game:
 The `args` placeholders are `{address}` (always 127.0.0.1), `{port}` (the
 game's loopback port), `{data}` (its private data directory), `{dir}` (its
 install directory) and `{id}`.
+
+`translations` holds the visible game texts per language (two lowercase
+letters). Every field is optional and falls back to the English one; `tags`
+and `controls`, when given, must have as many entries as the English lists.
 
 A game that runs elsewhere can be listed with `"mode": "external"` and
 `"upstream": "host:port"`. The launcher then only proxies to it and checks
