@@ -1,6 +1,6 @@
 # Arcade launcher
 
-One cabinet for twenty-five browser games, with a shared menu, a shared hall of
+One cabinet for twenty-eight browser games, with a shared menu, a shared hall of
 fame, chat, a list of who is online, and one set of keyboard and gamepad
 controls for every game. The launcher is a single static Go binary with a
 Preact UI. It starts each game's server, keeps it running, shows it in a
@@ -40,6 +40,9 @@ report or a code wiki.
 | 50 Hz | [rom/50Hz](https://github.com/rom/50Hz) |
 | Wolf van Doomstein | [rom/Wolf-van-doomstein](https://github.com/rom/Wolf-van-doomstein) |
 | Backroom Poker | [rom/BackroomPoker](https://github.com/rom/BackroomPoker) |
+| Cat Conflict | [rom/CatConflict](https://github.com/rom/CatConflict) |
+| PetEmulator | [rom/PetEmulator](https://github.com/rom/PetEmulator) |
+| PoolnSnooker | [rom/PoolnSnooker](https://github.com/rom/PoolnSnooker) |
 
 ## Quick start
 
@@ -57,7 +60,7 @@ make games
 make run
 ```
 
-The first command builds `bin/arcade`. The second clones and builds the twenty-five
+The first command builds `bin/arcade`. The second clones and builds the twenty-eight
 games into `./games`. The third starts the launcher. Open
 <http://localhost:8080/>, choose a player name and press **Insert coin**.
 

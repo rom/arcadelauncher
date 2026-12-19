@@ -767,6 +767,107 @@
       ],
       "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "KeyF", "x": "KeyR", "y": "KeyC", "start": "Enter", "select": "Escape" },
       "source": { "repo": "https://github.com/rom/BackroomPoker", "build": "make build", "install": ["bin/backroompoker:backroompoker"] }
+    },
+    {
+      "id": "cat-conflict",
+      "title": "Cat Conflict",
+      "tagline": "Paws. Claws. Total war.",
+      "description": "40 levels of feline tower defense: lead the tabby, ginger, black, white, grey, iron, calico or egyptian cat clan against waves of rival cats, with a big-cat boss every 10 levels (leopards, cheetahs, lynx, pumas, jaguars, panthers, tigers and lions) and a megaboss at level 40. Six difficulties from Super Easy to Insane, XP, stamina and strength that grow with every level you win, and a demo mode.",
+      "genre": "Tower defense",
+      "color": "#ff8a3d",
+      "cover": "cat-conflict.jpg",
+      "players": "1",
+      "tags": ["tower defense", "40 levels", "6 difficulties", "bosses"],
+      "command": "catconflict",
+      "args": ["-listen", "{address}", "-port", "{port}", "-data-dir", "{data}", "-trusted-proxies", "127.0.0.1/32,::1/128"],
+      "healthPath": "/healthz",
+      "nativeGamepad": true,
+      "highScores": {
+        "paths": ["/api/scores?difficulty=all&limit=50"],
+        "list": "entries", "name": "name", "score": "score", "date": "date", "detail": "difficulty",
+        "submitPath": "/api/scores"
+      },
+      "controls": [
+        { "keys": "Mouse / touch", "action": "Build and upgrade towers" },
+        { "keys": "Arrows / WASD", "action": "Move the hero cat" },
+        { "keys": "Space", "action": "Hero special ability" },
+        { "keys": "Q / E", "action": "Cycle build spots" },
+        { "keys": "1-8", "action": "Build a tower" },
+        { "keys": "U / X", "action": "Upgrade / sell the selected tower" },
+        { "keys": "N", "action": "Call the next wave" },
+        { "keys": "F", "action": "Fast forward" },
+        { "keys": "Esc / P", "action": "Pause menu" }
+      ],
+      "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "KeyN", "x": "KeyU", "y": "KeyF", "start": "KeyP", "select": "Escape" },
+      "source": { "repo": "https://github.com/rom/CatConflict", "build": "make build", "install": ["bin/catconflict:catconflict"] }
+    },
+    {
+      "id": "petemulator",
+      "title": "PetEmulator",
+      "tagline": "Be the pet. Cause the chaos.",
+      "description": "A gloriously silly 3D pet sandbox in the browser: be a goat, sheep, cat, kitten, dog, puppy or frog and headbutt, bark and ragdoll your way through 40 levels of food hunts, friend finding, escapes from animal control and angry neighbours, kids with pet candy and quirky quizzes, with bosses every 10 levels, a megaboss at level 40 and six difficulties from Super Easy to Insane.",
+      "genre": "Action sandbox",
+      "color": "#7ed957",
+      "cover": "petemulator.jpg",
+      "players": "1",
+      "tags": ["3D", "7 pets", "40 levels", "bosses", "6 difficulties", "gamepad"],
+      "command": "petemulator",
+      "args": ["-listen", "{address}", "-port", "{port}", "-data-dir", "{data}", "-trusted-proxies", "127.0.0.1/32,::1/128"],
+      "healthPath": "/healthz",
+      "nativeGamepad": true,
+      "highScores": {
+        "paths": ["/api/scores?difficulty=all"],
+        "list": "scores", "name": "name", "score": "score", "date": "date", "detail": "difficulty",
+        "submitPath": "/api/scores"
+      },
+      "controls": [
+        { "keys": "W A S D / Arrows", "action": "Move (Shift: sprint)" },
+        { "keys": "Mouse", "action": "Look around" },
+        { "keys": "Space", "action": "Jump" },
+        { "keys": "J / Left click", "action": "Attack (headbutt, bark, swipe, tongue…)" },
+        { "keys": "Q / Right click", "action": "Special move" },
+        { "keys": "E", "action": "Talk / interact" },
+        { "keys": "F", "action": "Lick / grab / throw" },
+        { "keys": "T", "action": "Cute trick" },
+        { "keys": "R", "action": "Ragdoll flop" },
+        { "keys": "V", "action": "Camera: first person / follow" },
+        { "keys": "1 2 3 4", "action": "Quiz answers" },
+        { "keys": "Esc / P", "action": "Pause" }
+      ],
+      "keys": { "up": "KeyW", "down": "KeyS", "left": "KeyA", "right": "KeyD", "a": "Space", "b": "KeyJ", "x": "KeyQ", "y": "KeyE", "start": "Enter", "select": "Escape" },
+      "source": { "repo": "https://github.com/rom/PetEmulator", "build": "make build", "install": ["bin/petemulator:petemulator"] }
+    },
+    {
+      "id": "poolnsnooker",
+      "title": "PoolnSnooker",
+      "tagline": "Pool and snooker against the house",
+      "description": "8-Ball, 9-Ball, 10-Ball, UK 8-Ball, Snooker and Six-Red Snooker against sixteen computer opponents with real ball physics: spin, swerve, cushions and jaws. Play in an English pub, a cellar, a downtown pool hall, a tiki beach bar, a riverboat, a snooker club, a Las Vegas casino or a skyline penthouse. Six difficulties from Super Easy to Insane, a World Tour, XP and levels.",
+      "genre": "Sports",
+      "color": "#1d6e3c",
+      "cover": "poolnsnooker.jpg",
+      "players": "1",
+      "tags": ["pool", "snooker", "6 rule sets", "8 venues", "6 difficulties", "gamepad", "touch"],
+      "command": "poolnsnooker",
+      "args": ["-listen", "{address}", "-port", "{port}", "-data-dir", "{data}", "-trusted-proxies", "127.0.0.1/32,::1/128"],
+      "healthPath": "/healthz",
+      "nativeGamepad": true,
+      "highScores": {
+        "paths": ["/api/scores?difficulty=all"],
+        "list": "entries", "name": "name", "score": "score", "date": "date", "detail": "difficulty",
+        "submitPath": "/api/scores"
+      },
+      "controls": [
+        { "keys": "Mouse", "action": "Move to aim, press and pull back to shoot, wheel for fine aim" },
+        { "keys": "Touch", "action": "Drag to aim, pull the power bar and let go" },
+        { "keys": "← → / Q E", "action": "Aim, fine aim" },
+        { "keys": "↑ ↓", "action": "Power" },
+        { "keys": "Space", "action": "Shoot, place the cue ball, confirm" },
+        { "keys": "I J K L / O", "action": "Spin, centre the tip" },
+        { "keys": "Shift", "action": "Fast forward" },
+        { "keys": "Esc / P", "action": "Pause menu" }
+      ],
+      "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "KeyP", "x": "KeyG", "y": "KeyO", "start": "Enter", "select": "KeyH" },
+      "source": { "repo": "https://github.com/rom/PoolnSnooker", "build": "make build", "install": ["bin/poolnsnooker:poolnsnooker"] }
     }
   ]
 }
