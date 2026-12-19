@@ -3,6 +3,7 @@ import { state, set, toast } from '../store.js';
 import { api } from '../api.js';
 import { sfx } from '../sfx.js';
 import { THEMES, themeById } from '../themes.js';
+import { BOSS_VIEWS, toggleBoss } from './boss.js';
 import { BUTTONS, BUTTON_LABELS, PRESETS, effectiveRemap, keyLabel, saveSettings } from '../settings.js';
 
 export function update(patch) {
@@ -49,6 +50,38 @@ function KeyBinder() {
           </button>
         </div>`)}
     </div>`;
+}
+
+// boss mode key: one key, captured like the remapping keys
+const RESERVED = ['Escape', 'F9', 'Tab', 'Enter', 'Space'];
+function BossKey() {
+  const s = state.settings;
+  const [listen, setListen] = useState(false);
+  const [why, setWhy] = useState('');
+  useEffect(() => {
+    if (!listen) return;
+    const onKey = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (['ShiftLeft', 'ShiftRight', 'ControlLeft', 'ControlRight', 'AltLeft', 'AltRight', 'MetaLeft', 'MetaRight'].includes(e.code)) return;
+      if (e.code === 'Escape') { setListen(false); return; }
+      if (RESERVED.includes(e.code)) { setWhy(`${keyLabel(e.code)} is used by the arcade or by games. Pick another key.`); return; }
+      setWhy('');
+      update({ bossKey: e.code });
+      setListen(false);
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [listen]);
+  return html`
+    <div class="row boss-key">
+      <span class="small">Key</span>
+      ${s.bossKey ? html`<span class="kbd">${keyLabel(s.bossKey)}</span>` : html`<span class="small">off</span>`}
+      <button class=${'btn small' + (listen ? ' listening' : '')} onClick=${() => { setWhy(''); setListen(!listen); }}>
+        ${listen ? 'Press a key… (Esc cancels)' : 'Change key'}</button>
+      ${s.bossKey && html`<button class="btn small ghost" onClick=${() => update({ bossKey: '' })}>Turn off</button>`}
+    </div>
+    ${why && html`<p class="small error">${why}</p>`}`;
 }
 
 function ThemePicker() {
@@ -160,6 +193,21 @@ export function Settings() {
             <input type="range" min="0" max="60" step="5" value=${s.autoReturn} onInput=${(e) => update({ autoReturn: Number(e.target.value) })} />
           </label>
           <p class="small"><kbd>F9</kbd> opens the arcade menu inside any game.</p>
+        </div>
+
+        <div class="panel">
+          <h2>Boss mode</h2>
+          <p class="small">Someone coming? One key hides the arcade behind a work screen and pauses the game; the same key brings it back.</p>
+          <${BossKey} />
+          <div class="small">Show</div>
+          <div class="row presets" role="radiogroup" aria-label="Boss mode screen">
+            ${BOSS_VIEWS.map(([k, label]) => html`
+              <button role="radio" aria-checked=${s.bossView === k} class=${'btn small' + (s.bossView === k ? ' active' : '')}
+                onClick=${() => update({ bossView: k })}>${label}</button>`)}
+          </div>
+          <p class="small">Random picks a different screen each time. Every screen has fresh content.
+            ${s.bossKey ? html` Press <kbd>${keyLabel(s.bossKey)}</kbd> to try it, or ` : ' '}
+            <button class="linkish" onClick=${() => toggleBoss(true)}>preview it now</button> (close the window with ✕ to come back).</p>
         </div>
 
         <div class="panel wide">

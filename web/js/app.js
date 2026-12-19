@@ -13,6 +13,7 @@ import { Fame } from './views/fame.js';
 import { Settings } from './views/settings.js';
 import { Sidebar } from './views/sidebar.js';
 import { Player } from './views/player.js';
+import { Boss, toggleBoss } from './views/boss.js';
 
 set({ settings: loadSettings() });
 
@@ -83,7 +84,7 @@ function exitGame() {
 }
 
 function onButton(b) {
-  if (!state.me || state.view === 'play') return false;
+  if (!state.me || state.view === 'play' || state.boss) return false;
   const tabs = TABS.map((t) => t[0]);
   const ti = tabs.indexOf(state.view);
   if (b === 'next' || b === 'prev') {
@@ -141,19 +142,33 @@ function App() {
       const g = state.view === 'games' ? state.games[state.selected] : null;
       return g ? g.color : '#ff4fd8';
     }, () => activeTheme(state.settings, state.config).id);
+    // the boss key works everywhere: lobby, settings, join screen and, via
+    // the bridge, inside games. Registered before the menu navigation so it
+    // wins over it; the key binders in Settings stop it in the capture phase.
+    const onBossKey = (e) => {
+      const k = state.settings.bossKey;
+      if (!k || e.code !== k || e.ctrlKey || e.metaKey || e.altKey) return;
+      const t = e.target;
+      const typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
+      if (typing && e.key.length === 1) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (!e.repeat) toggleBoss();
+    };
+    window.addEventListener('keydown', onBossKey);
     const stop = startNav(() => state.settings, onButton);
-    return stop;
+    return () => { window.removeEventListener('keydown', onBossKey); stop(); };
   }, []);
   useEffect(() => applyTheme(activeTheme(s.settings, s.config)), [s.settings.theme, s.config]);
   useEffect(() => {
-    configureSfx(s.settings.sound, s.settings.volume);
+    configureSfx(s.settings.sound && !s.boss, s.settings.volume);
     document.documentElement.classList.toggle('crt', !!s.settings.crt);
     document.documentElement.classList.toggle('still', !s.settings.motion);
     if (!bg.current) return;
-    if (s.view === 'play') bg.current.pause();
+    if (s.view === 'play' || s.boss) bg.current.pause();
     else if (s.settings.motion) bg.current.resume();
     else bg.current.still();
-  }, [s.view, s.settings, s.selected, s.config]);
+  }, [s.view, s.settings, s.selected, s.config, !!s.boss]);
 
   const joined = !!s.me;
   return html`
@@ -173,7 +188,8 @@ function App() {
         </div>
       </div>
       ${s.view === 'play' && s.playing && html`<${Player} game=${gameById(s.playing.id) || s.playing} onExit=${exitGame} />`}`}
-    <${Toasts} />`;
+    <${Toasts} />
+    ${s.boss && html`<${Boss} key=${s.boss.seed} />`}`;
 }
 
 // --- boot --------------------------------------------------------------------

@@ -144,7 +144,9 @@ when the page is not framed by the launcher.
 | game → launcher | `menu` | F9 or the gamepad Home button: open the arcade menu |
 | game → launcher | `edge` | the mouse is at the top edge of the game: show the game bar (the game covers the launcher, so the launcher sees no mouse moves) |
 | game → launcher | `gameover {score, accepted}` | the game submitted a score |
-| launcher → game | `settings` | key remap, gamepad on/off, dead zone, exit hold time |
+| game → launcher | `boss` | the boss key was pressed in the game: toggle boss mode |
+| launcher → game | `settings` | key remap, gamepad on/off, dead zone, exit hold time, boss key |
+| launcher → game | `boss {on}` | freeze or thaw the game while boss mode hides it |
 | launcher → game | `focus`, `release` | give the game keyboard focus / release all synthetic keys |
 
 Messages are posted with an explicit target origin and accepted only from
@@ -155,6 +157,20 @@ so the arcade cannot take it over. The bridge lets Esc through to the game
 and starts a timer at the same moment. A tap reaches the game normally.
 Holding it for 0.9 s (configurable) fills the ring and exits. On a gamepad,
 holding Select+Start does the same.
+
+**Boss mode.** The boss key is caught by the launcher (lobby, or while
+the launcher has focus) and by the bridge (while the game has focus), which
+swallows it and posts `boss`. The launcher draws the work screen over
+everything, hides the game frame, takes keyboard focus and sends
+`boss {on: true}`. The bridge runs before any game script, so it can wrap
+what games use to keep running: `requestAnimationFrame` callbacks are held
+back while frozen and scheduled again on thaw; every `AudioContext` the
+game creates is tracked and suspended; playing media elements are paused
+and new `play()` calls wait; `document.hidden` and `visibilityState` report
+a hidden page and `visibilitychange` and `blur` are dispatched, so games
+with their own pause logic pause. Thawing undoes all of it and gives the
+game focus again. The work screens (`js/views/boss.js`) are generated from
+a seed by `js/boss/content.js`, so each activation looks different.
 
 **Detecting the end of a round.** Every game already POSTs finished rounds
 to its own score API. The bridge wraps `fetch` and `XMLHttpRequest`. When a
@@ -256,6 +272,7 @@ plenty for this amount of state.
 | `js/views/settings.js` | key binder, presets, pad tester, theme picker, toggles |
 | `js/views/sidebar.js` | online list and chat (also used in game) |
 | `js/views/player.js` | game frame, hold-to-exit ring, game bar, F9 menu, round-over panel |
+| `js/views/boss.js`, `js/boss/content.js` | boss mode: the four work screens and their generated content (`css/boss.css`) |
 | `js/nav.js` | keyboard and gamepad navigation of the menu |
 | `js/bg.js` | the animated backgrounds, one scene per theme (canvas) |
 | `js/themes.js` | the list of themes; applies the active one to `<html data-theme>` |

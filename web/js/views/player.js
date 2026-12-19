@@ -7,6 +7,7 @@ import { bridgeSettings } from '../settings.js';
 import { fmt } from '../util.js';
 import { Chat, Online } from './sidebar.js';
 import { sfx } from '../sfx.js';
+import { toggleBoss } from './boss.js';
 
 export function Player({ game, onExit }) {
   const frame = useRef();
@@ -50,7 +51,11 @@ export function Player({ game, onExit }) {
         case 'hello':
         case 'ready':
           send({ type: 'settings', settings: bridgeSettings(state.settings) });
+          if (state.boss) send({ type: 'boss', on: true });
           setPhase('playing');
+          break;
+        case 'boss':
+          toggleBoss();
           break;
         case 'exitProgress':
           setHold(Math.max(0, Math.min(1, Number(m.progress) || 0)));
@@ -60,10 +65,10 @@ export function Player({ game, onExit }) {
           onExit();
           break;
         case 'menu':
-          setMenu((v) => !v);
+          if (!state.boss) setMenu((v) => !v);
           break;
         case 'edge':
-          showBar();
+          if (!state.boss) showBar();
           break;
         case 'gameover':
           api.played(game.id).catch(() => {});
@@ -84,13 +89,23 @@ export function Player({ game, onExit }) {
   // re-send settings when they change
   useEffect(() => { if (phase === 'playing') send({ type: 'settings', settings: bridgeSettings(state.settings) }); }, [state.settings]);
 
+  // boss mode: the bridge freezes the game while the fake work screen is up
+  const bossOn = !!state.boss;
+  const bossSeen = useRef(false);
+  useEffect(() => {
+    if (!bossOn && !bossSeen.current) return;
+    bossSeen.current = true;
+    send({ type: 'boss', on: bossOn });
+    if (!bossOn) setTimeout(focusGame, 30);
+  }, [bossOn]);
+
   // auto return after a round
   useEffect(() => {
-    if (!over || over.left == null) return;
+    if (!over || over.left == null || bossOn) return;
     if (over.left <= 0) { onExit(); return; }
     const t = setTimeout(() => setOver((o) => o && { ...o, left: o.left - 1 }), 1000);
     return () => clearTimeout(t);
-  }, [over]);
+  }, [over, bossOn]);
 
   // keyboard while the launcher (not the game) has focus
   useEffect(() => {
@@ -102,7 +117,7 @@ export function Player({ game, onExit }) {
       raf = requestAnimationFrame(tick);
     };
     function down(e) {
-      if (e.target && e.target.tagName === 'INPUT') return;
+      if (state.boss || (e.target && e.target.tagName === 'INPUT')) return;
       if (e.code === 'F9') { e.preventDefault(); setMenu((v) => !v); }
       if (e.code === 'Escape' && !e.repeat) {
         if (menu) { setMenu(false); focusGame(); return; }

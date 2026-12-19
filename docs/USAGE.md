@@ -120,6 +120,7 @@ can always be left in these ways:
 | **Hold Esc** (0.9 s by default) | back to the arcade. A ring fills while you hold, so a short Esc still reaches the game (pause, close dialog). |
 | **Select + Start** on a gamepad (hold) | back to the arcade |
 | **F9** or the gamepad **Home** button | arcade menu: resume, chat, full screen, exit |
+| **F8** (configurable) | boss mode: a work screen hides the game, which pauses; F8 again brings it back. See [Boss mode](#boss-mode). |
 | the round **⏏** button (touch screens, bottom right) | back to the arcade |
 
 <p align="center">
@@ -191,6 +192,35 @@ stays still.
 Every theme works on phones (upright or sideways), tablets, desktops and
 large screens. On a 4K TV the interface is scaled up to stay readable from
 the sofa; the backdrop and the games keep their full resolution.
+
+### Boss mode
+
+Someone coming? Press **F8** and the arcade turns into a work screen. The
+game is paused behind it and nothing makes a sound. Press **F8** again and
+you are back where you left off. It works in the lobby and inside every
+game, and the browser tab's title and icon change along with the screen.
+
+There are four screens, and each one has new content every time:
+
+| Screen | What it shows |
+|--------|---------------|
+| Spreadsheet | a budget, sales or headcount sheet with random figures, totals and formulas. Click cells or move with the arrow keys; typing edits the selected cell. Each sheet tab has other figures. |
+| Presentation | a slide deck in progress: thumbnails, the current slide (figures, a chart, a timeline, risks) and speaker notes. The arrow keys change slides. |
+| Report | a report being drafted, with the cursor at the end. Type anything and the report writes itself, a few letters per key. |
+| Code wiki | an internal engineering wiki in a browser window, with commented code examples in Go, Python, JavaScript, TypeScript, Rust and SQL. Tabs and the page list switch articles. |
+
+**Settings → Boss mode** picks the screen (one of the four, or **Random**
+for a different one each time) and the key. Any key works except Esc, F9,
+Tab, Enter and Space, which the arcade or the games need. **Turn off**
+disables the key. **Preview it now** shows the screen without a keyboard;
+the window's **✕** closes it.
+
+While boss mode is on, the game is frozen: its animation frames are held
+back, its sounds are suspended and it is told the page is hidden, so games
+with their own pause screen pause too. Esc does nothing then, so a nervous
+key press does not end your game. A game whose timing does not depend on
+animation frames, page visibility or sound may still run on; the
+round-over countdown waits for you either way.
 
 ## 3. Configuration
 
