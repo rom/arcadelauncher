@@ -45,7 +45,23 @@
         { "keys": "Esc / P", "action": "Pause" }
       ],
       "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "KeyH", "x": "Digit1", "y": "Digit3", "start": "Enter", "select": "Escape" },
-      "source": { "repo": "https://github.com/rom/Crishcrash", "build": "make build", "install": ["bin/crishcrash:crishcrash"] }
+      "source": { "repo": "https://github.com/rom/Crishcrash", "build": "make build", "install": ["bin/crishcrash:crishcrash"] },
+      "translations": {
+        "sv": {
+          "tagline": "Gnistrande match-tre-kaos",
+          "description": "Matcha ädelstenar, metaller och stenblock, skapa blasters, bomber och prismor, krossa is och burar och desarmera tidsbomber genom 12 glittrande nivåer.",
+          "genre": "Pussel",
+          "players": "1",
+          "tags": ["match-3", "12 nivåer", "6 svårighetsgrader"],
+          "controls": [
+            { "keys": "Mus / pek", "action": "Byt ädelstenar" },
+            { "keys": "Piltangenter + Mellanslag", "action": "Markör och byt" },
+            { "keys": "H", "action": "Tips" },
+            { "keys": "1 2 3", "action": "Boosters" },
+            { "keys": "Esc / P", "action": "Paus" }
+          ]
+        }
+      }
     },
     {
       "id": "dashing-boulders",
@@ -73,7 +89,22 @@
         { "keys": "Esc / P", "action": "Pause" }
       ],
       "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "ShiftLeft", "start": "Enter", "select": "Escape" },
-      "source": { "repo": "https://github.com/rom/Dashing-bolders", "build": "make build", "install": ["build/dashing-boulders:dashing-boulders"] }
+      "source": { "repo": "https://github.com/rom/Dashing-bolders", "build": "make build", "install": ["build/dashing-boulders:dashing-boulders"] },
+      "translations": {
+        "sv": {
+          "tagline": "Gräv djupt. Bli inte krossad.",
+          "description": "Gräv dig genom 12 grottor, undvik rullande stenblock och lurande monster, och samla tillräckligt med ädelstenar för att öppna utgångsportalen innan tiden tar slut.",
+          "genre": "Actionpussel",
+          "players": "1",
+          "tags": ["12 grottor", "6 svårighetsgrader"],
+          "controls": [
+            { "keys": "Piltangenter / WASD", "action": "Gräv och rör dig" },
+            { "keys": "Shift", "action": "Ta utan att flytta" },
+            { "keys": "Mellanslag / B", "action": "Bomb" },
+            { "keys": "Esc / P", "action": "Paus" }
+          ]
+        }
+      }
     },
     {
       "id": "paxmax",
@@ -102,7 +133,22 @@
         { "keys": "F", "action": "Full screen" }
       ],
       "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Enter", "start": "Enter", "select": "Escape" },
-      "source": { "repo": "https://github.com/rom/Paxmax", "build": "make build", "install": ["bin/paxmax:paxmax"] }
+      "source": { "repo": "https://github.com/rom/Paxmax", "build": "make build", "install": ["bin/paxmax:paxmax"] },
+      "translations": {
+        "sv": {
+          "tagline": "Neonjakt i labyrinten",
+          "description": "Sluka varenda prick i glödande labyrinter medan fyra spöken jagar dig. Power-ups, temanivåer och sex svårighetsgrader från Superlätt till Galen.",
+          "genre": "Labyrint",
+          "players": "1",
+          "tags": ["handkontroll", "6 svårighetsgrader"],
+          "controls": [
+            { "keys": "Piltangenter / WASD", "action": "Rör dig" },
+            { "keys": "Enter", "action": "Starta" },
+            { "keys": "Esc / P", "action": "Paus" },
+            { "keys": "F", "action": "Helskärm" }
+          ]
+        }
+      }
     },
     {
       "id": "stars-n-asteroids",
@@ -132,7 +178,24 @@
         { "keys": "P", "action": "Pause" }
       ],
       "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "KeyB", "start": "Enter", "select": "KeyP" },
-      "source": { "repo": "https://github.com/rom/Stars_n_Asteroids", "build": "make server", "install": ["bin/server:stars_n_asteroids"] }
+      "source": { "repo": "https://github.com/rom/Stars_n_Asteroids", "build": "make server", "install": ["bin/server:stars_n_asteroids"] },
+      "translations": {
+        "sv": {
+          "tagline": "Gasa, snurra, skjut",
+          "description": "Styr ett ensamt skepp genom 35 nivåer i fem sektorer fulla av drivande sten, tefat och bossar, med procedurellt syntetiserad musik. Skrivet i Go och WebAssembly.",
+          "genre": "Skjutspel",
+          "players": "1",
+          "tags": ["35 nivåer", "bossar", "WebAssembly"],
+          "controls": [
+            { "keys": "Vänster / Höger", "action": "Rotera" },
+            { "keys": "Upp", "action": "Gasa" },
+            { "keys": "Mellanslag", "action": "Skjut" },
+            { "keys": "B", "action": "Novabomb" },
+            { "keys": "Ner", "action": "Rymdhopp" },
+            { "keys": "P", "action": "Paus" }
+          ]
+        }
+      }
     },
     {
       "id": "tetrox",
@@ -162,7 +225,24 @@
         { "keys": "Esc / P", "action": "Pause" }
       ],
       "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "KeyZ", "x": "KeyC", "start": "Enter", "select": "Escape" },
-      "source": { "repo": "https://github.com/rom/Tetrox", "build": "make build", "install": ["bin/tetrox:tetrox"] }
+      "source": { "repo": "https://github.com/rom/Tetrox", "build": "make build", "install": ["bin/tetrox:tetrox"] },
+      "translations": {
+        "sv": {
+          "tagline": "Stapla. Snurra. Rensa.",
+          "description": "Det klassiska pusslet med fallande block, nu vassare: 30 nivåer, sparad bit och spökbit, T-spins, teman och sex svårighetsgrader.",
+          "genre": "Pussel",
+          "players": "1",
+          "tags": ["30 nivåer", "T-spins", "6 svårighetsgrader"],
+          "controls": [
+            { "keys": "Vänster / Höger", "action": "Flytta" },
+            { "keys": "Ner", "action": "Mjukt släpp" },
+            { "keys": "Mellanslag", "action": "Hårt släpp" },
+            { "keys": "Upp / Z", "action": "Rotera" },
+            { "keys": "C", "action": "Spara bit" },
+            { "keys": "Esc / P", "action": "Paus" }
+          ]
+        }
+      }
     },
     {
       "id": "wizard-pinball",
@@ -203,7 +283,23 @@
         { "keys": "Esc / P", "action": "Pause" }
       ],
       "keys": { "left": "ShiftLeft", "right": "ShiftRight", "down": "Space", "up": "KeyX", "a": "Space", "b": "KeyZ", "start": "Enter", "select": "Escape" },
-      "source": { "repo": "https://github.com/rom/Wizard_Pinball", "build": "make build", "install": ["bin/wizard_pinball:wizard_pinball"] }
+      "source": { "repo": "https://github.com/rom/Wizard_Pinball", "build": "make build", "install": ["bin/wizard_pinball:wizard_pinball"] },
+      "translations": {
+        "sv": {
+          "tagline": "Tio förtrollade bord",
+          "description": "Flipper med riktig fysik och neonglödande trollkarlstema: tio bord i 2D eller 3D, dagliga utmaningar, lokalt spel och flerspelare online samt en bordseditor.",
+          "genre": "Flipper",
+          "players": "1-4",
+          "tags": ["handkontroll", "flerspelare", "10 bord"],
+          "controls": [
+            { "keys": "Vänster / Höger Shift", "action": "Flipprar" },
+            { "keys": "Mellanslag / Ner", "action": "Utskjutare" },
+            { "keys": "Z  /  X", "action": "Knuffa" },
+            { "keys": "V", "action": "2D-/3D-vy" },
+            { "keys": "Esc / P", "action": "Paus" }
+          ]
+        }
+      }
     },
     {
       "id": "lords-of-the-lowlands",
@@ -231,7 +327,22 @@
         { "keys": "Enter", "action": "Chat" }
       ],
       "keys": { "start": "Enter", "select": "Escape" },
-      "source": { "repo": "https://github.com/rom/Lords_of_the_Lowlands", "build": "make build", "install": ["bin/lotl-server:lotl-server"] }
+      "source": { "repo": "https://github.com/rom/Lords_of_the_Lowlands", "build": "make build", "install": ["bin/lotl-server:lotl-server"] },
+      "translations": {
+        "sv": {
+          "tagline": "Från första elden till de fjärraste stjärnorna",
+          "description": "Ett isometriskt strategiepos i realtid: led ditt folk från Gryningsåldern till Interstellära åldern mot AI-rivaler eller andra spelare online, med kampanj och baneditor.",
+          "genre": "Strategi",
+          "players": "1-8 online",
+          "tags": ["RTS", "online", "kampanj"],
+          "controls": [
+            { "keys": "Mus", "action": "Välj, beordra, bygg" },
+            { "keys": "F1", "action": "Hjälp" },
+            { "keys": "F10", "action": "Spelmeny" },
+            { "keys": "Enter", "action": "Chatt" }
+          ]
+        }
+      }
     },
     {
       "id": "star-defender",
@@ -260,7 +371,23 @@
         { "keys": "P", "action": "Pause" }
       ],
       "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "KeyB", "x": "KeyH", "start": "Enter", "select": "KeyP" },
-      "source": { "repo": "https://github.com/rom/Star_Defender", "build": "make all", "install": ["bin/server:star_defender", "web:web"] }
+      "source": { "repo": "https://github.com/rom/Star_Defender", "build": "make all", "install": ["bin/server:star_defender", "web:web"] },
+      "translations": {
+        "sv": {
+          "tagline": "Skydda kolonisterna",
+          "description": "Ett sidoscrollande skjutspel om planetförsvar i tidig åttiotalsanda: skjut inkräktarna innan de för bort dina kolonister, genom 30 vågor.",
+          "genre": "Skjutspel",
+          "players": "1",
+          "tags": ["30 vågor", "WebAssembly"],
+          "controls": [
+            { "keys": "Piltangenter / WASD", "action": "Flyg" },
+            { "keys": "Mellanslag / Z", "action": "Skjut" },
+            { "keys": "B / X", "action": "Smart bomb" },
+            { "keys": "H / C", "action": "Warp" },
+            { "keys": "P", "action": "Paus" }
+          ]
+        }
+      }
     },
     {
       "id": "star-invaders",
@@ -288,7 +415,22 @@
         { "keys": "Esc / P", "action": "Pause" }
       ],
       "keys": { "left": "ArrowLeft", "right": "ArrowRight", "up": "ArrowUp", "a": "Space", "b": "KeyB", "start": "Enter", "select": "KeyP" },
-      "source": { "repo": "https://github.com/rom/Star_invaders", "build": "make build", "install": ["bin/star-invaders:star-invaders"] }
+      "source": { "repo": "https://github.com/rom/Star_invaders", "build": "make build", "install": ["bin/star-invaders:star-invaders"] },
+      "translations": {
+        "sv": {
+          "tagline": "Håll linjen",
+          "description": "Tjugofem nivåer av nedstigande utomjordiska flottor, bossar och power-ups, sex svårighetsgrader, en baneditor och ett delat försvarsnät i realtid.",
+          "genre": "Skjutspel",
+          "players": "1",
+          "tags": ["25 nivåer", "baneditor"],
+          "controls": [
+            { "keys": "Vänster / Höger", "action": "Flytta" },
+            { "keys": "Mellanslag", "action": "Skjut" },
+            { "keys": "B", "action": "Smart bomb" },
+            { "keys": "Esc / P", "action": "Paus" }
+          ]
+        }
+      }
     },
     {
       "id": "rivets-n-ruin",
@@ -321,6 +463,22 @@
         "repo": "https://github.com/rom/rivets_n_ruin",
         "build": "make build",
         "install": ["build/rnr-server:rnr-server", "index.html:site/index.html", "src:site/src", "favicon.ico:site/favicon.ico", "apple-touch-icon.png:site/apple-touch-icon.png"]
+      },
+      "translations": {
+        "sv": {
+          "tagline": "Snudda vid skrovet. Krossa kanonerna.",
+          "description": "Rusa lågt över skrovet på ett fientligt slagskepp, slå ut kanontornen och det som vaktar bortre änden, och fortsätt sedan till nästa skrov. Uppgraderingar, bossar och co-op.",
+          "genre": "Skjutspel",
+          "players": "1-2",
+          "tags": ["bossar", "co-op", "uppgraderingar"],
+          "controls": [
+            { "keys": "Piltangenter / WASD", "action": "Flyg" },
+            { "keys": "Z / Mellanslag", "action": "Skjut" },
+            { "keys": "X / Shift", "action": "Sekundärvapen" },
+            { "keys": "V", "action": "Hoppa" },
+            { "keys": "Esc / P", "action": "Paus" }
+          ]
+        }
       }
     },
     {
@@ -351,7 +509,23 @@
         { "keys": "R (paused)", "action": "Restart the round" }
       ],
       "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Enter", "b": "Escape", "start": "Enter", "select": "Escape" },
-      "source": { "repo": "https://github.com/rom/walle-the-worm", "build": "make build", "install": ["bin/walle:walle"] }
+      "source": { "repo": "https://github.com/rom/walle-the-worm", "build": "make build", "install": ["bin/walle:walle"] },
+      "translations": {
+        "sv": {
+          "tagline": "Ät, väx, bit dig inte",
+          "description": "Styr en hungrig mask genom 30 handgjorda nivåer i sex världar: ängar, öknar, glaciärer, avgrunden, vulkaner och ett neonrutnät. Portaler, kanter som går runt, vandrande skalbaggar, musik för varje nivå och sex svårighetsgrader från Superlätt till Galen.",
+          "genre": "Snake",
+          "players": "1",
+          "tags": ["handkontroll", "30 nivåer", "6 svårighetsgrader"],
+          "controls": [
+            { "keys": "Piltangenter / WASD", "action": "Styr" },
+            { "keys": "Enter / Mellanslag", "action": "Starta, bekräfta" },
+            { "keys": "Esc / P", "action": "Paus" },
+            { "keys": "M", "action": "Musik på/av" },
+            { "keys": "R (pausat)", "action": "Starta om rundan" }
+          ]
+        }
+      }
     },
     {
       "id": "minimotors",
@@ -382,7 +556,24 @@
         { "keys": "WASD, TFGH, IJKL", "action": "Players 2, 3 and 4" }
       ],
       "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Enter", "b": "Space", "start": "KeyP", "select": "Escape" },
-      "source": { "repo": "https://github.com/rom/minimotors", "build": "make build", "install": ["bin/minimotors:minimotors"] }
+      "source": { "repo": "https://github.com/rom/minimotors", "build": "make build", "install": ["bin/minimotors:minimotors"] },
+      "translations": {
+        "sv": {
+          "tagline": "Små bilar. Stora sladdar.",
+          "description": "Racing med miniatyrbilar sett uppifrån. Sladda genom tolv banor (ängar, dyner, en regnig hamn, is, en neonåtta med viadukt, en lavaring, månen och mer) mot datorförare som följer idealspåret, eller upp till fyra vänner på ett tangentbord eller med handkontroller. Snabblopp, cuper och tidskörning, musik för varje bana och sex svårighetsgrader från Superlätt till Galen.",
+          "genre": "Racing",
+          "players": "1-4",
+          "tags": ["handkontroll", "4 spelare", "6 svårighetsgrader", "12 banor"],
+          "controls": [
+            { "keys": "↑ ↓ / avtryckare", "action": "Gas, broms" },
+            { "keys": "← → / spak", "action": "Styr" },
+            { "keys": "Höger Shift, Mellanslag / X, RB", "action": "Drift (handbroms)" },
+            { "keys": "/ , Enter / Y, LB", "action": "Nitro" },
+            { "keys": "Esc, P / Start", "action": "Paus" },
+            { "keys": "WASD, TFGH, IJKL", "action": "Spelare 2, 3 och 4" }
+          ]
+        }
+      }
     },
     {
       "id": "bzt",
@@ -413,7 +604,24 @@
         { "keys": "M", "action": "Music on/off" }
       ],
       "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "KeyR", "x": "KeyM", "start": "KeyP", "select": "Escape" },
-      "source": { "repo": "https://github.com/rom/BZT", "build": "make build", "install": ["bin/bzt:bzt"] }
+      "source": { "repo": "https://github.com/rom/BZT", "build": "make build", "install": ["bin/bzt:bzt"] },
+      "translations": {
+        "sv": {
+          "tagline": "Vektorstridsvagnar i förstapersonsvy",
+          "description": "Styr en stridsvagn genom periskopet över tolv sektorer i trådgrafik: radar, slingrande missiler, tefat, Goliath-bossar, musik för varje sektor och sex svårighetsgrader från Superlätt till Galen.",
+          "genre": "3D-skjutspel",
+          "players": "1",
+          "tags": ["3D-vektor", "12 sektorer", "6 svårighetsgrader", "handkontroll"],
+          "controls": [
+            { "keys": "W S / ↑ ↓", "action": "Kör, backa" },
+            { "keys": "A D / ← →", "action": "Sväng" },
+            { "keys": "Mellanslag", "action": "Skjut" },
+            { "keys": "R", "action": "Radarräckvidd" },
+            { "keys": "Esc / P", "action": "Paus" },
+            { "keys": "M", "action": "Musik på/av" }
+          ]
+        }
+      }
     },
     {
       "id": "noxxaz",
@@ -443,7 +651,23 @@
         { "keys": "M", "action": "Music on/off" }
       ],
       "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "Space", "x": "KeyM", "start": "KeyP", "select": "Escape" },
-      "source": { "repo": "https://github.com/rom/Noxxaz", "build": "make build", "install": ["bin/noxxaz:noxxaz"] }
+      "source": { "repo": "https://github.com/rom/Noxxaz", "build": "make build", "install": ["bin/noxxaz:noxxaz"] },
+      "translations": {
+        "sv": {
+          "tagline": "Höjden avgör",
+          "description": "Flyg ett isometriskt anfall genom svävande fästningar: pricka luckor i väggar och kraftfält med rätt höjd, skjut bränsletankar för att hålla dig i luften, duellera med jaktplan i öppen rymd och fäll en koloss i slutet av varje värld. 24 nivåer, musik för varje nivå och sex svårighetsgrader från Superlätt till Galen.",
+          "genre": "Skjutspel",
+          "players": "1",
+          "tags": ["isometrisk", "24 nivåer", "6 svårighetsgrader", "handkontroll"],
+          "controls": [
+            { "keys": "← → / A D", "action": "Styr" },
+            { "keys": "↑ ↓ / W S", "action": "Stig, dyk" },
+            { "keys": "Mellanslag", "action": "Skjut" },
+            { "keys": "Esc / P", "action": "Paus" },
+            { "keys": "M", "action": "Musik på/av" }
+          ]
+        }
+      }
     },
     {
       "id": "patch-tuesday",
@@ -476,7 +700,26 @@
         { "keys": "M", "action": "Music on/off" }
       ],
       "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "KeyZ", "x": "KeyC", "y": "KeyX", "start": "KeyP", "select": "Escape" },
-      "source": { "repo": "https://github.com/rom/Patch-tuesday", "build": "make build", "install": ["bin/patch-tuesday:patch-tuesday"] }
+      "source": { "repo": "https://github.com/rom/Patch-tuesday", "build": "make build", "install": ["bin/patch-tuesday:patch-tuesday"] },
+      "translations": {
+        "sv": {
+          "tagline": "Patcha innan fönstret stängs",
+          "description": "Ett pussel med fallande block för sysadmins: sårbarheter regnar över dina servrar och du lägger patchar över dem innan underhållsfönstret stängs. Omstartspatchar rensar hela rader men kostar drifttid, opatchade buggar utnyttjas och sprider sig, och CISO:ns tålamod tryter. 12 månadsnivåer, musik för varje nivå och sex svårighetsgrader från Superlätt till Galen.",
+          "genre": "Pussel",
+          "players": "1",
+          "tags": ["fallande block", "12 nivåer", "6 svårighetsgrader", "handkontroll"],
+          "controls": [
+            { "keys": "← →", "action": "Flytta patch" },
+            { "keys": "↓", "action": "Mjukt släpp" },
+            { "keys": "Mellanslag", "action": "Hårt släpp" },
+            { "keys": "↑ / X", "action": "Rotera medurs" },
+            { "keys": "Z", "action": "Rotera moturs" },
+            { "keys": "C", "action": "Spara (skjut upp)" },
+            { "keys": "Esc / P", "action": "Paus" },
+            { "keys": "M", "action": "Musik på/av" }
+          ]
+        }
+      }
     },
     {
       "id": "mad-marbles",
@@ -507,7 +750,23 @@
         { "keys": "+ / −", "action": "Zoom" },
         { "keys": "M", "action": "Mute music" }
       ],
-      "source": { "repo": "https://github.com/rom/Mad-marbels", "build": "make build", "install": ["bin/mad-marbles:mad-marbles"] }
+      "source": { "repo": "https://github.com/rom/Mad-marbels", "build": "make build", "install": ["bin/mad-marbles:mad-marbles"] },
+      "translations": {
+        "sv": {
+          "tagline": "Rulla, hoppa och rusa med en glaskula nerför 22 isometriska banor",
+          "description": "Styr din kula över slingrande isometriska banor, is, transportband, fjädrar och halfpipes innan tiden tar slut. Undvik stålkulor, slukare, fåglar och dammsugare. Sex svårighetsgrader från Superlätt till Galen, med musik till varje bana.",
+          "genre": "Racing",
+          "players": "1",
+          "tags": ["isometrisk", "22 banor", "6 svårighetsgrader", "handkontroll"],
+          "controls": [
+            { "keys": "Piltangenter / WASD", "action": "Rulla kulan" },
+            { "keys": "Mellanslag / Ⓧ / RT", "action": "Bromsa" },
+            { "keys": "Esc / P / Start", "action": "Paus" },
+            { "keys": "+ / −", "action": "Zooma" },
+            { "keys": "M", "action": "Stäng av musiken" }
+          ]
+        }
+      }
     },
     {
       "id": "radium",
@@ -537,7 +796,23 @@
         { "keys": "Gamepad", "action": "Stick, A fire, B bank, Start pause" }
       ],
       "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "KeyX", "start": "Enter", "select": "KeyP" },
-      "source": { "repo": "https://github.com/rom/Radium", "build": "make build", "install": ["bin/radium:radium"] }
+      "source": { "repo": "https://github.com/rom/Radium", "build": "make build", "install": ["bin/radium:radium"] },
+      "translations": {
+        "sv": {
+          "tagline": "Snudda vid skrovet. Vänd. Landa. Spräng.",
+          "description": "Dåna fram lågt över tolv kolossala slagskepp, gör tvärvändningar genom deras väggar, skjut ner vågor av jaktplan och markkärnor, och landa sedan på startbanan för att utlösa reaktorn. Sex svårighetsgrader från Superlätt till Galen.",
+          "genre": "Shoot 'em up",
+          "players": "1",
+          "tags": ["skjutspel", "12 slagskepp", "handkontroll", "6 svårighetsgrader"],
+          "controls": [
+            { "keys": "Piltangenter / WASD", "action": "Flyg (backa för att vända)" },
+            { "keys": "Mellanslag / Z", "action": "Skjut" },
+            { "keys": "X / Shift", "action": "Kränga genom väggar" },
+            { "keys": "Esc / P", "action": "Paus" },
+            { "keys": "Handkontroll", "action": "Spak, A skjut, B kränga, Start paus" }
+          ]
+        }
+      }
     },
     {
       "id": "uboat",
@@ -570,7 +845,26 @@
       ],
       "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "KeyQ", "x": "KeyF", "y": "KeyR", "start": "Enter", "select": "Escape" },
       "nativeGamepad": true,
-      "source": { "repo": "https://github.com/rom/Uboat", "build": "make build", "install": ["bin/uboat:uboat"] }
+      "source": { "repo": "https://github.com/rom/Uboat", "build": "make build", "install": ["bin/uboat:uboat"] },
+      "translations": {
+        "sv": {
+          "tagline": "Jaga konvojerna, undvik jägarna",
+          "description": "För befäl över en U-båt genom 24 nivåer i sex operationer: höj periskopet, sikta torpederna framför handelsfartygen, rädda dykare och gå tyst och djupt när eskortfartyg, flygplan och sjunkbomber kommer efter dig.",
+          "genre": "Action",
+          "players": "1",
+          "tags": ["ubåt", "24 nivåer", "6 svårighetsgrader"],
+          "controls": [
+            { "keys": "← → / A D", "action": "Fart och kurs" },
+            { "keys": "↑ ↓ / W S", "action": "Stig och dyk" },
+            { "keys": "Mellanslag", "action": "Avfyra torped" },
+            { "keys": "Q", "action": "Periskop" },
+            { "keys": "F", "action": "Däckskanon" },
+            { "keys": "R", "action": "Lockbete" },
+            { "keys": "C", "action": "Tyst gång" },
+            { "keys": "P / Esc", "action": "Paus" }
+          ]
+        }
+      }
     },
     {
       "id": "hoodlum-fighter",
@@ -602,7 +896,24 @@
       ],
       "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "KeyC", "b": "KeyV", "x": "KeyZ", "y": "KeyX", "start": "Enter", "select": "Escape" },
       "nativeGamepad": true,
-      "source": { "repo": "https://github.com/rom/hoodlum-fighter", "build": "make build", "install": ["bin/hoodlum-fighter:hoodlum-fighter"] }
+      "source": { "repo": "https://github.com/rom/hoodlum-fighter", "build": "make build", "install": ["bin/hoodlum-fighter:hoodlum-fighter"] },
+      "translations": {
+        "sv": {
+          "tagline": "Fyrtio gator. En mästare.",
+          "description": "Ett 2D-fightingspel i klassisk arkadstil: kvartscirklar och dragon punches, kedjor, juggles, supers och yrsel. Tjugo fighters, fyrtio nivåer med en boss var tionde och Overlord på nivå 40. Varje vinst gör din fighter starkare.",
+          "genre": "Fighting",
+          "players": "1-2",
+          "tags": ["fighting", "40 nivåer", "20 fighters", "6 svårighetsgrader", "2 spelare"],
+          "controls": [
+            { "keys": "Piltangenter / WASD", "action": "Rör dig, hoppa, huka; bakåt blockerar" },
+            { "keys": "Z X / U I", "action": "Slag, lätt / tungt" },
+            { "keys": "C V / J K", "action": "Spark, lätt / tung" },
+            { "keys": "B / L", "action": "Specialassist" },
+            { "keys": "↓↘→ + slag", "action": "Specialattacker (se rörelselistan)" },
+            { "keys": "Enter / Esc", "action": "Paus" }
+          ]
+        }
+      }
     },
     {
       "id": "ww2-airbattle",
@@ -634,7 +945,24 @@
       ],
       "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "KeyZ", "b": "KeyX", "x": "KeyC", "y": "KeyV", "start": "Enter", "select": "Escape" },
       "nativeGamepad": true,
-      "source": { "repo": "https://github.com/rom/ww2-airbattle", "build": "make build", "install": ["bin/ww2-airbattle:ww2-airbattle"] }
+      "source": { "repo": "https://github.com/rom/ww2-airbattle", "build": "make build", "install": ["bin/ww2-airbattle:ww2-airbattle"] },
+      "translations": {
+        "sv": {
+          "tagline": "Fyrtio uppdrag. Ett ess.",
+          "description": "Ett vertikalt scrollande skjutspel med luftstrider från andra världskriget i klassisk arkadstil. Flyg för USA (P-38 över Stilla havet, P-51 över Europa), Tyskland (Bf 109) eller Japan (A6M Zero) mot jaktplan, bombplan, stridsvagnar, luftvärn, tåg och slagflottor. Fyrtio uppdrag per kampanj med en boss vart tionde och en megaboss på uppdrag 40; varje vunnet uppdrag gör din pilot starkare.",
+          "genre": "Shoot 'em up",
+          "players": "1",
+          "tags": ["shoot 'em up", "vertikal scroller", "40 nivåer", "4 kampanjer", "6 svårighetsgrader"],
+          "controls": [
+            { "keys": "Piltangenter / WASD", "action": "Flyg" },
+            { "keys": "Mellanslag / Z", "action": "Skjut (autoeld på)" },
+            { "keys": "X", "action": "Fäll bomber" },
+            { "keys": "C", "action": "Undanmanöver" },
+            { "keys": "V", "action": "Raketsalva" },
+            { "keys": "Enter / Esc", "action": "Paus" }
+          ]
+        }
+      }
     },
     {
       "id": "battlechess",
@@ -664,7 +992,23 @@
         { "keys": "Esc / P", "action": "Pause" }
       ],
       "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "ShiftLeft", "x": "KeyJ", "y": "KeyK", "start": "Enter", "select": "Escape" },
-      "source": { "repo": "https://github.com/rom/battlechess", "build": "make build", "install": ["bin/battlechess:battlechess"] }
+      "source": { "repo": "https://github.com/rom/battlechess", "build": "make build", "install": ["bin/battlechess:battlechess"] },
+      "translations": {
+        "sv": {
+          "tagline": "Schack där varje slag är en strid",
+          "description": "Spela schack mot 40 arméer där varje slag avgörs i en realtidsduell på en kristallarena. Ljusa och mörka rutor ebbar och flödar med tidvattnet och tippar varje strid. Bossar var tionde nivå, Eclipse King på nivå 40 och sex svårighetsgrader från Superlätt till Galen.",
+          "genre": "Strategi",
+          "players": "1",
+          "tags": ["schack", "40 nivåer", "bossar", "6 svårighetsgrader", "handkontroll"],
+          "controls": [
+            { "keys": "Mus / pek", "action": "Välj och flytta pjäser" },
+            { "keys": "Piltangenter / WASD", "action": "Markör, rör dig på arenan" },
+            { "keys": "Mellanslag / J", "action": "Välj, attackera" },
+            { "keys": "Shift / K", "action": "Specialförmåga" },
+            { "keys": "Esc / P", "action": "Paus" }
+          ]
+        }
+      }
     },
     {
       "id": "droid",
@@ -695,7 +1039,23 @@
       ],
       "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "KeyE", "x": "KeyM", "y": "KeyP", "start": "Enter", "select": "Escape" },
       "nativeGamepad": true,
-      "source": { "repo": "https://github.com/rom/Droid", "build": "make build", "install": ["bin/droid:droid"] }
+      "source": { "repo": "https://github.com/rom/Droid", "build": "make build", "install": ["bin/droid:droid"] },
+      "translations": {
+        "sv": {
+          "tagline": "Infiltrera. Länka. Ta över.",
+          "description": "Ett robothackande skjutspel sett uppifrån. Du är en liten spökdroid på en fientlig station: skjut ner robotar, eller länka med dem och vinn en blixtsnabb kretsduell för att ta över deras kroppar och vapen. Fyrtio däck, en boss vart tionde och Mainframe på däck 40. Varje däck du rensar höjer din XP, styrka och uthållighet.",
+          "genre": "Action / Hackning",
+          "players": "1",
+          "tags": ["hackning", "skjutspel", "40 nivåer", "4 bossar", "6 svårighetsgrader"],
+          "controls": [
+            { "keys": "Piltangenter / WASD", "action": "Rör dig; välj rad i dueller" },
+            { "keys": "Mellanslag / J", "action": "Skjut; pulsa i dueller" },
+            { "keys": "E / K", "action": "Länka med en robot" },
+            { "keys": "M / Tab", "action": "Däckkarta" },
+            { "keys": "Enter / P", "action": "Paus" }
+          ]
+        }
+      }
     },
     {
       "id": "fifty-hz",
@@ -727,7 +1087,25 @@
       ],
       "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "Backspace", "x": "KeyE", "y": "KeyQ", "start": "Escape", "select": "KeyF" },
       "nativeGamepad": true,
-      "source": { "repo": "https://github.com/rom/50Hz", "build": "make build", "install": ["bin/50hz:50hz"] }
+      "source": { "repo": "https://github.com/rom/50Hz", "build": "make build", "install": ["bin/50hz:50hz"] },
+      "translations": {
+        "sv": {
+          "tagline": "Håll nätet i balans",
+          "description": "Driv ett nordiskt elnät i realtid: läs prognosfältet, reglera upp vattenkraften, avfyra batterierna och håll nålen på 50,00 Hz genom stormar, köldknäppar, hackare och fyra bossar över 40 nivåer.",
+          "genre": "Arkadstrategi",
+          "players": "1",
+          "tags": ["40 nivåer", "4 bossar", "6 svårighetsgrader", "rytm"],
+          "controls": [
+            { "keys": "1-9 / ← →", "action": "Välj ett kraftverk" },
+            { "keys": "↑ ↓ / Shift", "action": "Effekt ned / upp (Shift: stort steg)" },
+            { "keys": "E", "action": "Armera" },
+            { "keys": "Mellanslag", "action": "Avfyra armerade kraftverk" },
+            { "keys": "Z / X", "action": "Lämna tillbaka / full effekt" },
+            { "keys": "Q", "action": "Säkerhetspanel" },
+            { "keys": "Esc", "action": "Paus (håll: avsluta)" }
+          ]
+        }
+      }
     },
     {
       "id": "wolf-van-doomstein",
@@ -760,7 +1138,26 @@
         { "keys": "M", "action": "Map" }
       ],
       "keys": { "up": "KeyW", "down": "KeyS", "left": "ArrowLeft", "right": "ArrowRight", "a": "ControlLeft", "b": "Space", "x": "KeyQ", "y": "KeyE", "start": "KeyP", "select": "Escape" },
-      "source": { "repo": "https://github.com/rom/Wolf-van-doomstein", "build": "make build", "install": ["bin/wolfvandoomstein:wolfvandoomstein"] }
+      "source": { "repo": "https://github.com/rom/Wolf-van-doomstein", "build": "make build", "install": ["bin/wolfvandoomstein:wolfvandoomstein"] },
+      "translations": {
+        "sv": {
+          "tagline": "Fyrtio våningar av eld och raseri",
+          "description": "Ett snabbt retro-FPS i webbläsaren: fyrtio våningar med demoner, hemligheter och bossar ända upp till megabossen på våning 40, med sex svårighetsgrader från Superlätt till Galen, musik och stöd för handkontroll.",
+          "genre": "FPS",
+          "players": "1",
+          "tags": ["3D-FPS", "40 nivåer", "bossar", "6 svårighetsgrader", "handkontroll"],
+          "controls": [
+            { "keys": "W A S D / ↑ ↓", "action": "Rör dig, sidsteg" },
+            { "keys": "Mus / ← →", "action": "Vänd" },
+            { "keys": "Klick / Ctrl", "action": "Skjut" },
+            { "keys": "Mellanslag", "action": "Använd, öppna dörrar" },
+            { "keys": "1-8 / Hjul", "action": "Välj vapen" },
+            { "keys": "Shift", "action": "Spring" },
+            { "keys": "Esc / P", "action": "Paus" },
+            { "keys": "M", "action": "Karta" }
+          ]
+        }
+      }
     },
     {
       "id": "backroompoker",
@@ -791,7 +1188,24 @@
         { "keys": "Esc / P", "action": "Pause menu" }
       ],
       "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "KeyF", "x": "KeyR", "y": "KeyC", "start": "Enter", "select": "Escape" },
-      "source": { "repo": "https://github.com/rom/BackroomPoker", "build": "make build", "install": ["bin/backroompoker:backroompoker"] }
+      "source": { "repo": "https://github.com/rom/BackroomPoker", "build": "make build", "install": ["bin/backroompoker:backroompoker"] },
+      "translations": {
+        "sv": {
+          "tagline": "Ta plats vid ett rökigt bord",
+          "description": "Hold'em, Omaha, Short Deck, Five Card Draw och Seven Card Stud mot upp till fem datorspelare med egna personligheter. Spela på ett kasino i Vegas, i bakrummet bakom ett restaurangkök, i en vinkällare, en saloon, på en flodbåt, i Monte Carlo, en speakeasy eller en takvåning. Sex svårighetsgrader från Superlätt till Galen, XP och nivåer.",
+          "genre": "Kortspel",
+          "players": "1",
+          "tags": ["poker", "5 varianter", "8 spelplatser", "6 svårighetsgrader", "handkontroll"],
+          "controls": [
+            { "keys": "Mus / pek", "action": "Knappar, insatsreglage, välj kort att byta" },
+            { "keys": "F / C / R / A", "action": "Lägg dig, checka eller syna, satsa eller höj, all in" },
+            { "keys": "Upp / Ner", "action": "Ändra insatsens storlek" },
+            { "keys": "Mellanslag / Enter", "action": "Bekräfta, dela nästa hand" },
+            { "keys": "1-5, D", "action": "Byte: välj kort, byt" },
+            { "keys": "Esc / P", "action": "Pausmeny" }
+          ]
+        }
+      }
     },
     {
       "id": "cat-conflict",
@@ -825,7 +1239,27 @@
         { "keys": "Esc / P", "action": "Pause menu" }
       ],
       "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "KeyN", "x": "KeyU", "y": "KeyF", "start": "KeyP", "select": "Escape" },
-      "source": { "repo": "https://github.com/rom/CatConflict", "build": "make build", "install": ["bin/catconflict:catconflict"] }
+      "source": { "repo": "https://github.com/rom/CatConflict", "build": "make build", "install": ["bin/catconflict:catconflict"] },
+      "translations": {
+        "sv": {
+          "tagline": "Tassar. Klor. Totalt krig.",
+          "description": "40 nivåer kattig tower defense: led klanen av tigrerade, röda, svarta, vita, grå, järn-, trefärgade eller egyptiska katter mot vågor av rivaliserande katter, med en storkattsboss var tionde nivå (leoparder, geparder, lodjur, pumor, jaguarer, pantrar, tigrar och lejon) och en megaboss på nivå 40. Sex svårighetsgrader från Superlätt till Galen, XP, uthållighet och styrka som växer med varje vunnen nivå, samt ett demoläge.",
+          "genre": "Tower defense",
+          "players": "1",
+          "tags": ["tower defense", "40 nivåer", "6 svårighetsgrader", "bossar"],
+          "controls": [
+            { "keys": "Mus / pek", "action": "Bygg och uppgradera torn" },
+            { "keys": "Piltangenter / WASD", "action": "Flytta hjältekatten" },
+            { "keys": "Mellanslag", "action": "Hjältens specialförmåga" },
+            { "keys": "Q / E", "action": "Bläddra mellan byggplatser" },
+            { "keys": "1-8", "action": "Bygg ett torn" },
+            { "keys": "U / X", "action": "Uppgradera / sälj valt torn" },
+            { "keys": "N", "action": "Kalla in nästa våg" },
+            { "keys": "F", "action": "Snabbspola" },
+            { "keys": "Esc / P", "action": "Pausmeny" }
+          ]
+        }
+      }
     },
     {
       "id": "petemulator",
@@ -862,7 +1296,30 @@
         { "keys": "Esc / P", "action": "Pause" }
       ],
       "keys": { "up": "KeyW", "down": "KeyS", "left": "KeyA", "right": "KeyD", "a": "Space", "b": "KeyJ", "x": "KeyQ", "y": "KeyE", "start": "Enter", "select": "Escape" },
-      "source": { "repo": "https://github.com/rom/PetEmulator", "build": "make build", "install": ["bin/petemulator:petemulator"] }
+      "source": { "repo": "https://github.com/rom/PetEmulator", "build": "make build", "install": ["bin/petemulator:petemulator"] },
+      "translations": {
+        "sv": {
+          "tagline": "Var husdjuret. Ställ till kaos.",
+          "description": "En härligt fånig 3D-sandlåda med husdjur i webbläsaren: var en get, ett får, en katt, en kattunge, en hund, en valp eller en groda och skalla, skäll och ragdolla dig genom 40 nivåer av matjakt, kompissök, rymningar från djurfångare och arga grannar, barn med husdjursgodis och knasiga frågesporter, med bossar var tionde nivå, en megaboss på nivå 40 och sex svårighetsgrader från Superlätt till Galen.",
+          "genre": "Action-sandlåda",
+          "players": "1",
+          "tags": ["3D", "7 husdjur", "40 nivåer", "bossar", "6 svårighetsgrader", "handkontroll"],
+          "controls": [
+            { "keys": "W A S D / Piltangenter", "action": "Rör dig (Shift: spurta)" },
+            { "keys": "Mus", "action": "Se dig omkring" },
+            { "keys": "Mellanslag", "action": "Hoppa" },
+            { "keys": "J / Vänsterklick", "action": "Attack (skalla, skäll, klös, tunga…)" },
+            { "keys": "Q / Högerklick", "action": "Specialrörelse" },
+            { "keys": "E", "action": "Prata / interagera" },
+            { "keys": "F", "action": "Slicka / greppa / kasta" },
+            { "keys": "T", "action": "Gulligt trick" },
+            { "keys": "R", "action": "Ragdoll-flopp" },
+            { "keys": "V", "action": "Kamera: förstaperson / följ" },
+            { "keys": "1 2 3 4", "action": "Svar i frågesport" },
+            { "keys": "Esc / P", "action": "Paus" }
+          ]
+        }
+      }
     },
     {
       "id": "poolnsnooker",
@@ -895,7 +1352,26 @@
         { "keys": "Esc / P", "action": "Pause menu" }
       ],
       "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "KeyP", "x": "KeyG", "y": "KeyO", "start": "Enter", "select": "KeyH" },
-      "source": { "repo": "https://github.com/rom/PoolnSnooker", "build": "make build", "install": ["bin/poolnsnooker:poolnsnooker"] }
+      "source": { "repo": "https://github.com/rom/PoolnSnooker", "build": "make build", "install": ["bin/poolnsnooker:poolnsnooker"] },
+      "translations": {
+        "sv": {
+          "tagline": "Pool och snooker mot huset",
+          "description": "8-Ball, 9-Ball, 10-Ball, UK 8-Ball, Snooker och Six-Red Snooker mot sexton datormotståndare med riktig bollfysik: skruv, kurvor, vallar och hålkanter. Spela på en engelsk pub, i en källare, en biljardhall i centrum, en tikibar på stranden, en flodbåt, en snookerklubb, ett kasino i Las Vegas eller en takvåning med skylineutsikt. Sex svårighetsgrader från Superlätt till Galen, en World Tour, XP och nivåer.",
+          "genre": "Sport",
+          "players": "1",
+          "tags": ["pool", "snooker", "6 regeluppsättningar", "8 spelplatser", "6 svårighetsgrader", "handkontroll", "pekskärm"],
+          "controls": [
+            { "keys": "Mus", "action": "Flytta för att sikta, tryck och dra bakåt för att stöta, hjulet för finsikte" },
+            { "keys": "Pekskärm", "action": "Dra för att sikta, dra i kraftmätaren och släpp" },
+            { "keys": "← → / Q E", "action": "Sikta, finsikte" },
+            { "keys": "↑ ↓", "action": "Kraft" },
+            { "keys": "Mellanslag", "action": "Stöt, placera köbollen, bekräfta" },
+            { "keys": "I J K L / O", "action": "Skruv, centrera stöten" },
+            { "keys": "Shift", "action": "Snabbspola" },
+            { "keys": "Esc / P", "action": "Pausmeny" }
+          ]
+        }
+      }
     }
   ]
 }

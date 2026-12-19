@@ -96,7 +96,7 @@ those games. Run `scripts/build-games.sh -h` for all options.
 |------|--------------|
 | **Games** | The big hero shows the selected game: description, controls, the arcade record and its state (ready, starting, crashed, unavailable). The rail at the bottom lists the games of the open folder, in the chosen order. |
 | **Hall of Fame** | Best scores of every game and the arcade champions. A gold medal is worth 3 points, silver 2 and bronze 1. |
-| **Settings** | Player name, the shared key mapping, gamepad, leaving games, boss mode, child lock, game library, theme, look and sound. |
+| **Settings** | Player name, language, the shared key mapping, gamepad, leaving games, boss mode, child lock, game library, theme, look, sound and chat. |
 | **Online** | Who is in the arcade and what they are playing. |
 | **Lobby chat** | Chat with everyone. System lines announce new records and who started which game. |
 
@@ -141,30 +141,51 @@ differently.
 
 ### Child lock
 
-A parent PIN can lock chosen games and the Settings tab.
+A master PIN guards the Settings tab and can lock chosen games. A game can
+also get a PIN of its own, for example so an older child can play it while
+a younger one cannot.
 
-1. **Settings → Child lock → Set a PIN and turn on**. Enter a PIN of 4 to
-   8 digits twice (on the keyboard or the on-screen keypad).
+1. **Settings → Child lock → Set a master PIN and turn on**. Enter a PIN of
+   4 to 8 digits twice (on the keyboard or the on-screen keypad).
 2. Switch on the games to lock in the list below. A locked game shows 🔒 on
-   its card and its Play button; once the lock is on, the **🔒 Lock** /
-   **🔓 Remove lock** button next to a game does the same after asking for
-   the PIN.
-3. Starting a locked game asks for the PIN first. Cancel and you stay in
-   the lobby.
+   its card and its Play button. The **🔒 Lock** / **🔓 Remove lock** button
+   next to a game does the same after asking for the master PIN.
+3. Starting a locked game asks for a PIN first: the game's own PIN if it has
+   one, or the master PIN. Cancel and you stay in the lobby.
+4. **own PIN…** next to a locked game gives it a PIN of its own; **use the
+   master PIN** takes it away again.
 
-While the lock is on, **Settings** asks for the PIN as well, each time you
-open the tab. Remove a single game's lock by switching it off in the list,
-remove all of them with **Unlock all games**, change the PIN with **Change
+While a master PIN is set, **Settings** asks for it each time you open the
+tab. Remove a single game's lock by switching it off in the list, remove
+all of them with **Unlock all games**, change the PIN with **Change master
 PIN**, and switch the whole child lock off with **Turn off completely**
-(which also forgets the PIN and every game lock). After three wrong PINs
-each further try has to wait: 5 s, then 10 s, 20 s and so on up to 5 min.
+(which also forgets every PIN and game lock). After three wrong PINs each
+further try has to wait: 5 s, then 10 s, 20 s and so on up to 5 min.
 
-The PIN is stored as a salted SHA-256 hash in this browser's storage and
-locks this browser only. It keeps children on a shared screen out of games
-you chose, but it is not a security barrier: anyone who can clear the
-browser's site data, or open a game's address directly, gets past it. To
-keep a game away from everyone, remove it from the catalog (or set
-`"disabled": true`).
+The lock is kept by the arcade server, in `<dataDir>/childlock.json`
+(mode 0600, PINs stored as salted PBKDF2-SHA256 hashes), so it applies to
+every browser and device. A forgotten PIN is reset on the server's command
+line, see [Child lock from the command line](#child-lock-from-the-command-line).
+The lock keeps children on a shared screen out of games you chose, but it
+is not a security barrier: anyone who opens a game's own address directly
+gets past it. To keep a game away from everyone, remove it from the catalog
+(or set `"disabled": true`).
+
+### Language
+
+The arcade speaks English and Swedish (svenska). By default it follows the
+browser's language; **Settings → Language** (or the language buttons on the
+join screen) picks one for this browser. Game descriptions, tags and
+controls are translated where the catalog has a `translations` entry (see
+[Adding or changing a game](#adding-or-changing-a-game)); the games
+themselves keep their own language.
+
+### Chat
+
+**Settings → Look, sound & chat → Show the chat** turns the chat off in this
+browser: the lobby chat, the chat button and menu entry in games, and the
+chat sound disappear, while the list of players stays. To turn the chat off
+for everyone, set `"chat": {"enabled": false}` in the configuration.
 
 ### In a game
 
@@ -335,6 +356,34 @@ effective one.
 | `theme` | `-theme` / `ARCADE_THEME` | `original` | default look for players who did not pick one: `original`, `retro70`, `retro80`, `retro90`, `arcade1`, `arcade2`, `steampunk1`, `steampunk2`, `scifi1`, `scifi2`, `scifi3`, `cyberpunk1`, `cyberpunk2`, `pcb1`, `pcb2`, `flipper60`, `flipper70`, `flipper80`, `park1`, `park2`, `park3`, `room1` or `room2` |
 | `logLevel` / `logFormat` | `-log-level` | `info` / `text` | `json` for log shippers |
 
+### Child lock from the command line
+
+The child lock lives in `<dataDir>/childlock.json`. These flags change it
+and exit without starting the arcade; a running arcade picks the change up
+at once. Run them as the user the service runs as (or as root: the file is
+then handed to the owner of the data directory).
+
+| Flag | What it does |
+|------|--------------|
+| `-childlock-status` | show the master PIN and the locked games |
+| `-childlock-reset-master` | set a new master PIN, read from the terminal (asked twice) or from stdin |
+| `-childlock-remove-master` | remove the master PIN: Settings open again, games with their own PIN stay locked |
+| `-childlock-reset-game <id>` | give a game a new PIN of its own (locks it if it was not) |
+| `-childlock-remove-game <ids>` | remove the lock of these games (comma separated, or `all`) |
+| `-childlock-off` | remove every PIN and game lock |
+
+```bash
+sudo -u arcade /usr/local/bin/arcade -config /etc/arcade/config.json -childlock-status
+```
+
+```bash
+sudo -u arcade /usr/local/bin/arcade -config /etc/arcade/config.json -childlock-reset-master
+```
+
+```bash
+echo 2468 | bin/arcade -config configs/arcade.json -childlock-reset-game tetrox
+```
+
 ### Routing: one origin per game
 
 Every game runs in its own browser origin, so its storage, cookies and
@@ -377,6 +426,10 @@ Each entry of `games` describes one game:
   "keys": { "up": "ArrowUp", "a": "Space", "start": "Enter", "select": "Escape" },
   "nativeGamepad": false,
   "controls": [{ "keys": "← →", "action": "Move" }],
+  "translations": {                     // optional, per language code
+    "sv": { "tagline": "...", "description": "...", "genre": "Pussel", "players": "1",
+            "tags": ["..."], "controls": [{ "keys": "← →", "action": "Flytta" }] }
+  },
   "source": { "repo": "https://github.com/rom/Tetrox", "build": "make build", "install": ["bin/tetrox:tetrox"] }
 }
 ```
@@ -384,6 +437,10 @@ Each entry of `games` describes one game:
 The `args` placeholders are `{address}` (always 127.0.0.1), `{port}` (the
 game's loopback port), `{data}` (its private data directory), `{dir}` (its
 install directory) and `{id}`.
+
+`translations` holds the visible game texts per language (two lowercase
+letters). Every field is optional and falls back to the English one; `tags`
+and `controls`, when given, must have as many entries as the English lists.
 
 A game that runs elsewhere can be listed with `"mode": "external"` and
 `"upstream": "host:port"`. The launcher then only proxies to it and checks

@@ -1,3 +1,5 @@
+import { t, N_ } from './i18n.js';
+
 // Animated backgrounds, one scene per theme (themes.js). Everything is drawn
 // procedurally on one canvas: no image files. Pauses when the tab is hidden
 // or while a game is running.
@@ -406,10 +408,10 @@ const SCENES = {
     const drops = Array.from({ length: 160 }, () => ({ x: r(), y: r(), v: 0.6 + r() * 0.8, l: 8 + r() * 14 }));
     const signs = [
       { text: 'ARCADE', x: 0.5, y: 0.22, s: 0.11, c: '#ff3355', f: 0 },
-      { text: 'HI-SCORE', x: 0.13, y: 0.8, s: 0.03, c: '#33c3ff', f: 1.7 },
-      { text: 'INSERT COIN', x: 0.86, y: 0.8, s: 0.026, c: '#ffcc33', f: 3.1 },
+      { text: N_('HI-SCORE'), x: 0.13, y: 0.8, s: 0.03, c: '#33c3ff', f: 1.7 },
+      { text: N_('INSERT COIN'), x: 0.86, y: 0.8, s: 0.026, c: '#ffcc33', f: 3.1 },
       { text: '1UP', x: 0.1, y: 0.16, s: 0.05, c: '#66ff66', f: 4.4 },
-      { text: 'PLAY', x: 0.9, y: 0.15, s: 0.06, c: '#ff66ff', f: 2.2 },
+      { text: N_('PLAY'), x: 0.9, y: 0.15, s: 0.06, c: '#ff66ff', f: 2.2 },
     ];
     let bricks = null, bw0 = 0, bh0 = 0;
     return {
@@ -445,11 +447,11 @@ const SCENES = {
           c.globalAlpha = flick * 0.7;
           c.shadowColor = sg.c; c.shadowBlur = size * 0.6;
           c.strokeStyle = sg.c; c.lineWidth = Math.max(2, size / 14);
-          c.strokeText(sg.text, x, y);
+          c.strokeText(t(sg.text), x, y);
           c.shadowBlur = size * 0.2;
           c.fillStyle = '#fff';
           c.globalAlpha = flick * 0.25;
-          c.fillText(sg.text, x, y);
+          c.fillText(t(sg.text), x, y);
           lit.push({ x, y, size, col: sg.c, flick });
         }
         c.globalAlpha = 1;

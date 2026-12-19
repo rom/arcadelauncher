@@ -18,26 +18,27 @@ import (
 
 // GameInfo is a catalog entry as the launcher UI sees it.
 type GameInfo struct {
-	ID            string            `json:"id"`
-	Title         string            `json:"title"`
-	Tagline       string            `json:"tagline"`
-	Description   string            `json:"description"`
-	Genre         string            `json:"genre"`
-	Year          int               `json:"year,omitempty"`
-	Released      string            `json:"released,omitempty"`
-	Color         string            `json:"color"`
-	Cover         string            `json:"cover,omitempty"`
-	Players       string            `json:"players"`
-	Tags          []string          `json:"tags,omitempty"`
-	Controls      []config.Control  `json:"controls,omitempty"`
-	Keys          map[string]string `json:"keys,omitempty"`
-	NativeGamepad bool              `json:"nativeGamepad"`
-	URL           string            `json:"url"`
-	Origin        string            `json:"origin"`
-	State         supervisor.State  `json:"state"`
-	HasScores     bool              `json:"hasScores"`
-	Best          *halloffame.Entry `json:"best,omitempty"`
-	Playing       int               `json:"playing"`
+	ID            string                     `json:"id"`
+	Title         string                     `json:"title"`
+	Tagline       string                     `json:"tagline"`
+	Description   string                     `json:"description"`
+	Genre         string                     `json:"genre"`
+	Year          int                        `json:"year,omitempty"`
+	Released      string                     `json:"released,omitempty"`
+	Translations  map[string]config.GameText `json:"translations,omitempty"`
+	Color         string                     `json:"color"`
+	Cover         string                     `json:"cover,omitempty"`
+	Players       string                     `json:"players"`
+	Tags          []string                   `json:"tags,omitempty"`
+	Controls      []config.Control           `json:"controls,omitempty"`
+	Keys          map[string]string          `json:"keys,omitempty"`
+	NativeGamepad bool                       `json:"nativeGamepad"`
+	URL           string                     `json:"url"`
+	Origin        string                     `json:"origin"`
+	State         supervisor.State           `json:"state"`
+	HasScores     bool                       `json:"hasScores"`
+	Best          *halloffame.Entry          `json:"best,omitempty"`
+	Playing       int                        `json:"playing"`
 }
 
 func (s *Server) handleConfig(w http.ResponseWriter, r *http.Request) {
@@ -69,7 +70,7 @@ func (s *Server) games(r *http.Request) []GameInfo {
 		}
 		gi := GameInfo{
 			ID: g.ID, Title: g.Title, Tagline: g.Tagline, Description: g.Description, Genre: g.Genre,
-			Year: g.Year, Released: g.Released, Color: g.Color, Cover: g.Cover, Players: g.Players, Tags: g.Tags,
+			Year: g.Year, Released: g.Released, Translations: g.Translations, Color: g.Color, Cover: g.Cover, Players: g.Players, Tags: g.Tags,
 			Controls: g.Controls, Keys: g.Keys, NativeGamepad: g.NativeGamepad,
 			Origin: s.cfg.GameOrigin(i, r.Host), HasScores: g.HighScores != nil,
 			Playing: playing[g.ID],

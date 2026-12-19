@@ -3,14 +3,15 @@
 // browser keeps its own arrangement of the arcade's catalog.
 import { state, set } from './store.js';
 import { saveSettings } from './settings.js';
+import { N_, gameText, lang } from './i18n.js';
 
 export const SORTS = [
-  ['arcade', 'Arcade order'],
+  ['arcade', N_('Arcade order')],
   ['az', 'A → Z'],
   ['za', 'Z → A'],
-  ['category', 'Category'],
-  ['newest', 'Newest first'],
-  ['oldest', 'Oldest first'],
+  ['category', N_('Category')],
+  ['newest', N_('Newest first')],
+  ['oldest', N_('Oldest first')],
 ];
 
 export const ALL = 'all';
@@ -39,7 +40,7 @@ function sorted(list, sort) {
   switch (sort) {
     case 'az': return out.sort(byTitle);
     case 'za': return out.sort((a, b) => byTitle(b, a));
-    case 'category': return out.sort((a, b) => (a.genre || '').localeCompare(b.genre || '') || byTitle(a, b));
+    case 'category': return out.sort((a, b) => (gameText(a).genre || '').localeCompare(gameText(b).genre || '') || byTitle(a, b));
     // games without a date go last either way
     case 'newest': return out.sort((a, b) => (b.released || '').localeCompare(a.released || '') || byTitle(a, b));
     case 'oldest': return out.sort((a, b) => (a.released || '\uffff').localeCompare(b.released || '\uffff') || byTitle(a, b));
@@ -47,13 +48,13 @@ function sorted(list, sort) {
   }
 }
 
-let memo = { games: null, lib: null, list: [] };
+let memo = { games: null, lib: null, lang: '', list: [] };
 
 // visibleGames is the list the lobby shows: the current folder's games,
 // without hidden ones (or only hidden ones in the Hidden view), sorted.
 export function visibleGames(s = state) {
   const lib = s.settings.library;
-  if (memo.games === s.games && memo.lib === lib) return memo.list;
+  if (memo.games === s.games && memo.lib === lib && memo.lang === lang()) return memo.list;
   const hidden = new Set(lib.hidden);
   let list;
   if (lib.folder === HIDDEN) list = s.games.filter((g) => hidden.has(g.id));
@@ -63,7 +64,7 @@ export function visibleGames(s = state) {
     list = s.games.filter((g) => !hidden.has(g.id) && (!inFolder || inFolder.has(g.id)));
   }
   list = sorted(list, lib.sort);
-  memo = { games: s.games, lib, list };
+  memo = { games: s.games, lib, lang: lang(), list };
   return list;
 }
 
@@ -148,8 +149,9 @@ export function foldersOf(gameId) {
 // any game is hidden, the hidden ones.
 export function views() {
   const l = library();
-  const out = [{ id: ALL, name: 'All games' }, ...l.folders.map((f) => ({ id: f.id, name: f.name }))];
-  if (l.hidden.length) out.push({ id: HIDDEN, name: 'Hidden' });
+  // the names of All games and Hidden are translated where they are shown
+  const out = [{ id: ALL, name: N_('All games') }, ...l.folders.map((f) => ({ id: f.id, name: f.name }))];
+  if (l.hidden.length) out.push({ id: HIDDEN, name: N_('Hidden') });
   return out;
 }
 
@@ -172,11 +174,6 @@ export function setSort(sort) {
 export function cycleSort() {
   const i = SORTS.findIndex(([k]) => k === library().sort);
   setSort(SORTS[(i + 1) % SORTS.length][0]);
-}
-
-export function sortLabel(sort) {
-  const e = SORTS.find(([k]) => k === sort);
-  return e ? e[1] : SORTS[0][1];
 }
 
 // --- hidden games --------------------------------------------------------------

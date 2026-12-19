@@ -1,16 +1,18 @@
+import { N_, t } from './i18n.js';
+
 // Launcher settings, kept in localStorage. The input part is sent to every
 // game's bridge, so one configuration covers all games.
 export const BUTTONS = ['up', 'down', 'left', 'right', 'a', 'b', 'x', 'y', 'start', 'select'];
 export const BUTTON_LABELS = {
-  up: 'Up', down: 'Down', left: 'Left', right: 'Right',
-  a: 'A · Action', b: 'B · Special', x: 'X', y: 'Y', start: 'Start', select: 'Select · Pause',
+  up: N_('Up'), down: N_('Down'), left: N_('Left'), right: N_('Right'),
+  a: N_('A · Action'), b: N_('B · Special'), x: 'X', y: 'Y', start: 'Start', select: N_('Select · Pause'),
 };
 
 // Physical keys -> virtual buttons.
 export const PRESETS = {
-  off: { label: 'Game defaults', remap: {} },
+  off: { label: N_('Game defaults'), remap: {} },
   arcade: {
-    label: 'Arcade layout',
+    label: N_('Arcade layout'),
     remap: {
       KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right',
       ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right',
@@ -18,7 +20,7 @@ export const PRESETS = {
     },
   },
   lefty: {
-    label: 'Left-handed',
+    label: N_('Left-handed'),
     remap: {
       KeyI: 'up', KeyK: 'down', KeyJ: 'left', KeyL: 'right',
       KeyF: 'a', KeyD: 'b', KeyS: 'x', KeyE: 'y', Space: 'start', Tab: 'select',
@@ -43,9 +45,8 @@ const DEFAULTS = {
   bossView: 'random', // random | excel | powerpoint | word | browser
   // the player's own arrangement of the catalog (see library.js)
   library: { folders: [], hidden: [], sort: 'arcade', folder: 'all' },
-  // child lock: a salted SHA-256 of the parent PIN and the locked games;
-  // an empty hash means the lock is off (see childlock.js)
-  lock: { salt: '', hash: '', games: [] },
+  lang: '', // '' = the browser's language when supported, else English
+  chat: true, // show the lobby chat (and the chat button in games)
 };
 
 const strings = (a) => (Array.isArray(a) ? a.filter((x) => typeof x === 'string') : []);
@@ -64,16 +65,10 @@ function cleanLibrary(l) {
   };
 }
 
-function cleanLock(l) {
-  l = l && typeof l === 'object' ? l : {};
-  const hash = typeof l.hash === 'string' && /^[0-9a-f]{64}$/.test(l.hash) ? l.hash : '';
-  return { salt: hash && typeof l.salt === 'string' ? l.salt : '', hash, games: hash ? strings(l.games) : [] };
-}
-
 export function loadSettings() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || '{}');
-    return { ...DEFAULTS, ...s, remap: { ...(s.remap || {}) }, library: cleanLibrary(s.library), lock: cleanLock(s.lock) };
+    return { ...DEFAULTS, ...s, remap: { ...(s.remap || {}) }, library: cleanLibrary(s.library) };
   } catch {
     return { ...DEFAULTS };
   }
@@ -97,9 +92,9 @@ export function keyLabel(code) {
   const m = /^Key([A-Z])$/.exec(code) || /^Digit(\d)$/.exec(code);
   if (m) return m[1];
   const names = {
-    ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', Space: 'Space', Enter: 'Enter',
-    Escape: 'Esc', Backspace: '⌫', Tab: 'Tab', ShiftLeft: 'L-Shift', ShiftRight: 'R-Shift',
-    ControlLeft: 'L-Ctrl', ControlRight: 'R-Ctrl', AltLeft: 'Alt', Slash: '/', Backquote: '`', Pause: 'Pause', ScrollLock: 'Scroll Lock',
+    ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', Space: t('Space'), Enter: 'Enter',
+    Escape: 'Esc', Backspace: '⌫', Tab: 'Tab', ShiftLeft: t('L-Shift'), ShiftRight: t('R-Shift'),
+    ControlLeft: t('L-Ctrl'), ControlRight: t('R-Ctrl'), AltLeft: 'Alt', Slash: '/', Backquote: '`', Pause: 'Pause', ScrollLock: 'Scroll Lock',
   };
   return names[code] || code;
 }

@@ -5,8 +5,10 @@ import { sfx } from '../sfx.js';
 import { THEMES, themeById } from '../themes.js';
 import { BOSS_VIEWS, toggleBoss } from './boss.js';
 import { BUTTONS, BUTTON_LABELS, PRESETS, effectiveRemap, keyLabel, saveSettings } from '../settings.js';
-import { lockOn, isLocked, askPin, requirePin, setPin, disableLock, setGameLock, clearGameLocks } from '../childlock.js';
+import { lockOn, isLocked, ownPin, anyLock, unlockSettings, change, newPin } from '../childlock.js';
 import { renameFolder, deleteFolder, setHidden, cleanName, FOLDER_NAME_MAX } from '../library.js';
+import { t, tp, th, LANGS, locale } from '../i18n.js';
+import { setLanguage } from '../settings-actions.js';
 
 export function update(patch) {
   const s = { ...state.settings, ...patch };
@@ -42,13 +44,13 @@ function KeyBinder() {
     <div class="binds">
       ${BUTTONS.map((b) => html`
         <div class="bind-row">
-          <span class="bname">${BUTTON_LABELS[b]}</span>
+          <span class="bname">${t(BUTTON_LABELS[b])}</span>
           <span class="bkeys">
-            ${keysFor(b).length === 0 && html`<span class="small">game default</span>`}
-            ${keysFor(b).map((k) => html`<button class="kbd x" title="Remove" onClick=${() => unbind(k)}>${keyLabel(k)} ✕</button>`)}
+            ${keysFor(b).length === 0 && html`<span class="small">${t('game default')}</span>`}
+            ${keysFor(b).map((k) => html`<button class="kbd x" title=${t('Remove')} onClick=${() => unbind(k)}>${keyLabel(k)} ✕</button>`)}
           </span>
           <button class=${'btn small' + (listen === b ? ' listening' : '')} onClick=${() => setListen(listen === b ? null : b)}>
-            ${listen === b ? 'Press a key… (Esc cancels)' : '+ Add key'}
+            ${listen === b ? t('Press a key… (Esc cancels)') : t('+ Add key')}
           </button>
         </div>`)}
     </div>`;
@@ -67,7 +69,7 @@ function BossKey() {
       e.stopPropagation();
       if (['ShiftLeft', 'ShiftRight', 'ControlLeft', 'ControlRight', 'AltLeft', 'AltRight', 'MetaLeft', 'MetaRight'].includes(e.code)) return;
       if (e.code === 'Escape') { setListen(false); return; }
-      if (RESERVED.includes(e.code)) { setWhy(`${keyLabel(e.code)} is used by the arcade or by games. Pick another key.`); return; }
+      if (RESERVED.includes(e.code)) { setWhy(t('{key} is used by the arcade or by games. Pick another key.', { key: keyLabel(e.code) })); return; }
       setWhy('');
       update({ bossKey: e.code });
       setListen(false);
@@ -77,11 +79,11 @@ function BossKey() {
   }, [listen]);
   return html`
     <div class="row boss-key">
-      <span class="small">Key</span>
-      ${s.bossKey ? html`<span class="kbd">${keyLabel(s.bossKey)}</span>` : html`<span class="small">off</span>`}
+      <span class="small">${t('Key')}</span>
+      ${s.bossKey ? html`<span class="kbd">${keyLabel(s.bossKey)}</span>` : html`<span class="small">${t('off')}</span>`}
       <button class=${'btn small' + (listen ? ' listening' : '')} onClick=${() => { setWhy(''); setListen(!listen); }}>
-        ${listen ? 'Press a key… (Esc cancels)' : 'Change key'}</button>
-      ${s.bossKey && html`<button class="btn small ghost" onClick=${() => update({ bossKey: '' })}>Turn off</button>`}
+        ${listen ? t('Press a key… (Esc cancels)') : t('Change key')}</button>
+      ${s.bossKey && html`<button class="btn small ghost" onClick=${() => update({ bossKey: '' })}>${t('Turn off')}</button>`}
     </div>
     ${why && html`<p class="small error">${why}</p>`}`;
 }
@@ -90,18 +92,18 @@ function ThemePicker() {
   const s = state.settings;
   const def = themeById(state.config && state.config.theme);
   const pick = (id) => { sfx.select(); update({ theme: id }); };
-  const groups = [...new Set(THEMES.map((t) => t.group))];
+  const groups = [...new Set(THEMES.map((x) => x.group))];
   return html`
-    <div class="themes" role="radiogroup" aria-label="Theme">
+    <div class="themes" role="radiogroup" aria-label=${t('Theme')}>
       <button role="radio" aria-checked=${!s.theme} class=${'theme-card default' + (!s.theme ? ' on' : '')} onClick=${() => pick('')}>
         <span class=${'theme-thumb t-' + def.id}></span>
-        <span class="theme-name">Arcade default<small>${def.label}</small></span>
+        <span class="theme-name">${t('Arcade default')}<small>${t(def.label)}</small></span>
       </button>
-      ${groups.map((g) => THEMES.filter((t) => t.group === g).map((t) => html`
-        <button role="radio" aria-checked=${s.theme === t.id} class=${'theme-card' + (s.theme === t.id ? ' on' : '')}
-          title=${t.hint} onClick=${() => pick(t.id)}>
-          <span class=${'theme-thumb t-' + t.id}></span>
-          <span class="theme-name">${t.label}<small>${t.hint}</small></span>
+      ${groups.map((g) => THEMES.filter((x) => x.group === g).map((x) => html`
+        <button role="radio" aria-checked=${s.theme === x.id} class=${'theme-card' + (s.theme === x.id ? ' on' : '')}
+          title=${t(x.hint)} onClick=${() => pick(x.id)}>
+          <span class=${'theme-thumb t-' + x.id}></span>
+          <span class="theme-name">${t(x.label)}<small>${t(x.hint)}</small></span>
         </button>`))}
     </div>`;
 }
@@ -118,52 +120,68 @@ function PadTester() {
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
   }, []);
-  if (pads.length === 0) return html`<p class="small">No gamepad detected. Connect one and press any button.</p>`;
+  if (pads.length === 0) return html`<p class="small">${t('No gamepad detected. Connect one and press any button.')}</p>`;
   return pads.map((p) => html`
     <div class="pad">
-      <div class="small">${p.id} ${p.mapping === 'standard' ? '' : '(non-standard mapping)'}</div>
+      <div class="small">${p.id} ${p.mapping === 'standard' ? '' : t('(non-standard mapping)')}</div>
       <div class="pad-buttons">${p.buttons.map((on, i) => html`<span class=${on ? 'on' : ''}>${i}</span>`)}</div>
       <div class="pad-axes">${p.axes.slice(0, 4).map((a) => html`<span><i style=${{ transform: `translateX(${a * 100}%)` }}></i></span>`)}</div>
     </div>`);
 }
 
 function ChildLock() {
-  const s = state.settings;
   const [confirm, setConfirm] = useState(false);
-  const on = lockOn(s);
+  const on = lockOn();
   const games = state.games;
-  async function enable() {
-    const pin = await askPin({ mode: 'new', title: on ? 'Change the PIN' : 'Set a parent PIN' });
+  const lockedGames = games.filter((g) => isLocked(g.id));
+  async function setMaster() {
+    const pin = await newPin(on ? t('Change the master PIN') : t('Set a master PIN'));
     if (!pin) return;
-    const first = !on;
-    setPin(pin);
-    set({ settingsUnlocked: true });
-    toast(first ? '🔒 Child lock on. Settings now ask for the PIN; pick the games to lock below.' : 'PIN changed.', 'ok');
+    if (await change('setMaster', { pin })) {
+      toast(on ? t('Master PIN changed.') : t('🔒 Child lock on. Settings now ask for the master PIN; pick the games to lock below.'), 'ok');
+    }
   }
-  const locked = on ? s.lock.games.filter((id) => games.some((g) => g.id === id)).length : 0;
+  async function gamePin(g) {
+    const pin = await newPin(t('PIN for {game}', { game: g.title }));
+    if (pin && await change('setGamePin', { game: g.id, pin })) toast(t('{game} now has a PIN of its own.', { game: g.title }), 'ok');
+  }
   return html`
     <div class="panel wide">
-      <h2>Child lock</h2>
-      <p class="small">A parent PIN (${'4–8'} digits) that locked games ask for before they start. While the lock is on, these
-        Settings ask for it too. It is kept in this browser only: a deterrent for children, not a security barrier.</p>
-      ${!on ? html`
-        <div class="row"><button class="btn small" onClick=${enable}>🔒 Set a PIN and turn on</button></div>` : html`
+      <h2>${t('Child lock')}</h2>
+      <p class="small">${t('A master PIN guards these settings. Locked games ask for a PIN before they start: the master PIN, or a PIN of their own. The lock is kept by the arcade server and applies to every browser; the server\'s command line can reset it. It keeps children out of games here; it is not a security barrier.')}</p>
+      ${!on && html`
         <div class="row">
-          <span class="lock-state">🔒 On · ${locked} locked game${locked === 1 ? '' : 's'}</span>
-          <button class="btn small ghost" onClick=${enable}>Change PIN</button>
-          ${locked > 0 && html`<button class="btn small ghost" onClick=${() => { clearGameLocks(); toast('All game locks removed.'); }}>Unlock all games</button>`}
+          <button class="btn small" onClick=${setMaster}>🔒 ${t('Set a master PIN and turn on')}</button>
+          ${lockedGames.length > 0 && html`<span class="small">${t('No master PIN: the settings are open. Games with a PIN of their own stay locked.')}</span>`}
+        </div>`}
+      ${on && html`
+        <div class="row">
+          <span class="lock-state">🔒 ${tp(lockedGames.length, 'On · {n} locked game', 'On · {n} locked games')}</span>
+          <button class="btn small ghost" onClick=${setMaster}>${t('Change master PIN')}</button>
+          ${lockedGames.length > 0 && html`<button class="btn small ghost" onClick=${async () => { if (await change('unlockAll')) toast(t('All game locks removed.')); }}>${t('Unlock all games')}</button>`}
           ${confirm
-            ? html`<button class="btn small danger" onClick=${() => { disableLock(); setConfirm(false); toast('Child lock turned off.', 'ok'); }}>Turn off the child lock?</button>
-                   <button class="btn small ghost" onClick=${() => setConfirm(false)}>Keep it</button>`
-            : html`<button class="btn small ghost" onClick=${() => setConfirm(true)}>Turn off completely</button>`}
-        </div>
-        <div class="small">Locked games (switch a game off to remove its lock):</div>
+            ? html`<button class="btn small danger" onClick=${async () => { setConfirm(false); if (await change('off')) toast(t('Child lock turned off.'), 'ok'); }}>${t('Turn off the child lock?')}</button>
+                   <button class="btn small ghost" onClick=${() => setConfirm(false)}>${t('Keep it')}</button>`
+            : html`<button class="btn small ghost" onClick=${() => setConfirm(true)}>${t('Turn off completely')}</button>`}
+        </div>`}
+      ${anyLock() && html`
+        <div class="small">${on ? t('Locked games (switch a game off to remove its lock):') : t('Games with a PIN of their own:')}</div>
         <div class="lock-games">
-          ${games.map((g) => html`
-            <label class="toggle" key=${g.id}>
-              <input type="checkbox" checked=${isLocked(g.id, s)} onChange=${(e) => setGameLock(g.id, e.target.checked)} />
-              <span class="sw"></span><span>${g.title}</span>
-            </label>`)}
+          ${(on ? games : lockedGames).map((g) => html`
+            <div class="lock-game" key=${g.id}>
+              <label class="toggle">
+                <input type="checkbox" checked=${isLocked(g.id)} disabled=${!on && !isLocked(g.id)}
+                  onChange=${(e) => change('lockGame', { game: g.id, on: e.target.checked })} />
+                <span class="sw"></span><span>${g.title}</span>
+              </label>
+              ${isLocked(g.id) && html`
+                <span class="own-pin">
+                  ${ownPin(g.id)
+                    ? html`<span class="small">${t('own PIN')}</span>
+                        <button class="linkish" onClick=${() => change('removeGamePin', { game: g.id })}>${on ? t('use the master PIN') : t('remove')}</button>`
+                    : html`<button class="linkish" onClick=${() => gamePin(g)}>${t('own PIN…')}</button>`}
+                </span>`}
+            </div>`)}
         </div>`}
     </div>`;
 }
@@ -176,46 +194,61 @@ function Library() {
   const hidden = lib.hidden.filter((id) => state.games.some((g) => g.id === id));
   return html`
     <div class="panel">
-      <h2>Game library</h2>
-      <p class="small">Folders and hidden games, kept in this browser. In the games list, use <b>📁 Folders</b>
-        and <b>🙈 Hide</b> on a game, or drag its card onto a folder.</p>
-      <div class="small">Folders</div>
-      ${lib.folders.length === 0 && html`<p class="small">None yet.</p>`}
+      <h2>${t('Game library')}</h2>
+      <p class="small">${th('Folders and hidden games, kept in this browser. In the games list, use {folders} and {hide} on a game, or drag its card onto a folder.', {
+        folders: html`<b>📁 ${t('Folders')}</b>`, hide: html`<b>🙈 ${t('Hide')}</b>` })}</p>
+      <div class="small">${t('Folders')}</div>
+      ${lib.folders.length === 0 && html`<p class="small">${t('None yet.')}</p>`}
       <ul class="lib-list">
         ${lib.folders.map((f) => html`
           <li key=${f.id}>
             ${edit === f.id
               ? html`<form class="row" onSubmit=${(e) => { e.preventDefault(); if (renameFolder(f.id, name)) setEdit(null); }}>
-                  <input value=${name} maxlength=${FOLDER_NAME_MAX} aria-label="Folder name" onInput=${(e) => setName(e.target.value)} />
-                  <button class="btn small" disabled=${!cleanName(name)}>Save</button>
+                  <input value=${name} maxlength=${FOLDER_NAME_MAX} aria-label=${t('Folder name')} onInput=${(e) => setName(e.target.value)} />
+                  <button class="btn small" disabled=${!cleanName(name)}>${t('Save')}</button>
                 </form>`
               : html`<span>📁 ${f.name} <small>${f.games.length}</small></span>
-                <button class="btn small ghost" onClick=${() => { setEdit(f.id); setName(f.name); }}>Rename</button>
-                <button class="btn small ghost" onClick=${() => { deleteFolder(f.id); toast('Folder “' + f.name + '” deleted.'); }}>Delete</button>`}
+                <button class="btn small ghost" onClick=${() => { setEdit(f.id); setName(f.name); }}>${t('Rename')}</button>
+                <button class="btn small ghost" onClick=${() => { deleteFolder(f.id); toast(t('Folder “{folder}” deleted.', { folder: f.name })); }}>${t('Delete')}</button>`}
           </li>`)}
       </ul>
-      <div class="small">Hidden games</div>
-      ${hidden.length === 0 && html`<p class="small">None: every game is in the list.</p>`}
+      <div class="small">${t('Hidden games')}</div>
+      ${hidden.length === 0 && html`<p class="small">${t('None: every game is in the list.')}</p>`}
       <ul class="lib-list">
         ${hidden.map((id) => html`
           <li key=${id}><span>🙈 ${title(id)}</span>
-            <button class="btn small ghost" onClick=${() => setHidden(id, false)}>Show again</button></li>`)}
+            <button class="btn small ghost" onClick=${() => setHidden(id, false)}>${t('Show again')}</button></li>`)}
       </ul>
     </div>`;
 }
 
-// LockedSettings stands in for Settings until the parent PIN is entered.
+function Language() {
+  const cur = state.settings.lang || '';
+  const pick = (k) => { sfx.select(); setLanguage(k); };
+  return html`
+    <div class="panel">
+      <h2>${t('Language')}</h2>
+      <div class="row presets" role="radiogroup" aria-label=${t('Language')}>
+        <button role="radio" aria-checked=${cur === ''} class=${'btn small' + (cur === '' ? ' active' : '')} onClick=${() => pick('')}>${t('Automatic')}</button>
+        ${LANGS.map(([k, label]) => html`
+          <button role="radio" aria-checked=${cur === k} lang=${k} class=${'btn small' + (cur === k ? ' active' : '')} onClick=${() => pick(k)}>${label}</button>`)}
+      </div>
+      <p class="small">${t('Automatic follows the browser\'s language. Stored in this browser.')}</p>
+    </div>`;
+}
+
+// LockedSettings stands in for Settings until the master PIN is entered.
 function LockedSettings() {
-  const ask = async () => { if (await requirePin('Settings are locked')) set({ settingsUnlocked: true }); };
+  const ask = () => unlockSettings();
   useEffect(() => { if (!state.pin) ask(); }, []);
   return html`
     <section class="settings">
-      <h1>Settings</h1>
+      <h1>${t('Settings')}</h1>
       <div class="panel locked-settings">
         <div class="pin-lock" aria-hidden="true">🔒</div>
-        <h2>Locked by a parent</h2>
-        <p class="small">The child lock is on. Enter the parent PIN to change settings.</p>
-        <button class="btn" onClick=${ask}>Enter PIN</button>
+        <h2>${t('Locked by a parent')}</h2>
+        <p class="small">${t('The child lock is on. Enter the master PIN to change settings.')}</p>
+        <button class="btn" onClick=${ask}>${t('Enter PIN')}</button>
       </div>
     </section>`;
 }
@@ -234,7 +267,7 @@ function SettingsPanels() {
       const r = await api.rename(name);
       set({ me: r.player });
       localStorage.setItem('arcade.lastName', r.player.name);
-      toast('Name changed to ' + r.player.name, 'ok');
+      toast(t('Name changed to {name}', { name: r.player.name }), 'ok');
     } catch (x) {
       toast(x.message, 'error');
     }
@@ -248,87 +281,96 @@ function SettingsPanels() {
       <input type="checkbox" checked=${!!s[k]} onChange=${(e) => update({ [k]: e.target.checked })} />
       <span class="sw"></span><span>${label}${hint && html`<small>${hint}</small>`}</span>
     </label>`;
+  const serverChat = !(state.config && !state.config.chat);
 
   return html`
     <section class="settings">
-      <h1>Settings</h1>
+      <h1>${t('Settings')}</h1>
       <div class="set-grid">
         <div class="panel">
-          <h2>Player</h2>
+          <h2>${t('Player')}</h2>
           <form class="row" onSubmit=${rename}>
-            <input value=${name} maxlength="16" onInput=${(e) => setName(e.target.value)} aria-label="Player name" />
-            <button class="btn small">Rename</button>
+            <input value=${name} maxlength="16" onInput=${(e) => setName(e.target.value)} aria-label=${t('Player name')} />
+            <button class="btn small">${t('Rename')}</button>
           </form>
-          <button class="btn small ghost" onClick=${logout}>Leave the arcade</button>
+          <button class="btn small ghost" onClick=${logout}>${t('Leave the arcade')}</button>
         </div>
 
+        <${Language} />
+
         <div class="panel wide">
-          <h2>Keyboard</h2>
-          <p class="small">One mapping for all games. Bind physical keys to arcade buttons, and every game receives the key it expects.
-          Keys you do not bind keep working as each game defines them.</p>
+          <h2>${t('Keyboard')}</h2>
+          <p class="small">${t('One mapping for all games. Bind physical keys to arcade buttons, and every game receives the key it expects. Keys you do not bind keep working as each game defines them.')}</p>
           <div class="row presets">
             ${Object.entries(PRESETS).map(([k, p]) => html`
               <button class=${'btn small' + (s.preset === k && Object.keys(s.remap).length === 0 ? ' active' : '')}
-                onClick=${() => update({ preset: k, remap: {} })}>${p.label}</button>`)}
+                onClick=${() => update({ preset: k, remap: {} })}>${t(p.label)}</button>`)}
           </div>
           <${KeyBinder} />
         </div>
 
         <div class="panel">
-          <h2>Gamepad</h2>
-          <${Toggle} k="gamepad" label="Gamepad support for every game" hint="Translated to key presses for games without native support" />
-          <label class="slider"><span>Stick dead zone <b>${Math.round(s.deadzone * 100)}%</b></span>
+          <h2>${t('Gamepad')}</h2>
+          <${Toggle} k="gamepad" label=${t('Gamepad support for every game')} hint=${t('Translated to key presses for games without native support')} />
+          <label class="slider"><span>${th('Stick dead zone {value}', { value: html`<b>${Math.round(s.deadzone * 100)}%</b>` })}</span>
             <input type="range" min="0.1" max="0.8" step="0.05" value=${s.deadzone} onInput=${(e) => update({ deadzone: Number(e.target.value) })} />
           </label>
-          <p class="small">D-pad / left stick: directions · A B X Y · Start · Select. <b>Select + Start</b> (hold): back to the arcade. <b>Home</b>: arcade menu.</p>
+          <p class="small">${th('D-pad / left stick: directions · A B X Y · Start · Select. {exit} (hold): back to the arcade. {home}: arcade menu.', {
+            exit: html`<b>Select + Start</b>`, home: html`<b>Home</b>` })}</p>
           <${PadTester} />
         </div>
 
         <div class="panel">
-          <h2>Leaving a game</h2>
-          <label class="slider"><span>Hold <kbd>Esc</kbd> for <b>${(s.exitHold / 1000).toFixed(1)} s</b> to exit</span>
+          <h2>${t('Leaving a game')}</h2>
+          <label class="slider"><span>${th('Hold {esc} for {time} to exit', { esc: html`<kbd>Esc</kbd>`, time: html`<b>${t('{n} s', { n: (s.exitHold / 1000).toLocaleString(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }) })}</b>` })}</span>
             <input type="range" min="400" max="2500" step="100" value=${s.exitHold} onInput=${(e) => update({ exitHold: Number(e.target.value) })} />
           </label>
-          <label class="slider"><span>After a round, return to the arcade in <b>${s.autoReturn ? s.autoReturn + ' s' : 'never'}</b></span>
+          <label class="slider"><span>${th('After a round, return to the arcade in {time}', { time: html`<b>${s.autoReturn ? t('{n} s', { n: s.autoReturn }) : t('never')}</b>` })}</span>
             <input type="range" min="0" max="60" step="5" value=${s.autoReturn} onInput=${(e) => update({ autoReturn: Number(e.target.value) })} />
           </label>
-          <p class="small"><kbd>F9</kbd> opens the arcade menu inside any game.</p>
+          <p class="small">${th('{key} opens the arcade menu inside any game.', { key: html`<kbd>F9</kbd>` })}</p>
         </div>
 
         <div class="panel">
-          <h2>Boss mode</h2>
-          <p class="small">Someone coming? One key hides the arcade behind a work screen and pauses the game; the same key brings it back.</p>
+          <h2>${t('Boss mode')}</h2>
+          <p class="small">${t('Someone coming? One key hides the arcade behind a work screen and pauses the game; the same key brings it back.')}</p>
           <${BossKey} />
-          <div class="small">Show</div>
-          <div class="row presets" role="radiogroup" aria-label="Boss mode screen">
+          <div class="small">${t('Show')}</div>
+          <div class="row presets" role="radiogroup" aria-label=${t('Boss mode screen')}>
             ${BOSS_VIEWS.map(([k, label]) => html`
               <button role="radio" aria-checked=${s.bossView === k} class=${'btn small' + (s.bossView === k ? ' active' : '')}
-                onClick=${() => update({ bossView: k })}>${label}</button>`)}
+                onClick=${() => update({ bossView: k })}>${t(label)}</button>`)}
           </div>
-          <p class="small">Random picks a different screen each time. Every screen has fresh content.
-            ${s.bossKey ? html` Press <kbd>${keyLabel(s.bossKey)}</kbd> to try it, or ` : ' '}
-            <button class="linkish" onClick=${() => toggleBoss(true)}>preview it now</button> (close the window with ✕ to come back).</p>
+          <p class="small">${t('Random picks a different screen each time. Every screen has fresh content.')}
+            ${' '}${s.bossKey
+              ? th('Press {key} to try it, or {preview} (close the window with ✕ to come back).', {
+                key: html`<kbd>${keyLabel(s.bossKey)}</kbd>`, preview: html`<button class="linkish" onClick=${() => toggleBoss(true)}>${t('preview it now')}</button>` })
+              : th('{preview} (close the window with ✕ to come back).', {
+                preview: html`<button class="linkish" onClick=${() => toggleBoss(true)}>${t('Preview it now')}</button>` })}</p>
         </div>
 
         <${ChildLock} />
         <${Library} />
 
         <div class="panel wide">
-          <h2>Theme</h2>
-          <p class="small">The look of the arcade: colours, fonts and the animated backdrop. Stored in this browser.</p>
+          <h2>${t('Theme')}</h2>
+          <p class="small">${t('The look of the arcade: colours, fonts and the animated backdrop. Stored in this browser.')}</p>
           <${ThemePicker} />
         </div>
 
         <div class="panel">
-          <h2>Look & sound</h2>
-          <${Toggle} k="motion" label="Animations" hint="Animated background and transitions" />
-          <${Toggle} k="crt" label="CRT effect" hint="Scanlines and a soft vignette" />
-          <${Toggle} k="sound" label="Menu sounds" />
-          <label class="slider"><span>Volume <b>${Math.round(s.volume * 100)}%</b></span>
+          <h2>${t('Look, sound & chat')}</h2>
+          <${Toggle} k="motion" label=${t('Animations')} hint=${t('Animated background and transitions')} />
+          <${Toggle} k="crt" label=${t('CRT effect')} hint=${t('Scanlines and a soft vignette')} />
+          <${Toggle} k="sound" label=${t('Menu sounds')} />
+          <label class="slider"><span>${th('Volume {value}', { value: html`<b>${Math.round(s.volume * 100)}%</b>` })}</span>
             <input type="range" min="0" max="1" step="0.05" value=${s.volume} onInput=${(e) => update({ volume: Number(e.target.value) })} />
           </label>
+          ${serverChat
+            ? html`<${Toggle} k="chat" label=${t('Show the chat')} hint=${t('The lobby chat and the chat in games. Off hides it in this browser; the list of players stays.')} />`
+            : html`<p class="small">${t('The chat is turned off for this arcade.')}</p>`}
         </div>
       </div>
-      <p class="small version">Arcade ${state.config && state.config.version}</p>
+      <p class="small version">${t('Arcade {version}', { version: state.config && state.config.version })}</p>
     </section>`;
 }

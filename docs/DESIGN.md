@@ -59,6 +59,7 @@ None of them knows about a particular game: the catalog in
 | `supervisor` | Lifecycle of each game: `stopped → starting → running`, health checks, restart with back-off (1, 2, 4, 8 s), `failed` after 5 crashes in 2 minutes with a retry 2 minutes later, idle stop, on-demand start, a log ring of 300 lines and a clean shutdown (SIGTERM to the process group, SIGKILL after 5 s). |
 | `gateway` | The reverse proxy of one game (section 4). |
 | `hub` | Player sessions, names, presence, chat, moderation, the server-sent event stream and persistence. |
+| `childlock` | The child lock: master PIN, locked games and per-game PINs in `<dataDir>/childlock.json` (PBKDF2-SHA256, mode 0600), re-read on every call so command-line changes reach a running arcade, and the wrong-PIN back-off. |
 | `halloffame` | Reads each game's own score API over loopback, maps the JSON to `{name, score, detail, date}`, merges, keeps the history, announces records and computes medals. |
 | `server` | HTTP routing, the launcher API, security headers, CSRF and rate limits, TLS with hot reload, and the HTTP→HTTPS redirect with the ACME webroot. |
 | `web` | The launcher UI and the bridge script, embedded with `go:embed`. |
@@ -279,7 +280,10 @@ plenty for this amount of state.
 | `js/sfx.js` | UI sounds synthesized with WebAudio (no audio files) |
 | `js/settings.js` | input and look settings in localStorage |
 | `js/library.js` | the player's folders, hidden games and sort order; the list of games the lobby shows |
-| `js/childlock.js`, `js/sha256.js` | child lock: the parent PIN (salted SHA-256, own implementation since `crypto.subtle` needs a secure context), locked games, the PIN pad |
+| `js/childlock.js` | child lock client: the lock state from `/api/childlock`, PIN checks, the PIN pad |
+| `js/i18n.js`, `i18n/*.json` | translations: `t()`, plurals, language detection and the per-game catalog texts |
+| `js/servertext.js` | marks every error text the server can send, so the translation test sees it |
+| `js/settings-actions.js` | settings actions shared by several views (language switch) |
 
 **Visual design.** The look is a synthwave arcade at night: a canvas with
 a starfield, a striped sun and a perspective grid scrolling towards the
@@ -313,14 +317,37 @@ TV. The focus ring follows the selection, and the selected card scrolls into
 view (except when the mouse picked it: scrolling would slide other cards
 under the pointer and select them in turn).
 
-**Library and child lock.** Folders, hidden games, the sort order and the
-child lock are per browser, in the same localStorage settings as the rest:
-the server knows nothing about them, and games are still identified by
-their catalog id, so a folder survives catalog changes (unknown ids are
-ignored). The selection is a game id, not an index, so it stays put when
-the list is sorted, filtered or reloaded. The lock is a deterrent, checked
-in the UI before a game starts and before Settings render; a game's own
-origin stays reachable.
+**Library.** Folders, hidden games and the sort order are per browser, in
+the same localStorage settings as the rest: the server knows nothing about
+them, and games are still identified by their catalog id, so a folder
+survives catalog changes (unknown ids are ignored). The selection is a game
+id, not an index, so it stays put when the list is sorted, filtered or
+reloaded.
+
+**Child lock.** The lock lives on the server (`internal/childlock`), so it
+holds for every browser and can be reset from the command line. The UI asks
+`GET /api/childlock` which games are locked and whether a master PIN
+exists. `POST /api/childlock/check` checks a PIN for a game or for the
+settings; a correct master PIN returns a short-lived token bound to the
+player's session, and `POST /api/childlock` changes the lock only with that
+token (or freely while no master PIN is set). Wrong PINs are slowed down on
+the server, and every change is pushed over the event stream so open
+browsers update. The lock is a deterrent: it is checked before the UI starts
+a game, while a game's own origin stays reachable.
+
+**Languages.** The English text is the key: the UI wraps every visible
+string in `t('…')` (`tp` for plurals, `th` when a placeholder is markup,
+`N_` to mark a string that is translated where it is shown). `i18n/sv.json`
+maps it to Swedish; the dictionary is fetched before the first render, so
+there is no flash of English, and `<html lang>` follows. Game texts come
+from the catalog's `translations`. Chat system lines carry a key and
+arguments next to their English text, so each browser renders them in its
+own language, and server error messages are looked up in the dictionary
+too. A Go test (`web/i18n_test.go`) extracts every key from the scripts and
+fails when a language misses one, has a stale one, or changes a
+placeholder; a second test checks that every server error text is listed
+in `servertext.js`. Adding a language is one JSON file plus an entry in
+`LANGS`.
 
 ## 9. Lifecycle and failure handling
 

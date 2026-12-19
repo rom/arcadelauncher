@@ -7,7 +7,7 @@ import (
 	"io/fs"
 )
 
-//go:embed index.html favicon.svg manifest.webmanifest css js vendor fonts img bridge
+//go:embed index.html favicon.svg manifest.webmanifest css js vendor fonts img bridge i18n
 var files embed.FS
 
 // FS returns the UI files.

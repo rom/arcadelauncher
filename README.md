@@ -9,7 +9,8 @@ own sandboxed process in its own browser origin. And when someone walks
 by, the boss key (F8) pauses the game behind a spreadsheet, a slide deck, a
 report or a code wiki. Players can sort the games, put them in their own
 folders, hide the ones they never play, and lock games (and the settings)
-behind a parent PIN.
+behind a parent PIN, which can be reset from the command line. The menu
+speaks English and Swedish.
 
 <p align="center">
   <img src="docs/images/arcade-games.webp" alt="The Arcade launcher: game picker, controls, online list and lobby chat" width="900">
@@ -76,14 +77,15 @@ games into `./games`. The third starts the launcher. Open
 - [docs/SECURITY.md](docs/SECURITY.md): threat model and the hardening
   layers: browser isolation, Landlock, seccomp, capabilities, systemd,
   SELinux and AppArmor.
+- [docs/CHANGELOG.md](docs/CHANGELOG.md): what changed in each release.
 
 ## Layout
 
 | Path | Contents |
 |------|----------|
 | `cmd/arcade` | the launcher binary |
-| `internal/` | the engine layer: `config`, `supervisor`, `spawn`, `gateway`, `hub`, `halloffame`, `server`, `sandbox` |
-| `web/` | the launcher UI and the bridge script (embedded) |
+| `internal/` | the engine layer: `config`, `supervisor`, `spawn`, `gateway`, `hub`, `halloffame`, `childlock`, `server`, `sandbox` |
+| `web/` | the launcher UI and the bridge script (embedded); translations in `web/i18n/` |
 | `configs/arcade.json` | the game catalog |
 | `deploy/` | systemd units, SELinux module, AppArmor profile |
 | `scripts/` | building the games, installing, certificates |

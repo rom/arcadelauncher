@@ -53,6 +53,10 @@ type Message struct {
 	Color string    `json:"color,omitempty"`
 	Text  string    `json:"text"`
 	Game  string    `json:"game,omitempty"`
+	// Key and Args let the UI show a system line in its own language;
+	// Text is the English version.
+	Key  string            `json:"key,omitempty"`
+	Args map[string]string `json:"args,omitempty"`
 }
 
 // Event is pushed to streams.
@@ -231,7 +235,7 @@ func (h *Hub) Rename(tok, name string) (Player, error) {
 	online := s.streams > 0
 	h.mu.Unlock()
 	if online && old != n {
-		h.System(fmt.Sprintf("%s is now known as %s", old, n), "")
+		h.SystemKey("renamed", map[string]string{"old": old, "name": n}, fmt.Sprintf("%s is now known as %s", old, n), "")
 		h.broadcastPresence()
 	}
 	return p, nil
@@ -259,7 +263,7 @@ func (h *Hub) SetPlaying(tok, game, gameTitle string) {
 	name := s.Name
 	h.mu.Unlock()
 	if game != "" {
-		h.System(fmt.Sprintf("%s started playing %s", name, gameTitle), game)
+		h.SystemKey("started", map[string]string{"name": name, "game": gameTitle}, fmt.Sprintf("%s started playing %s", name, gameTitle), game)
 	}
 	h.broadcastPresence()
 }
@@ -366,8 +370,21 @@ func (h *Hub) Say(tok, text string) (Message, error) {
 
 // System posts a system line (joins, records, ...).
 func (h *Hub) System(text, game string) {
+	h.SystemKey("", nil, text, game)
+}
+
+// SystemKey posts a system line the UI can translate: key names the line,
+// args fill it in, text is the English version.
+func (h *Hub) SystemKey(key string, args map[string]string, text, game string) {
+	clean := make(map[string]string, len(args))
+	for k, v := range args {
+		clean[k] = CleanText(v, 200)
+	}
+	if len(clean) == 0 {
+		clean = nil
+	}
 	h.mu.Lock()
-	m := h.appendLocked(Message{Time: time.Now(), Kind: "system", Text: CleanText(text, 500), Game: game})
+	m := h.appendLocked(Message{Time: time.Now(), Kind: "system", Text: CleanText(text, 500), Game: game, Key: key, Args: clean})
 	h.mu.Unlock()
 	h.publish(Event{Type: "chat", Data: m})
 }

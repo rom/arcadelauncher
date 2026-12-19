@@ -182,12 +182,15 @@ type Game struct {
 	Genre       string `json:"genre"`
 	Year        int    `json:"year,omitempty"`
 	// Released is the release date, YYYY-MM-DD; the UI can sort by it.
-	Released string   `json:"released,omitempty"`
-	Color    string   `json:"color"`   // accent colour, #rrggbb
-	Cover    string   `json:"cover"`   // image under the UI's img/covers, optional
-	Players  string   `json:"players"` // e.g. "1", "1-2", "1-4 online"
-	Disabled bool     `json:"disabled,omitempty"`
-	Tags     []string `json:"tags,omitempty"`
+	Released string `json:"released,omitempty"`
+	// Translations of the text above by language code ("sv"). Missing
+	// fields stay as written; tags and controls go by position.
+	Translations map[string]GameText `json:"translations,omitempty"`
+	Color        string              `json:"color"`   // accent colour, #rrggbb
+	Cover        string              `json:"cover"`   // image under the UI's img/covers, optional
+	Players      string              `json:"players"` // e.g. "1", "1-2", "1-4 online"
+	Disabled     bool                `json:"disabled,omitempty"`
+	Tags         []string            `json:"tags,omitempty"`
 
 	// Mode "managed": the launcher starts and supervises the game process.
 	// Mode "external": the game runs elsewhere (e.g. its own systemd unit);
@@ -264,6 +267,18 @@ type Source struct {
 	Install []string `json:"install"`
 }
 
+// GameText is a game's catalog text in another language.
+type GameText struct {
+	Tagline     string    `json:"tagline,omitempty"`
+	Description string    `json:"description,omitempty"`
+	Genre       string    `json:"genre,omitempty"`
+	Players     string    `json:"players,omitempty"`
+	Tags        []string  `json:"tags,omitempty"`
+	Controls    []Control `json:"controls,omitempty"`
+}
+
+var langRe = regexp.MustCompile(`^[a-z]{2}$`)
+
 // Options are command line switches that are not configuration.
 type Options struct {
 	ConfigFile  string
@@ -271,6 +286,22 @@ type Options struct {
 	CheckConfig bool
 	Version     bool
 	ListBuild   bool
+
+	// Child lock maintenance (see cmd/arcade/childlock.go). They work on
+	// the lock file in the data directory and exit; a running launcher
+	// picks the change up straight away.
+	ChildlockStatus       bool
+	ChildlockResetMaster  bool
+	ChildlockRemoveMaster bool
+	ChildlockResetGame    string
+	ChildlockRemoveGame   string
+	ChildlockOff          bool
+}
+
+// ChildlockCommand reports whether a child lock option was given.
+func (o Options) ChildlockCommand() bool {
+	return o.ChildlockStatus || o.ChildlockResetMaster || o.ChildlockRemoveMaster ||
+		o.ChildlockResetGame != "" || o.ChildlockRemoveGame != "" || o.ChildlockOff
 }
 
 // Default returns the built-in defaults.
@@ -331,6 +362,12 @@ func Load(args []string, env func(string) (string, bool), stderr io.Writer) (*Co
 	fs.BoolVar(&o.CheckConfig, "check-config", false, "validate the configuration and exit")
 	fs.BoolVar(&o.Version, "version", false, "print the version and exit")
 	fs.BoolVar(&o.ListBuild, "list-build", false, "print the build table used by scripts/build-games.sh and exit")
+	fs.BoolVar(&o.ChildlockStatus, "childlock-status", false, "show the child lock (master PIN, locked games) and exit")
+	fs.BoolVar(&o.ChildlockResetMaster, "childlock-reset-master", false, "set a new master PIN for the settings (read from standard input) and exit")
+	fs.BoolVar(&o.ChildlockRemoveMaster, "childlock-remove-master", false, "remove the master PIN and exit; games with their own PIN stay locked")
+	fs.StringVar(&o.ChildlockResetGame, "childlock-reset-game", "", "give `game` a new PIN of its own (read from standard input) and exit")
+	fs.StringVar(&o.ChildlockRemoveGame, "childlock-remove-game", "", "remove the lock and PIN of `games` (comma separated ids, or all) and exit")
+	fs.BoolVar(&o.ChildlockOff, "childlock-off", false, "turn the child lock off completely (every PIN and lock) and exit")
 	address := fs.String("address", "", "listen address (env ARCADE_ADDRESS)")
 	port := fs.Int("port", 0, "launcher port (env ARCADE_PORT); in port routing the games use the following ports unless -base-port is set")
 	routing := fs.String("routing", "", "game routing: port or subdomain (env ARCADE_ROUTING)")
@@ -559,6 +596,17 @@ func (c *Config) Validate() error {
 			bad("%s: duplicate id", where)
 		}
 		seen[g.ID] = true
+		for code, tr := range g.Translations {
+			if !langRe.MatchString(code) {
+				bad("%s: translations: %q is not a two-letter language code", where, code)
+			}
+			if len(tr.Tags) > 0 && len(tr.Tags) != len(g.Tags) {
+				bad("%s: translations.%s: %d tags for %d", where, code, len(tr.Tags), len(g.Tags))
+			}
+			if len(tr.Controls) > 0 && len(tr.Controls) != len(g.Controls) {
+				bad("%s: translations.%s: %d controls for %d", where, code, len(tr.Controls), len(g.Controls))
+			}
+		}
 		if g.Released != "" {
 			if _, err := time.Parse(time.DateOnly, g.Released); err != nil {
 				bad("%s: released must be a date like 2026-12-31", where)

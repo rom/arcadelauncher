@@ -470,7 +470,7 @@ select option { background: #160c30; color: #eee; }
 
 /* --- child lock ---------------------------------------------------------------------- */
 .lock-state { font-weight: 700; color: var(--gold); margin-right: 6px; }
-.lock-games { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0 14px; margin-top: 4px; }
+.lock-games { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 0 14px; margin-top: 4px; }
 .lock-games .toggle { margin: 6px 0; font-size: 14px; }
 .locked-settings { max-width: 440px; margin: 40px auto; text-align: center; display: grid; gap: 10px; justify-items: center; }
 .pin-overlay { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; background: rgb(var(--shade) / .75); backdrop-filter: blur(8px); animation: fadein .15s; padding: 16px; }
@@ -502,3 +502,12 @@ select option { background: #160c30; color: #eee; }
   .pin-pad { grid-template-columns: repeat(3, 64px); }
   .pin-key { height: 50px; }
 }
+
+/* --- language, child lock rows ------------------------------------------------------- */
+.join-lang { display: flex; gap: 14px; justify-content: center; margin-top: 18px; }
+.join-lang .link { color: var(--muted); font-size: 13px; }
+.join-lang .link.on { color: var(--cyan); text-decoration: underline; }
+.lock-game { display: flex; align-items: center; gap: 10px; justify-content: space-between; }
+.lock-game .toggle { margin: 6px 0; }
+.own-pin { display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; font-size: 12.5px; }
+.pin-card.busy .pin-pad { opacity: .6; pointer-events: none; }
