@@ -1,6 +1,6 @@
 # Arcade launcher
 
-One cabinet for thirty-two browser games, with a shared menu, a shared hall of
+One cabinet for thirty-four browser games, with a shared menu, a shared hall of
 fame, chat, a list of who is online, and one set of keyboard and gamepad
 controls for every game. The launcher is a single static Go binary with a
 Preact UI. It starts each game's server, keeps it running, shows it in a
@@ -50,6 +50,8 @@ speaks English and Swedish.
 | Master Mahjong | Puzzle | 1-4 | Mahjong solitaire on dozens of layouts plus the four-seat table game, in 2D or 3D | [rom/MasterMahjong](https://github.com/rom/MasterMahjong) |
 | Dominoes Caliente | Board game | 1 | Six dominoes variants across a 40-level campaign with bosses, in 2D or 3D | [rom/DominoesCaliente](https://github.com/rom/DominoesCaliente) |
 | Grandmaster Go | Strategy | 1-2 | Go on 9×9, 13×13 or 19×19 against six masters, with eight rule sets | [rom/GrandmasterGo](https://github.com/rom/GrandmasterGo) |
+| Raccoon Rally | Platformer | 1 | Raccoon snack heists, gang fights, races and first-person joyrides; 40 levels | [rom/RaccoonRally](https://github.com/rom/RaccoonRally) |
+| Laser Cats | Action / party | 1 | Cat comedy: chase laser dots, knock things off tables, round up kittens; 40 levels | [rom/LaserCats](https://github.com/rom/LaserCats) |
 
 ## Quick start
 
@@ -67,7 +69,7 @@ make games
 make run
 ```
 
-The first command builds `bin/arcade`. The second clones and builds the thirty-two
+The first command builds `bin/arcade`. The second clones and builds the thirty-four
 games into `./games`. The third starts the launcher. Open
 <http://localhost:8080/>, choose a player name and press **Insert coin**.
 
