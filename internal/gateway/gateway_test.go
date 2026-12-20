@@ -66,6 +66,7 @@ func setup(t *testing.T) (*Handler, *upstream) {
 		HealthPath: "/health", StartTimeout: config.Duration{Duration: time.Second},
 		HighScores: &config.HighScores{SubmitPath: "/api/scores"},
 		Keys:       map[string]string{"a": "Space"},
+		Language:   &config.Language{Storage: "game.v1", Field: "settings.language", Create: true},
 	}}
 	log := slog.New(slog.NewTextHandler(io.Discard, nil))
 	sup := supervisor.New(cfg, "", nil, log)
@@ -170,7 +171,7 @@ func TestBridgeScript(t *testing.T) {
 	h, _ := setup(t)
 	w := get(h, BridgePath, nil)
 	body := w.Body.String()
-	for _, want := range []string{`"launcher":"http://arcade.lan:8080"`, `"submitPath":"/api/scores"`, `"a":"Space"`, "/*bridge*/"} {
+	for _, want := range []string{`"launcher":"http://arcade.lan:8080"`, `"submitPath":"/api/scores"`, `"a":"Space"`, `"language":{"storage":"game.v1","field":"settings.language","create":true}`, "/*bridge*/"} {
 		if !strings.Contains(body, want) {
 			t.Errorf("bridge script misses %s: %s", want, body)
 		}

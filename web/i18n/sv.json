@@ -464,5 +464,11 @@
   "🏆 {name} set a new arcade record in {game}: {score}": "🏆 {name} satte nytt arkadrekord i {game}: {score}",
   "🔒 Child lock on. Settings now ask for the master PIN; pick the games to lock below.": "🔒 Barnlåset är på. Inställningarna frågar nu efter huvud-PIN-koden; välj spelen som ska låsas nedan.",
   "🔒 {game} now asks for the PIN.": "🔒 {game} frågar nu efter PIN-koden.",
-  "🔓 {game} is unlocked.": "🔓 {game} är upplåst."
+  "🔓 {game} is unlocked.": "🔓 {game} är upplåst.",
+  "Large": "Stor",
+  "Larger": "Större",
+  "Largest": "Störst",
+  "Makes the menus, buttons and texts of the arcade bigger or smaller, for screens that are hard to read. Stored in this browser; the games keep their own sizes.": "Gör arkadens menyer, knappar och texter större eller mindre, för skärmar som är svåra att läsa. Sparas i den här webbläsaren; spelen behåller sina egna storlekar.",
+  "Small": "Liten",
+  "Text size": "Textstorlek"
 }

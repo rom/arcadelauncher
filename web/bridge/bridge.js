@@ -11,6 +11,11 @@
 //     the launcher can take over,
 //   * the arcade's shared input settings: keyboard remapping and gamepad
 //     support for games that have none, both by synthesising key events,
+//   * the arcade's language: the launcher opens the game with
+//     ?arcade-lang=<code>; before the game's scripts run, the bridge takes
+//     the parameter out of the address, reports the language as the
+//     browser's (navigator.language), and writes it into the game's saved
+//     settings when the catalog says where they are (c.language),
 //   * boss mode: the boss key is reported to the launcher, which shows a
 //     fake work screen; meanwhile the game is frozen (animation frames held
 //     back, audio suspended, media paused, the page reported as hidden).
@@ -19,6 +24,52 @@
 'use strict';
 
 var framed = window.parent && window.parent !== window;
+
+// The arcade's language. This runs before any game script (the bridge is
+// the first script of the page), so the game starts in it.
+(function arcadeLanguage() {
+  var lang = '';
+  try {
+    var u = new URL(location.href);
+    lang = u.searchParams.get('arcade-lang') || '';
+    if (!u.searchParams.has('arcade-lang')) return;
+    u.searchParams.delete('arcade-lang');
+    history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+  } catch (e) { return; }
+  if (!/^[a-z]{2}$/.test(lang)) return;
+  var tags = { en: 'en-GB', sv: 'sv-SE', de: 'de-DE', it: 'it-IT', fr: 'fr-FR', es: 'es-ES' };
+  var list = [tags[lang] || lang, lang];
+  try {
+    Object.defineProperty(Navigator.prototype, 'language', { configurable: true, get: function () { return list[0]; } });
+    Object.defineProperty(Navigator.prototype, 'languages', { configurable: true, get: function () { return list.slice(); } });
+  } catch (e) { /* read-only in this browser */ }
+  // The game's own saved choice wins over the browser language, so set it
+  // too. When nothing is saved yet, only for games marked "create" (their
+  // server default comes before the browser language), and not when the
+  // system asks for reduced motion: some games switch animations off for
+  // new players then, and saved settings would hide that they are new.
+  var l = c.language;
+  if (!l || !l.storage || !l.field) return;
+  try {
+    var raw = localStorage.getItem(l.storage);
+    if (!raw) {
+      if (!l.create) return;
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      raw = '{}';
+    }
+    var data = JSON.parse(raw);
+    if (!data || typeof data !== 'object' || Array.isArray(data)) return;
+    var path = l.field.split('.'), o = data;
+    for (var i = 0; i < path.length - 1; i++) {
+      var k = path[i];
+      if (!o[k] || typeof o[k] !== 'object' || Array.isArray(o[k])) o[k] = {};
+      o = o[k];
+    }
+    if (o[path[path.length - 1]] === lang) return;
+    o[path[path.length - 1]] = lang;
+    localStorage.setItem(l.storage, JSON.stringify(data));
+  } catch (e) { /* storage blocked or not JSON: the browser language still applies */ }
+})();
 var settings = { remap: {}, gamepad: true, deadzone: 0.35, exitHold: 900, pad: null, bossKey: '' };
 var BUTTONS = ['up', 'down', 'left', 'right', 'a', 'b', 'x', 'y', 'start', 'select'];
 var STD_PAD = { a: 0, b: 1, x: 2, y: 3, select: 8, start: 9, up: 12, down: 13, left: 14, right: 15 };

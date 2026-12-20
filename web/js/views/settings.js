@@ -4,7 +4,7 @@ import { api } from '../api.js';
 import { sfx } from '../sfx.js';
 import { THEMES, themeById } from '../themes.js';
 import { BOSS_VIEWS, toggleBoss } from './boss.js';
-import { BUTTONS, BUTTON_LABELS, PRESETS, effectiveRemap, keyLabel, saveSettings } from '../settings.js';
+import { BUTTONS, BUTTON_LABELS, PRESETS, TEXT_SIZES, effectiveRemap, keyLabel, saveSettings } from '../settings.js';
 import { lockOn, isLocked, ownPin, anyLock, unlockSettings, change, newPin } from '../childlock.js';
 import { renameFolder, deleteFolder, setHidden, setFav, setFavFirst, setLayout, cleanName, LAYOUTS, FOLDER_NAME_MAX } from '../library.js';
 import { t, tp, th, N_, LANGS, locale } from '../i18n.js';
@@ -388,6 +388,13 @@ function SettingsPanels() {
 
         <div class="panel">
           <h2>${t('Look, sound & chat')}</h2>
+          <div class="small">${t('Text size')}</div>
+          <div class="row presets text-sizes" role="radiogroup" aria-label=${t('Text size')}>
+            ${TEXT_SIZES.map(([f, label]) => html`
+              <button role="radio" aria-checked=${s.textSize === f} class=${'btn small' + (s.textSize === f ? ' active' : '')}
+                onClick=${() => { sfx.select(); update({ textSize: f }); }}><span class="aa" aria-hidden="true" style=${{ fontSize: Math.round(f * 13) + 'px' }}>A</span> ${t(label)}</button>`)}
+          </div>
+          <p class="small">${t('Makes the menus, buttons and texts of the arcade bigger or smaller, for screens that are hard to read. Stored in this browser; the games keep their own sizes.')}</p>
           <${Toggle} k="motion" label=${t('Animations')} hint=${t('Animated background and transitions')} />
           <${Toggle} k="crt" label=${t('CRT effect')} hint=${t('Scanlines and a soft vignette')} />
           <${Toggle} k="sound" label=${t('Menu sounds')} />

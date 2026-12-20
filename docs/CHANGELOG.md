@@ -8,6 +8,19 @@ no version numbers yet, so each entry is dated and names its pull request.
 
 ### Added
 
+- **Games follow the arcade's language.** Games that speak several
+  languages open in the arcade's language, even if another one was picked
+  inside the game earlier. The catalog's new `language` field says where a
+  game saves its choice; eighteen games have it.
+- **Text size.** Settings → Look, sound & chat offers Small, Normal, Large,
+  Larger and Largest (85 % to 150 %) for the arcade's menus and texts. The
+  layout adapts to the enlarged interface, so big text on a small screen
+  gets the compact layout.
+
+## 2026-12-20 ([#21](https://github.com/rom/arcadelauncher/pull/21))
+
+### Added
+
 - **Games.** Hnefa!, SuperSudoku, Ordjakt, Kortbordet and BrickBreaker, with
   covers and Swedish catalog texts. Word game and Arcade are new categories.
   The arcade now has forty-five games.

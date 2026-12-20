@@ -8,7 +8,13 @@ import { fmt } from '../util.js';
 import { Chat, Online } from './sidebar.js';
 import { sfx } from '../sfx.js';
 import { toggleBoss } from './boss.js';
-import { t, th } from '../i18n.js';
+import { t, th, lang } from '../i18n.js';
+
+// The game opens in the arcade's language: the bridge reads arcade-lang
+// (and takes it out of the address before the game sees it).
+function withLang(url) {
+  try { const u = new URL(url); u.searchParams.set('arcade-lang', lang()); return u.href; } catch { return url; }
+}
 
 export function Player({ game, onExit }) {
   const frame = useRef();
@@ -28,7 +34,7 @@ export function Player({ game, onExit }) {
     let alive = true;
     api.presence(game.id).catch(() => {});
     api.start(game.id)
-      .then((r) => { if (alive) { setUrl(r.url); setPhase('loading'); } })
+      .then((r) => { if (alive) { setUrl(withLang(r.url)); setPhase('loading'); } })
       .catch((e) => { if (alive) { setError(e.data && e.data.detail ? t(e.data.detail) : e.message); setPhase('error'); } });
     return () => { alive = false; api.presence('').catch(() => {}); };
   }, [game.id]);

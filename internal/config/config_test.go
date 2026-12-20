@@ -146,6 +146,11 @@ func TestValidate(t *testing.T) {
 	if err := validConfig().Validate(); err != nil {
 		t.Fatalf("valid config rejected: %v", err)
 	}
+	withLang := validConfig()
+	withLang.Games[0].Language = &Language{Storage: "game.settings.v1", Field: "settings.language"}
+	if err := withLang.Validate(); err != nil {
+		t.Fatalf("language rejected: %v", err)
+	}
 	cases := map[string]func(c *Config){
 		"duplicate id":        func(c *Config) { c.Games[1].ID = "one" },
 		"bad id":              func(c *Config) { c.Games[0].ID = "../etc" },
@@ -162,6 +167,9 @@ func TestValidate(t *testing.T) {
 		"bad address":         func(c *Config) { c.Address = "example.com" },
 		"no games":            func(c *Config) { c.Games = nil },
 		"bad release date":    func(c *Config) { c.Games[0].Released = "12/11/2026" },
+		"language no storage": func(c *Config) { c.Games[0].Language = &Language{Field: "lang"} },
+		"language bad field":  func(c *Config) { c.Games[0].Language = &Language{Storage: "k", Field: "a..b"} },
+		"language deep field": func(c *Config) { c.Games[0].Language = &Language{Storage: "k", Field: "a.b.c.d.e"} },
 	}
 	for name, mutate := range cases {
 		c := validConfig()

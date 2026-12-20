@@ -177,6 +177,7 @@ function App() {
     configureSfx(s.settings.sound && !s.boss, s.settings.volume);
     document.documentElement.classList.toggle('crt', !!s.settings.crt);
     document.documentElement.classList.toggle('still', !s.settings.motion);
+    applyZoom();
     if (!bg.current) return;
     if (s.view === 'play' || s.boss) bg.current.pause();
     else if (s.settings.motion) bg.current.resume();
@@ -219,8 +220,28 @@ async function boot() {
   } catch (e) {
     toast(t('The arcade server is not reachable: {error}', { error: e.message }), 'error', 60000);
   }
-  if (matchMedia('(max-width: 900px)').matches) set({ sidebar: false });
+  if (narrow()) set({ sidebar: false });
 }
+
+// Layout breakpoints. The interface is enlarged with CSS zoom (the 4K steps
+// in app.css times the player's text size), and media queries only see the
+// window's real width. So the layout follows the effective width instead:
+// html gets class wN while window width / zoom <= N px (rules .wN … in app.css).
+const BREAKPOINTS = [600, 640, 900, 1100, 1250, 1400];
+function applyZoom() {
+  const root = document.documentElement;
+  const text = state.settings.textSize || 1;
+  root.style.setProperty('--text-zoom', String(text));
+  const ui = parseFloat(getComputedStyle(root).getPropertyValue('--ui-zoom')) || 1;
+  const w = window.innerWidth / (ui * text);
+  const was = root.classList.contains('w900');
+  for (const b of BREAKPOINTS) root.classList.toggle('w' + b, w <= b);
+  // the side panel covers the screen once the layout gets narrow: close it then
+  if (!was && w <= 900 && state.sidebar) set({ sidebar: false });
+}
+const narrow = () => document.documentElement.classList.contains('w900');
+applyZoom();
+window.addEventListener('resize', applyZoom);
 
 // the language first, so the first screen is already in it
 loadLang(detectLang(state.settings.lang)).finally(() => {
