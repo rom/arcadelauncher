@@ -283,6 +283,7 @@
         { "keys": "Esc / P", "action": "Pause" }
       ],
       "keys": { "left": "ShiftLeft", "right": "ShiftRight", "down": "Space", "up": "KeyX", "a": "Space", "b": "KeyZ", "start": "Enter", "select": "Escape" },
+      "language": {"storage": "wizard-pinball.settings.v1", "field": "language"},
       "source": { "repo": "https://github.com/rom/Wizard_Pinball", "build": "make build", "install": ["bin/wizard_pinball:wizard_pinball"] },
       "translations": {
         "sv": {
@@ -1402,6 +1403,7 @@
         { "keys": "Esc / P", "action": "Pause" }
       ],
       "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "Escape", "x": "KeyK", "y": "KeyV", "start": "Enter", "select": "Escape" },
+      "language": {"storage": "arrowsnaxes.settings.v1", "field": "lang"},
       "source": { "repo": "https://github.com/rom/ArrowsnAxes", "build": "make build", "install": ["bin/arrowsnaxes:arrowsnaxes"] },
       "translations": {
         "sv": {
@@ -1450,6 +1452,7 @@
         { "keys": "Esc / P", "action": "Pause" }
       ],
       "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "KeyH", "x": "KeyZ", "y": "KeyR", "start": "Enter", "select": "Escape" },
+      "language": {"storage": "mastermahjong.settings.v1", "field": "lang"},
       "source": { "repo": "https://github.com/rom/MasterMahjong", "build": "make build", "install": ["bin/mastermahjong:mastermahjong"] },
       "translations": {
         "sv": {
@@ -1499,6 +1502,7 @@
         { "keys": "Esc", "action": "Pause menu" }
       ],
       "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "KeyD", "x": "KeyP", "y": "KeyV", "start": "Enter", "select": "Escape" },
+      "language": {"storage": "dc.settings.v1", "field": "lang", "create": true},
       "source": { "repo": "https://github.com/rom/DominoesCaliente", "build": "make build", "install": ["bin/dominoes:dominoes"] },
       "translations": {
         "sv": {
@@ -1550,6 +1554,7 @@
         { "keys": "Esc", "action": "Pause" }
       ],
       "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "KeyP", "x": "KeyH", "y": "KeyV", "start": "Enter", "select": "Escape" },
+      "language": {"storage": "gmgo.settings", "field": "lang"},
       "source": { "repo": "https://github.com/rom/GrandmasterGo", "build": "make build", "install": ["bin/grandmastergo:grandmastergo"] },
       "translations": {
         "sv": {
@@ -1601,6 +1606,7 @@
         { "keys": "Esc / P", "action": "Pause" }
       ],
       "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "KeyK", "x": "KeyJ", "y": "KeyE", "start": "Enter", "select": "Escape" },
+      "language": {"storage": "rr.settings", "field": "lang"},
       "source": { "repo": "https://github.com/rom/RaccoonRally", "build": "make build", "install": ["bin/raccoonrally:raccoonrally"] },
       "translations": {
         "sv": {
@@ -1651,6 +1657,7 @@
         { "keys": "P / Esc", "action": "Pause menu" }
       ],
       "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "ShiftLeft", "x": "KeyE", "y": "KeyQ", "start": "KeyP", "select": "Escape" },
+      "language": {"storage": "lasercats.settings.v1", "field": "lang"},
       "source": { "repo": "https://github.com/rom/LaserCats", "build": "make build", "install": ["bin/lasercats:lasercats"] },
       "translations": {
         "sv": {
@@ -1705,6 +1712,7 @@
         { "keys": "Esc", "action": "Pause menu" }
       ],
       "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "KeyU", "x": "KeyX", "y": "KeyV", "start": "Enter", "select": "Escape" },
+      "language": {"storage": "bb.settings.v1", "field": "lang", "create": true},
       "source": { "repo": "https://github.com/rom/BastardBackgammon", "build": "make build", "install": ["bin/backgammon:backgammon"] },
       "translations": {
         "sv": {
@@ -1765,6 +1773,7 @@
         { "keys": "Esc / P", "action": "Pause menu" }
       ],
       "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "Tab", "x": "KeyH", "y": "KeyV", "start": "Enter", "select": "Escape" },
+      "language": {"storage": "yay.settings.v1", "field": "lang", "create": true},
       "source": { "repo": "https://github.com/rom/Yay", "build": "make build", "install": ["bin/yay:yay"] },
       "translations": {
         "sv": {
@@ -1821,6 +1830,7 @@
         { "keys": "Esc", "action": "Pause menu (hold to leave)" }
       ],
       "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "Escape", "x": "KeyH", "y": "KeyV", "start": "Enter", "select": "KeyU" },
+      "language": {"storage": "rr.settings.v1", "field": "lang", "create": true},
       "source": { "repo": "https://github.com/rom/RuthlessReversi", "build": "make build", "install": ["bin/reversi:reversi"] },
       "translations": {
         "sv": {
@@ -1870,6 +1880,7 @@
         { "keys": "Esc", "action": "Pause menu (hold to leave)" }
       ],
       "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "KeyD", "x": "KeyZ", "y": "KeyH", "start": "Enter", "select": "Escape" },
+      "language": {"storage": "ss.settings.v1", "field": "lang", "create": true},
       "source": { "repo": "https://github.com/rom/SuperSolitaire", "build": "make build", "install": ["bin/supersolitaire:supersolitaire"] },
       "translations": {
         "sv": {
@@ -1920,6 +1931,7 @@
         { "keys": "Esc", "action": "Pause menu" }
       ],
       "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "KeyU", "x": "KeyH", "y": "KeyV", "start": "Enter", "select": "Escape" },
+      "language": {"storage": "kk.settings.v1", "field": "lang", "create": true},
       "source": { "repo": "https://github.com/rom/KrazyKalaha", "build": "make build", "install": ["bin/krazykalaha:krazykalaha"] },
       "translations": {
         "sv": {
@@ -1971,6 +1983,7 @@
         { "keys": "Esc", "action": "Pause menu" }
       ],
       "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "KeyU", "x": "KeyH", "y": "KeyV", "start": "Enter", "select": "Escape" },
+      "language": {"storage": "tiktaktok.v1", "field": "settings.language"},
       "source": { "repo": "https://github.com/rom/TikTakTok", "build": "make build", "install": ["bin/tiktaktok:tiktaktok"] },
       "translations": {
         "sv": {
@@ -2092,6 +2105,7 @@
         "start": "Enter",
         "select": "Escape"
       },
+      "language": {"storage": "hnefa.v1", "field": "settings.language"},
       "source": {
         "repo": "https://github.com/rom/Hnefa",
         "build": "make build",
@@ -2252,6 +2266,7 @@
         "start": "Enter",
         "select": "Escape"
       },
+      "language": {"storage": "supersudoku.v1", "field": "settings.language"},
       "source": {
         "repo": "https://github.com/rom/SuperSudoku",
         "build": "make build",
@@ -2350,6 +2365,7 @@
         "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight",
         "a": "Enter", "b": "Backspace", "x": "Space", "y": "F4", "start": "Escape", "select": "F6"
       },
+      "language": {"storage": "ordjakt.v1", "field": "settings.language"},
       "source": {
         "repo": "https://github.com/rom/Ordjakt",
         "build": "make build",
@@ -2454,6 +2470,7 @@
         "start": "Enter",
         "select": "Escape"
       },
+      "language": {"storage": "kortbordet.settings.v1", "field": "lang", "create": true},
       "source": {
         "repo": "https://github.com/rom/Kortbordet",
         "build": "make build",
@@ -2586,6 +2603,7 @@
         "start": "Enter",
         "select": "Escape"
       },
+      "language": {"storage": "brickbreaker.settings.v1", "field": "lang"},
       "source": {
         "repo": "https://github.com/rom/BrickBreaker",
         "build": "make build",

@@ -173,6 +173,15 @@ with their own pause logic pause. Thawing undoes all of it and gives the
 game focus again. The work screens (`js/views/boss.js`) are generated from
 a seed by `js/boss/content.js`, so each activation looks different.
 
+**The arcade's language.** The launcher adds `?arcade-lang=<code>` to the
+game's address. The bridge removes it with `history.replaceState` before
+any game script runs, then makes `navigator.language` and
+`navigator.languages` report that language. If the catalog entry has
+`language` (the game's localStorage key and field for its saved choice),
+it also writes the code into the game's saved settings, or with `create`
+creates them, unless the system asks for reduced motion. Nothing is
+changed when the game is opened outside the arcade.
+
 **Detecting the end of a round.** Every game already POSTs finished rounds
 to its own score API. The bridge wraps `fetch` and `XMLHttpRequest`. When a
 POST to the game's `submitPath` completes, it reports `gameover` with the
@@ -306,7 +315,12 @@ the hero, the rail and the glow. Details:
   4K TVs. Below 900px the sidebar becomes a drawer; low landscape screens get
   a compact layout; from 2200px wide the interface is scaled up with CSS
   `zoom` (up to 2x on 4K), while the background canvas and the games keep
-  their native resolution;
+  their native resolution. The player's text size (85-150 %) multiplies
+  that zoom. Media queries only see the window's real width, so the width
+  breakpoints are classes instead: `app.js` sets `w600` … `w1400` on
+  `<html>` while the window width divided by the zoom is at most that many
+  pixels, and the width rules in `app.css` are written as `.w900 .sidebar`
+  and so on;
 - an optional CRT effect (scanlines and vignette);
 - "reduce motion" support (a still background, no transitions);
 - UI sounds that can be switched off;

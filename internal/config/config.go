@@ -223,10 +223,32 @@ type Game struct {
 	// Keys maps the arcade's virtual buttons (up, down, left, right, a, b,
 	// x, y, start, select) to the KeyboardEvent.code the game expects.
 	Keys map[string]string `json:"keys,omitempty"`
+	// Language tells the bridge where the game saves its language choice,
+	// so a game opens in the arcade's language. Optional; see Language.
+	Language *Language `json:"language,omitempty"`
 
 	// Source is used by scripts/build-games.sh.
 	Source *Source `json:"source,omitempty"`
 }
+
+// Language is where a game keeps the player's language choice: a JSON
+// object in the game's localStorage under Storage, with the language code
+// at Field (a dot path such as "lang" or "settings.language"). When the
+// launcher opens the game, the bridge sets that field to the arcade's
+// language before the game's own scripts run, if the game has saved its
+// settings before. Either way the bridge reports the arcade's language as
+// the browser language (navigator.language), which the games fall back to.
+//
+// Create: when nothing is saved yet, save {field: language} first. For
+// games whose server default language comes before the browser's; only for
+// games that merge partial saved settings over their defaults.
+type Language struct {
+	Storage string `json:"storage"`
+	Field   string `json:"field"`
+	Create  bool   `json:"create,omitempty"`
+}
+
+var langFieldRe = regexp.MustCompile(`^[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z_][A-Za-z0-9_]*){0,3}$`)
 
 // HighScores tells the launcher how to read a game's top list.
 type HighScores struct {
@@ -649,6 +671,14 @@ func (c *Config) Validate() error {
 			}
 			if hs.SubmitPath != "" && !strings.HasPrefix(hs.SubmitPath, "/") {
 				bad("%s: highScores.submitPath must start with /", where)
+			}
+		}
+		if l := g.Language; l != nil {
+			if l.Storage == "" || len(l.Storage) > 100 {
+				bad("%s: language.storage must be the localStorage key (1-100 characters)", where)
+			}
+			if !langFieldRe.MatchString(l.Field) {
+				bad("%s: language.field %q must be a field name or dot path, such as lang or settings.language", where, l.Field)
 			}
 		}
 		for k, v := range g.Keys {

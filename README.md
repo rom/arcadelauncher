@@ -8,9 +8,11 @@ frame and takes over again when you leave the game. Each game runs as its
 own sandboxed process in its own browser origin. And when someone walks
 by, the boss key (F8) pauses the game behind a spreadsheet, a slide deck, a
 report or a code wiki. Players can mark favourites, pick a showcase,
-gallery or table view, sort the games, put them in their own folders, hide the ones they never play, and lock games (and the settings)
-behind a parent PIN, which can be reset from the command line. The menu
-speaks English and Swedish, switched with a flag.
+gallery or table view, sort the games, put them in their own folders, hide
+the ones they never play, choose a larger text size, and lock games (and
+the settings) behind a parent PIN, which can be reset from the command
+line. The menu speaks English and Swedish, switched with a flag, and games
+that speak both open in the arcade's language.
 
 <p align="center">
   <img src="docs/images/arcade-games.webp" alt="The Arcade launcher: game picker, controls, online list and lobby chat" width="900">

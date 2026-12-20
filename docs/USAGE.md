@@ -216,8 +216,12 @@ The arcade speaks English and Swedish (svenska). By default it follows the
 browser's language; the flags at the top right (also on the join screen)
 or **Settings → Language** pick one for this browser. Game descriptions, tags and
 controls are translated where the catalog has a `translations` entry (see
-[Adding or changing a game](#adding-or-changing-a-game)); the games
-themselves keep their own language.
+[Adding or changing a game](#adding-or-changing-a-game)).
+
+Games that speak several languages open in the arcade's language, even
+when you picked another one inside the game earlier. You can still switch
+inside a game; the next time you start it from the arcade, it follows the
+arcade again. Games that only speak English stay in English.
 
 ### Chat
 
@@ -321,6 +325,14 @@ stays still.
 Every theme works on phones (upright or sideways), tablets, desktops and
 large screens. On a 4K TV the interface is scaled up to stay readable from
 the sofa; the backdrop and the games keep their full resolution.
+
+**Text size** (Settings → Look, sound & chat) makes the arcade's menus,
+buttons and texts bigger or smaller: **Small**, **Normal**, **Large**,
+**Larger** and **Largest** (85 % to 150 %). It is kept per browser, so a TV
+across the room can use Largest while a laptop stays on Normal. The layout
+adapts as if the screen were smaller: on a laptop, Largest moves the
+selected game above the game list and, if needed, tucks the players and
+chat into the 👥 button. The games keep their own text sizes.
 
 ### Boss mode
 
@@ -464,6 +476,7 @@ Each entry of `games` describes one game:
   },
   "keys": { "up": "ArrowUp", "a": "Space", "start": "Enter", "select": "Escape" },
   "nativeGamepad": false,
+  "language": { "storage": "tetrox.settings.v1", "field": "lang" },  // optional, see below
   "controls": [{ "keys": "← →", "action": "Move" }],
   "translations": {                     // optional, per language code
     "sv": { "tagline": "...", "description": "...", "genre": "Pussel", "players": "1",
@@ -480,6 +493,22 @@ install directory) and `{id}`.
 `translations` holds the visible game texts per language (two lowercase
 letters). Every field is optional and falls back to the English one; `tags`
 and `controls`, when given, must have as many entries as the English lists.
+
+`language` lets a game that speaks several languages open in the arcade's
+language. The launcher opens every game with `?arcade-lang=<code>`; before
+the game's own scripts run, the bridge takes that parameter out of the
+address again and reports the language as the browser's
+(`navigator.language`). Most games fall back to the browser language, but
+a choice the player saved inside the game comes first. So `language` says
+where the game saves it: the localStorage key (`storage`) of a JSON object
+and the field in it (`field`, a dot path such as `lang` or
+`settings.language`). The bridge sets that field when the game has saved
+settings. With `"create": true` it also creates them with only the
+language when nothing is saved yet. That is for games whose server default
+language comes before the browser's, and only for games that merge
+partial saved settings over their defaults. It never creates them when the
+system asks for reduced motion: some games switch animations off for new
+players then, which saved settings would hide.
 
 A game that runs elsewhere can be listed with `"mode": "external"` and
 `"upstream": "host:port"`. The launcher then only proxies to it and checks

@@ -48,7 +48,11 @@ const DEFAULTS = {
   layout: 'showcase', // how the game list is shown: showcase | big | small | table
   lang: '', // '' = the browser's language when supported, else English
   chat: true, // show the lobby chat (and the chat button in games)
+  textSize: 1, // scale of the launcher's text and controls, one of TEXT_SIZES
 };
+
+// Text sizes offered in Settings: the factor and its label.
+export const TEXT_SIZES = [[0.85, N_('Small')], [1, N_('Normal')], [1.15, N_('Large')], [1.3, N_('Larger')], [1.5, N_('Largest')]];
 
 const strings = (a) => (Array.isArray(a) ? a.filter((x) => typeof x === 'string') : []);
 
@@ -73,7 +77,8 @@ export function loadSettings() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || '{}');
     const layout = ['showcase', 'big', 'small', 'table'].includes(s.layout) ? s.layout : DEFAULTS.layout;
-    return { ...DEFAULTS, ...s, layout, remap: { ...(s.remap || {}) }, library: cleanLibrary(s.library) };
+    const textSize = TEXT_SIZES.some(([f]) => f === s.textSize) ? s.textSize : DEFAULTS.textSize;
+    return { ...DEFAULTS, ...s, layout, textSize, remap: { ...(s.remap || {}) }, library: cleanLibrary(s.library) };
   } catch {
     return { ...DEFAULTS };
   }

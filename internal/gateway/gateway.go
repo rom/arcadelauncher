@@ -11,7 +11,8 @@
 //     X-Frame-Options and rewrites the CSP frame-ancestors directive,
 //   - injects the bridge script (/__arcade/bridge.js) into HTML pages. The
 //     bridge connects the game with the launcher: exit hot keys, game-over
-//     notification, shared input mapping and gamepad support.
+//     notification, shared input mapping, gamepad support and the arcade's
+//     language.
 package gateway
 
 import (
@@ -259,13 +260,15 @@ type BridgeConfig struct {
 	SubmitPath    string            `json:"submitPath,omitempty"`
 	NativeGamepad bool              `json:"nativeGamepad"`
 	Keys          map[string]string `json:"keys"`
+	// Language: where the game saves its language choice (may be nil).
+	Language *config.Language `json:"language,omitempty"`
 }
 
 func (h *Handler) serveBridge(w http.ResponseWriter, r *http.Request) {
 	g := h.game.Config()
 	bc := BridgeConfig{
 		Launcher: h.cfg.LauncherOrigin(r.Host), Game: g.ID, Title: g.Title,
-		NativeGamepad: g.NativeGamepad, Keys: g.Keys,
+		NativeGamepad: g.NativeGamepad, Keys: g.Keys, Language: g.Language,
 	}
 	if g.HighScores != nil {
 		bc.SubmitPath = g.HighScores.SubmitPath
