@@ -1,6 +1,6 @@
 # Arcade: usage
 
-The Arcade puts thirty-four browser games in one cabinet. You get one menu, one
+The Arcade puts thirty-nine browser games in one cabinet. You get one menu, one
 player name, one chat, one hall of fame and one set of controls for all of
 them. The launcher is a single Go binary. It starts every game server,
 keeps it running, shows it in a frame and takes over again when you leave
@@ -49,6 +49,11 @@ See also [DESIGN.md](DESIGN.md) (how it works) and
 | Grandmaster Go | Strategy | [rom/GrandmasterGo](https://github.com/rom/GrandmasterGo) |
 | Raccoon Rally | Platformer | [rom/RaccoonRally](https://github.com/rom/RaccoonRally) |
 | Laser Cats | Action / party | [rom/LaserCats](https://github.com/rom/LaserCats) |
+| Bastard Backgammon | Board game | [rom/BastardBackgammon](https://github.com/rom/BastardBackgammon) |
+| YaY – Yet another Yatzi | Dice game | [rom/Yay](https://github.com/rom/Yay) |
+| Ruthless Reversi | Board game | [rom/RuthlessReversi](https://github.com/rom/RuthlessReversi) |
+| Super Solitaire | Cards | [rom/SuperSolitaire](https://github.com/rom/SuperSolitaire) |
+| Krazy Kalaha | Board game | [rom/KrazyKalaha](https://github.com/rom/KrazyKalaha) |
 
 ---
 
@@ -76,7 +81,7 @@ make run
 ```
 
 - `make build` builds `bin/arcade`.
-- `make games` clones and builds the thirty-four games into `./games`.
+- `make games` clones and builds the thirty-nine games into `./games`.
 - `make run` starts the launcher on <http://127.0.0.1:8080>. Use
   `make run PORT=9000` for another port; the games then use 9001–9010.
 
@@ -100,7 +105,7 @@ those games. Run `scripts/build-games.sh -h` for all options.
 
 | Area | What it does |
 |------|--------------|
-| **Games** | The big hero shows the selected game: description, controls, the arcade record and its state (ready, starting, crashed, unavailable). The rail at the bottom lists the games of the open folder, in the chosen order. |
+| **Games** | The big hero shows the selected game: description, controls, the arcade record and its state (ready, starting, crashed, unavailable). The rail at the bottom lists the games of the open folder, in the chosen order. The other game list views (see below) show the games as a gallery or a table instead. |
 | **Hall of Fame** | Best scores of every game and the arcade champions. A gold medal is worth 3 points, silver 2 and bronze 1. |
 | **Settings** | Player name, language, the shared key mapping, gamepad, leaving games, boss mode, child lock, game library, theme, look, sound and chat. |
 | **Online** | Who is in the arcade and what they are playing. |
@@ -110,17 +115,25 @@ Keyboard and gamepad work everywhere in the menu:
 
 | Input | Action |
 |-------|--------|
-| ← → (D-pad, stick) | choose a game |
+| ← → (D-pad, stick) | choose a game (↑ ↓ also move a row in the galleries and the table) |
 | Enter (A) | play the selected game |
 | F (X) | next folder |
 | R (Y) | next sort order |
+| V (Select) | next game list view |
 | Q / E (LB / RB) | switch tab |
 | Esc (B) | back |
 
 ### Folders, sorting and hiding games
 
-Above the rail sits the folder bar: **All games**, your own folders and,
-once you have hidden a game, **Hidden**. Each shows how many games it holds.
+Above the rail sits the folder bar: **All games**, **⭐ Favourites** (once
+you have one), your own folders and, once you have hidden a game,
+**Hidden**. Each shows how many games it holds.
+
+- **Favourites**: **☆ Favourite** next to the Play button (or the star in
+  the table view, or dragging a card onto **⭐ Favourites**) marks a game;
+  favourites get a ★ on their card. With **Favourites first** (on by
+  default, in **Settings → Game library**) they come before the other games
+  in every sort order, under a ★ Favourites label.
 
 - **New folder**: **＋ Folder**, type a name (up to 24 characters), Enter.
 - **Put a game in a folder or take it out**: **📁 Folders** next to the
@@ -140,8 +153,22 @@ once you have hidden a game, **Hidden**. Each shows how many games it holds.
   **Oldest first** by release date (shown on the game while sorting by
   date).
 
-**Settings → Game library** lists your folders (rename, delete) and the
-hidden games (show again). Folders, hidden games and the sort order are kept
+### Game list views
+
+The buttons left of the sort menu (also **V** or the pad's **Select**, and
+**Settings → Game library → Game list view**) switch how the games are
+shown:
+
+| View | What it shows |
+|------|---------------|
+| **Showcase** (default) | the big hero with the selected game and a rail of covers |
+| **Big gallery** | large covers in a grid, the selected game in a bar on top |
+| **Small gallery** | small covers in a grid, many games at once |
+| **Table** | one row per game: small cover, name, category, players, record, release date and favourite star |
+
+**Settings → Game library** lists your favourites (remove), your folders
+(rename, delete) and the hidden games (show again). Favourites, folders,
+hidden games, the sort order and the view are kept
 in this browser, like the other settings, so each device can be arranged
 differently.
 
@@ -180,8 +207,8 @@ gets past it. To keep a game away from everyone, remove it from the catalog
 ### Language
 
 The arcade speaks English and Swedish (svenska). By default it follows the
-browser's language; **Settings → Language** (or the language buttons on the
-join screen) picks one for this browser. Game descriptions, tags and
+browser's language; the flags at the top right (also on the join screen)
+or **Settings → Language** pick one for this browser. Game descriptions, tags and
 controls are translated where the catalog has a `translations` entry (see
 [Adding or changing a game](#adding-or-changing-a-game)); the games
 themselves keep their own language.

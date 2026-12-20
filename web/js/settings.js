@@ -44,7 +44,8 @@ const DEFAULTS = {
   bossKey: 'F8', // boss mode on/off; '' = off
   bossView: 'random', // random | excel | powerpoint | word | browser
   // the player's own arrangement of the catalog (see library.js)
-  library: { folders: [], hidden: [], sort: 'arcade', folder: 'all' },
+  library: { folders: [], favs: [], favFirst: true, hidden: [], sort: 'arcade', folder: 'all' },
+  layout: 'showcase', // how the game list is shown: showcase | big | small | table
   lang: '', // '' = the browser's language when supported, else English
   chat: true, // show the lobby chat (and the chat button in games)
 };
@@ -57,18 +58,22 @@ function cleanLibrary(l) {
     .filter((f) => f && typeof f.id === 'string' && typeof f.name === 'string')
     .map((f) => ({ id: f.id, name: f.name.slice(0, 24), games: strings(f.games) }));
   const folder = typeof l.folder === 'string' ? l.folder : 'all';
+  const favs = strings(l.favs);
   return {
     folders,
+    favs,
+    favFirst: l.favFirst !== false, // on unless switched off
     hidden: strings(l.hidden),
     sort: typeof l.sort === 'string' ? l.sort : 'arcade',
-    folder: folder === 'all' || folder === 'hidden' || folders.some((f) => f.id === folder) ? folder : 'all',
+    folder: folder === 'all' || folder === 'hidden' || (folder === 'favs' && favs.length > 0) || folders.some((f) => f.id === folder) ? folder : 'all',
   };
 }
 
 export function loadSettings() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) || '{}');
-    return { ...DEFAULTS, ...s, remap: { ...(s.remap || {}) }, library: cleanLibrary(s.library) };
+    const layout = ['showcase', 'big', 'small', 'table'].includes(s.layout) ? s.layout : DEFAULTS.layout;
+    return { ...DEFAULTS, ...s, layout, remap: { ...(s.remap || {}) }, library: cleanLibrary(s.library) };
   } catch {
     return { ...DEFAULTS };
   }

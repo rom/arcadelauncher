@@ -1,5 +1,5 @@
-// The player's game library: user-named folders, hidden games and the sort
-// order. Everything lives in the browser's settings (localStorage), so each
+// The player's game library: user-named folders, favourites, hidden games
+// and the sort order. Everything lives in the browser's settings (localStorage), so each
 // browser keeps its own arrangement of the arcade's catalog.
 import { state, set } from './store.js';
 import { saveSettings } from './settings.js';
@@ -14,8 +14,17 @@ export const SORTS = [
   ['oldest', N_('Oldest first')],
 ];
 
+// How the game list is shown (settings.layout).
+export const LAYOUTS = [
+  ['showcase', N_('Showcase'), '▭'],
+  ['big', N_('Big gallery'), '▦'],
+  ['small', N_('Small gallery'), '▩'],
+  ['table', N_('Table'), '☰'],
+];
+
 export const ALL = 'all';
 export const HIDDEN = 'hidden';
+export const FAVS = 'favs';
 export const FOLDER_NAME_MAX = 24;
 
 // patchSettings saves a change to the settings and publishes it.
@@ -50,20 +59,30 @@ function sorted(list, sort) {
 
 let memo = { games: null, lib: null, lang: '', list: [] };
 
+// favFirstApplies tells whether favourites lead the list being shown: the
+// setting is on and the view mixes favourites with other games.
+export function favFirstApplies(lib = library()) {
+  return lib.favFirst && lib.folder !== HIDDEN && lib.folder !== FAVS && lib.favs.length > 0;
+}
+
 // visibleGames is the list the lobby shows: the current folder's games,
-// without hidden ones (or only hidden ones in the Hidden view), sorted.
+// without hidden ones (or only hidden ones in the Hidden view), sorted, with
+// favourites first when the player wants that.
 export function visibleGames(s = state) {
   const lib = s.settings.library;
   if (memo.games === s.games && memo.lib === lib && memo.lang === lang()) return memo.list;
   const hidden = new Set(lib.hidden);
+  const favs = new Set(lib.favs);
   let list;
   if (lib.folder === HIDDEN) list = s.games.filter((g) => hidden.has(g.id));
+  else if (lib.folder === FAVS) list = s.games.filter((g) => favs.has(g.id) && !hidden.has(g.id));
   else {
     const f = lib.folders.find((x) => x.id === lib.folder);
     const inFolder = f ? new Set(f.games) : null;
     list = s.games.filter((g) => !hidden.has(g.id) && (!inFolder || inFolder.has(g.id)));
   }
   list = sorted(list, lib.sort);
+  if (favFirstApplies(lib)) list = [...list.filter((g) => favs.has(g.id)), ...list.filter((g) => !favs.has(g.id))];
   memo = { games: s.games, lib, lang: lang(), list };
   return list;
 }
@@ -83,7 +102,10 @@ export function moveSelection(step) {
   const list = visibleGames();
   if (!list.length) return false;
   const cur = Math.max(0, list.findIndex((g) => g.id === state.selectedId));
-  set({ selectedId: list[(cur + step + list.length) % list.length].id });
+  // single steps wrap around; row steps (galleries) stop at the ends
+  const next = Math.abs(step) > 1 ? Math.min(list.length - 1, Math.max(0, cur + step)) : (cur + step + list.length) % list.length;
+  if (next === cur) return false;
+  set({ selectedId: list[next].id });
   return true;
 }
 
@@ -150,7 +172,9 @@ export function foldersOf(gameId) {
 export function views() {
   const l = library();
   // the names of All games and Hidden are translated where they are shown
-  const out = [{ id: ALL, name: N_('All games') }, ...l.folders.map((f) => ({ id: f.id, name: f.name }))];
+  const out = [{ id: ALL, name: N_('All games') }];
+  if (l.favs.length) out.push({ id: FAVS, name: N_('Favourites') });
+  out.push(...l.folders.map((f) => ({ id: f.id, name: f.name })));
   if (l.hidden.length) out.push({ id: HIDDEN, name: N_('Hidden') });
   return out;
 }
@@ -176,6 +200,35 @@ export function cycleSort() {
   setSort(SORTS[(i + 1) % SORTS.length][0]);
 }
 
+// --- favourites ----------------------------------------------------------------
+
+export function isFav(gameId) {
+  return library().favs.includes(gameId);
+}
+
+export function setFav(gameId, on) {
+  patchLibrary((l) => {
+    const favs = l.favs.filter((x) => x !== gameId);
+    if (on) favs.push(gameId);
+    // leaving the Favourites view once it is empty
+    const folder = l.folder === FAVS && favs.length === 0 ? ALL : l.folder;
+    return { ...l, favs, folder };
+  });
+}
+
+export function setFavFirst(on) {
+  patchLibrary((l) => ({ ...l, favFirst: !!on }));
+}
+
+export function setLayout(layout) {
+  if (LAYOUTS.some(([k]) => k === layout)) patchSettings({ layout });
+}
+
+export function cycleLayout() {
+  const i = LAYOUTS.findIndex(([k]) => k === state.settings.layout);
+  setLayout(LAYOUTS[(i + 1) % LAYOUTS.length][0]);
+}
+
 // --- hidden games --------------------------------------------------------------
 
 export function isHidden(gameId) {
@@ -198,6 +251,7 @@ export function countIn(id) {
   const ids = new Set(state.games.map((g) => g.id));
   const hidden = new Set(l.hidden);
   if (id === HIDDEN) return l.hidden.filter((x) => ids.has(x)).length;
+  if (id === FAVS) return l.favs.filter((x) => ids.has(x) && !hidden.has(x)).length;
   if (id === ALL) return state.games.filter((g) => !hidden.has(g.id)).length;
   const f = folderById(id);
   return f ? f.games.filter((x) => ids.has(x) && !hidden.has(x)).length : 0;

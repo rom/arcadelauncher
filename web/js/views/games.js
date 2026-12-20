@@ -3,8 +3,8 @@ import { state, set, toast } from '../store.js';
 import { fmt, prettyDetail } from '../util.js';
 import { sfx } from '../sfx.js';
 import {
-  ALL, HIDDEN, SORTS, FOLDER_NAME_MAX, visibleGames, selectedGame, views, openView, setSort, countIn, folderById,
-  addFolder, renameFolder, deleteFolder, inFolder, setInFolder, isHidden, setHidden, foldersOf,
+  ALL, HIDDEN, FAVS, SORTS, LAYOUTS, FOLDER_NAME_MAX, visibleGames, selectedGame, views, openView, setSort, setLayout, countIn, folderById,
+  addFolder, renameFolder, deleteFolder, inFolder, setInFolder, isHidden, setHidden, foldersOf, isFav, setFav, favFirstApplies,
 } from '../library.js';
 import { lockOn, isLocked, ownPin, unlockSettings, change } from '../childlock.js';
 import { t, th, N_, locale, gameText } from '../i18n.js';
@@ -42,8 +42,11 @@ function FolderName({ value, onDone }) {
 }
 
 // LibBar: folders (drop targets for cards), the sort order and folder tools.
+const FOLDER_ICON = { [ALL]: '🕹️', [FAVS]: '⭐', [HIDDEN]: '🙈' };
+
 function LibBar() {
   const lib = state.settings.library;
+  const layout = state.settings.layout;
   const [editing, setEditing] = useState(null); // 'new' | folder id
   const [confirm, setConfirm] = useState(false);
   const [over, setOver] = useState(null);
@@ -57,9 +60,11 @@ function LibBar() {
     if (!gid) return;
     sfx.select();
     if (id === HIDDEN) { setHidden(gid, true); toast(t('Hidden from the game list.')); return; }
+    if (id === FAVS) { if (!isFav(gid)) { setFav(gid, true); toast(t('Added to your favourites.')); } return; }
     if (id === ALL) {
-      // out of the folder being shown (or out of hiding)
+      // out of the folder being shown (or out of hiding, or out of the favourites)
       if (lib.folder === HIDDEN) setHidden(gid, false);
+      else if (lib.folder === FAVS) setFav(gid, false);
       else if (cur) setInFolder(cur.id, gid, false);
       return;
     }
@@ -76,10 +81,10 @@ function LibBar() {
       <div class="folders" role="tablist" aria-label=${t('Folders')}>
         ${views().map((v) => editing === v.id ? html`<${FolderName} value=${v.name} onDone=${(name) => { setEditing(null); if (name != null) renameFolder(v.id, name); }} />` : html`
           <button role="tab" aria-selected=${lib.folder === v.id} ...${dropProps(v.id)}
-            class=${'folder' + (lib.folder === v.id ? ' on' : '') + (over === v.id ? ' over' : '') + (v.id === HIDDEN ? ' hid' : v.id === ALL ? '' : ' user')}
+            class=${'folder' + (lib.folder === v.id ? ' on' : '') + (over === v.id ? ' over' : '') + (v.id === HIDDEN ? ' hid' : v.id === FAVS ? ' fav' : v.id === ALL ? '' : ' user')}
             onClick=${() => { sfx.move(); openView(v.id); }}
-            onDblClick=${() => { if (v.id !== ALL && v.id !== HIDDEN) setEditing(v.id); }}>
-            ${v.id === ALL ? '🕹️' : v.id === HIDDEN ? '🙈' : '📁'} ${v.id === ALL || v.id === HIDDEN ? t(v.name) : v.name} <b>${countIn(v.id)}</b>
+            onDblClick=${() => { if (!FOLDER_ICON[v.id]) setEditing(v.id); }}>
+            ${FOLDER_ICON[v.id] || '📁'} ${FOLDER_ICON[v.id] ? t(v.name) : v.name} <b>${countIn(v.id)}</b>
           </button>`)}
         ${editing === 'new'
           ? html`<${FolderName} onDone=${(name) => { setEditing(null); const id = name && addFolder(name); if (id) { sfx.select(); openView(id); } }} />`
@@ -91,6 +96,11 @@ function LibBar() {
           ${confirm
             ? html`<button class="btn small danger" onClick=${() => { deleteFolder(cur.id); toast(t('Folder deleted. Its games are still in All games.')); }}>${t('Delete “{folder}”?', { folder: cur.name })}</button>`
             : html`<button class="btn small ghost" onClick=${() => setConfirm(true)}>🗑 ${t('Delete')}</button>`}`}
+        <div class="layouts" role="radiogroup" aria-label=${t('Game list view')}>
+          ${LAYOUTS.map(([k, label, icon]) => html`
+            <button role="radio" aria-checked=${layout === k} class=${'lay' + (layout === k ? ' on' : '')} title=${t(label)} aria-label=${t(label)}
+              onClick=${() => { sfx.move(); setLayout(k); }}><span aria-hidden="true">${icon}</span></button>`)}
+        </div>
         <label class="sort">
           <span>${t('Sort')}</span>
           <select value=${lib.sort} onChange=${(e) => { sfx.move(); setSort(e.target.value); }} aria-label=${t('Sort games')}>
@@ -144,8 +154,13 @@ function HeroTools({ g }) {
     if (!(await change('lockGame', { game: g.id, on }))) return;
     toast(on ? t('🔒 {game} now asks for the PIN.', { game: g.title }) : t('🔓 {game} is unlocked.', { game: g.title }));
   }
+  const fav = isFav(g.id);
   return html`
     <div class="hero-tools">
+      <button class=${'btn small ghost tool-fav' + (fav ? ' on' : '')} aria-pressed=${fav}
+        onClick=${() => { sfx.select(); setFav(g.id, !fav); toast(fav ? t('{game} is no longer a favourite.', { game: g.title }) : t('⭐ {game} is a favourite.', { game: g.title })); }}>
+        ${fav ? '★' : '☆'} ${t('Favourite')}
+      </button>
       <div class="fwrap">
         <button class="btn small ghost tool-folders" aria-expanded=${menu} onClick=${() => setMenu(!menu)}>📁 ${t('Folders')}${n ? html` <b>${n}</b>` : ''}</button>
         ${menu && html`<${FolderMenu} g=${g} onClose=${() => setMenu(false)} />`}
@@ -157,114 +172,230 @@ function HeroTools({ g }) {
     </div>`;
 }
 
+// groups splits the list into labelled sections: the favourites first (when
+// they lead the list), then the genres when sorting by category.
+function groups(games, lib) {
+  const favFirst = favFirstApplies(lib);
+  const favs = new Set(lib.favs);
+  const out = [];
+  let label = null;
+  for (const g of games) {
+    let l = null;
+    if (favFirst && favs.has(g.id)) l = '★ ' + t('Favourites');
+    else if (lib.sort === 'category') l = gameText(g).genre;
+    else if (favFirst) l = t('Other games');
+    if (l !== label) { out.push({ sep: l }); label = l; }
+    out.push({ game: g });
+  }
+  // a single "Other games" heading with nothing above it says nothing
+  return out.length && out[0].sep === t('Other games') ? out.slice(1) : out;
+}
+
+function Chips({ g, tx, max }) {
+  const byDate = ['newest', 'oldest'].includes(state.settings.library.sort);
+  return html`
+    <div class="chips">
+      <span class="chip">${tx.genre}</span>
+      <span class="chip">${g.players === '1' ? t('1 player') : t('{players} players', { players: tx.players })}</span>
+      ${byDate && g.released && html`<span class="chip ghost">📅 ${prettyDate(g.released)}</span>`}
+      ${tx.tags.slice(0, byDate ? max - 1 : max).map((x) => html`<span class="chip ghost">${x}</span>`)}
+    </div>`;
+}
+
+function PlayRow({ g, onPlay }) {
+  const players = state.online.filter((p) => p.game === g.id);
+  return html`
+    <div class="hero-row">
+      <button class="btn play" onClick=${() => onPlay(g)} disabled=${g.state === 'failed'}>
+        ${isLocked(g.id) ? html`<span aria-hidden="true">🔒</span>` : html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" /></svg>`} ${t('Play')}
+      </button>
+      <div class=${'status ' + g.state}><i></i>${STATE_LABEL[g.state] ? t(STATE_LABEL[g.state]) : g.state}</div>
+      ${players.length > 0 && html`<div class="playing-now">${t('{n} playing now', { n: players.length })}</div>`}
+      <${HeroTools} g=${g} />
+    </div>`;
+}
+
+// Hero: the selected game in full (the showcase view).
+function Hero({ g, onPlay }) {
+  const tx = gameText(g);
+  return html`
+    <div class="hero" key=${g.id}>
+      <div class="hero-media">
+        <${Cover} game=${g} big />
+        <div class="hero-shade"></div>
+        ${isLocked(g.id) && html`<div class="hero-lock" title=${t('Locked: asks for a PIN')}>🔒</div>`}
+      </div>
+      <div class="hero-info">
+        <${Chips} g=${g} tx=${tx} max=${3} />
+        <h1 class="hero-title">${g.title}</h1>
+        <p class="tagline">${tx.tagline}</p>
+        <p class="desc">${tx.description}</p>
+        <${PlayRow} g=${g} onPlay=${onPlay} />
+        <div class="hero-grid">
+          <div class="panel">
+            <h3>${t('Controls')}</h3>
+            <dl class="controls">
+              ${tx.controls.map((c) => html`<dt><kbd>${c.keys}</kbd></dt><dd>${c.action}</dd>`)}
+            </dl>
+            <p class="small">🎮 ${g.nativeGamepad ? t('Native gamepad support') : t('Gamepad via the arcade')}</p>
+          </div>
+          <div class="panel record">
+            <h3>${t('Arcade record')}</h3>
+            ${g.best ? html`
+              <div class="rec-score">${fmt(g.best.score)}</div>
+              <div class="rec-name">${g.best.name}</div>
+              <div class="small">${prettyDetail(g.best.detail)}</div>`
+            : html`<p class="small">${g.hasScores ? t('No scores yet. Be the first!') : t('This game keeps no high scores.')}</p>`}
+            <button class="link" onClick=${() => set({ view: 'fame', fameGame: g.id })}>${t('Hall of fame →')}</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+// SelBar: the selected game in short, above a gallery or the table.
+function SelBar({ g, onPlay }) {
+  const tx = gameText(g);
+  return html`
+    <div class="selbar" key="selbar">
+      <div class="selbar-media"><${Cover} game=${g} />${isLocked(g.id) && html`<span class="card-lock">🔒</span>`}</div>
+      <div class="selbar-info">
+        <${Chips} g=${g} tx=${tx} max=${2} />
+        <h1 class="sel-title">${g.title}</h1>
+        <p class="sel-tagline">${tx.tagline}</p>
+        <${PlayRow} g=${g} onPlay=${onPlay} />
+      </div>
+    </div>`;
+}
+
+function Empty() {
+  const lib = state.settings.library;
+  return html`
+    <div class="hero-empty panel">
+      <h2>${lib.folder === HIDDEN ? t('Nothing hidden') : t('This folder is empty')}</h2>
+      <p class="small">${th('Add games with {folders} on a game in {all}, or drag a game\'s card onto this folder.', {
+        folders: html`<b>📁 ${t('Folders')}</b>`, all: html`<button class="linkish" onClick=${() => openView(ALL)}>${t('All games')}</button>` })}</p>
+    </div>`;
+}
+
+// gridColumns is how many cards one row of the gallery holds (for ↑ ↓).
+export function gridColumns() {
+  const cards = document.querySelectorAll('.glist .card');
+  if (cards.length < 2) return 1;
+  const top = cards[0].offsetTop;
+  let n = 0;
+  for (const c of cards) { if (c.offsetTop !== top) break; n++; }
+  return Math.max(1, n);
+}
+
 export function Games({ onPlay }) {
   const s = state;
   const games = visibleGames(s);
   const g = selectedGame(s);
   const lib = s.settings.library;
-  const rail = useRef();
+  const layout = s.settings.layout || 'showcase';
+  const list = useRef();
   const shown = useRef(false);
   const hovered = useRef(false);
+  useEffect(() => { shown.current = false; }, [layout]);
   useEffect(() => {
-    const r = rail.current, el = r && r.querySelector('.card.sel');
+    const r = list.current, el = r && r.querySelector('.sel');
     if (!el) return;
-    // a card picked with the mouse is already in view; scrolling would slide
-    // other cards under the pointer and select them in turn
+    // a game picked with the mouse is already in view; scrolling would slide
+    // other games under the pointer and select them in turn
     if (hovered.current) { hovered.current = false; return; }
-    if (!shown.current) {
+    const first = !shown.current;
+    shown.current = true;
+    if (layout === 'showcase') {
       // first display: only scroll the rail sideways, so small screens
       // open at the top of the page and not at the rail
-      shown.current = true;
-      r.scrollLeft = el.offsetLeft - (r.clientWidth - el.offsetWidth) / 2;
+      if (first) { r.scrollLeft = el.offsetLeft - (r.clientWidth - el.offsetWidth) / 2; return; }
+      el.scrollIntoView({ behavior: s.settings.motion ? 'smooth' : 'auto', inline: 'center', block: 'nearest' });
       return;
     }
-    el.scrollIntoView({ behavior: s.settings.motion ? 'smooth' : 'auto', inline: 'center', block: 'nearest' });
-  }, [g && g.id, lib.folder, lib.sort]);
+    // galleries and the table scroll the page; the bar on top stays put
+    if (first && el === r.querySelector('.card, .trow')) return;
+    el.scrollIntoView({ behavior: s.settings.motion && !first ? 'smooth' : 'auto', block: 'nearest' });
+  }, [g && g.id, lib.folder, lib.sort, layout]);
   if (!s.games.length) return html`<div class="empty">${t('No games configured.')}</div>`;
-  const tx = g ? gameText(g) : null;
-  const players = g ? s.online.filter((p) => p.game === g.id) : [];
   const sel = (x) => { if (x.id !== s.selectedId) set({ selectedId: x.id }); };
-  const byDate = lib.sort === 'newest' || lib.sort === 'oldest';
-  let lastGenre = null;
+  const hover = (x) => { if (x.id !== s.selectedId) { hovered.current = true; sel(x); } };
+  const pick = (x, on) => { if (on) onPlay(x); else { sfx.move(); sel(x); } };
+  const drag = (x) => (e) => { e.dataTransfer.setData(DRAG, x.id); e.dataTransfer.effectAllowed = 'move'; sel(x); };
+  const items = groups(games, lib);
 
+  const card = (x) => {
+    const on = !!g && x.id === g.id;
+    return html`
+      <button key=${x.id} class=${'card' + (on ? ' sel' : '')} style=${{ '--accent': x.color }}
+        role="option" aria-selected=${on} draggable="true" title=${layout === 'small' ? x.title : undefined}
+        onDragStart=${drag(x)} onClick=${() => pick(x, on)} onMouseEnter=${() => hover(x)}>
+        <${Cover} game=${x} />
+        <span class="card-title">${x.title}</span>
+        <span class=${'dot ' + x.state}></span>
+        ${isFav(x.id) && html`<span class="card-fav" title=${t('Favourite')}>★</span>`}
+        ${x.playing > 0 && html`<span class="badge">${x.playing}</span>`}
+        ${isLocked(x.id) && html`<span class="card-lock" title=${t('Locked')}>🔒</span>`}
+      </button>`;
+  };
+
+  const row = (x) => {
+    const on = !!g && x.id === g.id;
+    const tx = gameText(x);
+    const fav = isFav(x.id);
+    return html`
+      <button key=${x.id} class=${'trow' + (on ? ' sel' : '')} style=${{ '--accent': x.color }}
+        role="option" aria-selected=${on} draggable="true"
+        onDragStart=${drag(x)} onClick=${() => pick(x, on)} onMouseEnter=${() => hover(x)}>
+        <span class="tthumb"><${Cover} game=${x} /></span>
+        <span class="tname"><b>${x.title}</b><small>${tx.tagline}</small></span>
+        <span class="tgenre">${tx.genre}</span>
+        <span class="tplayers">${x.players === '1' ? t('1 player') : t('{players} players', { players: tx.players })}</span>
+        <span class="tdate">${prettyDate(x.released)}</span>
+        <span class="trec">${x.best ? fmt(x.best.score) : '–'}</span>
+        <span class="tstate"><span class=${'dot ' + x.state}></span>${isLocked(x.id) ? ' 🔒' : ''}${x.playing > 0 ? html` <b class="badge">${x.playing}</b>` : ''}</span>
+        <span class=${'tfav' + (fav ? ' on' : '')} aria-hidden="true" title=${fav ? t('Favourite') : ''}
+          onClick=${(e) => { e.stopPropagation(); sfx.select(); setFav(x.id, !fav); }}>${fav ? '★' : '☆'}</span>
+      </button>`;
+  };
+
+  if (layout === 'showcase') {
+    return html`
+      <section class="games" style=${{ '--accent': g ? g.color : undefined }}>
+        ${g ? html`<${Hero} g=${g} onPlay=${onPlay} />` : html`<${Empty} />`}
+        <div class="shelf">
+          <${LibBar} />
+          <div class="rail" ref=${list} role="listbox" aria-label=${t('Games')}>
+            ${items.map((it) => it.sep != null ? html`<span class="rail-sep" key=${'sep-' + it.sep}>${it.sep}</span>` : card(it.game))}
+          </div>
+        </div>
+        <${NavHint} />
+      </section>`;
+  }
   return html`
-    <section class="games" style=${{ '--accent': g ? g.color : undefined }}>
-      ${g ? html`
-      <div class="hero" key=${g.id}>
-        <div class="hero-media">
-          <${Cover} game=${g} big />
-          <div class="hero-shade"></div>
-          ${isLocked(g.id) && html`<div class="hero-lock" title=${t('Locked: asks for a PIN')}>🔒</div>`}
-        </div>
-        <div class="hero-info">
-          <div class="chips">
-            <span class="chip">${tx.genre}</span>
-            <span class="chip">${g.players === '1' ? t('1 player') : t('{players} players', { players: tx.players })}</span>
-            ${byDate && g.released && html`<span class="chip ghost">📅 ${prettyDate(g.released)}</span>`}
-            ${tx.tags.slice(0, byDate ? 2 : 3).map((x) => html`<span class="chip ghost">${x}</span>`)}
-          </div>
-          <h1 class="hero-title">${g.title}</h1>
-          <p class="tagline">${tx.tagline}</p>
-          <p class="desc">${tx.description}</p>
-          <div class="hero-row">
-            <button class="btn play" onClick=${() => onPlay(g)} disabled=${g.state === 'failed'}>
-              ${isLocked(g.id) ? html`<span aria-hidden="true">🔒</span>` : html`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" /></svg>`} ${t('Play')}
-            </button>
-            <div class=${'status ' + g.state}><i></i>${STATE_LABEL[g.state] ? t(STATE_LABEL[g.state]) : g.state}</div>
-            ${players.length > 0 && html`<div class="playing-now">${t('{n} playing now', { n: players.length })}</div>`}
-            <${HeroTools} g=${g} />
-          </div>
-          <div class="hero-grid">
-            <div class="panel">
-              <h3>${t('Controls')}</h3>
-              <dl class="controls">
-                ${tx.controls.map((c) => html`<dt><kbd>${c.keys}</kbd></dt><dd>${c.action}</dd>`)}
-              </dl>
-              <p class="small">🎮 ${g.nativeGamepad ? t('Native gamepad support') : t('Gamepad via the arcade')}</p>
-            </div>
-            <div class="panel record">
-              <h3>${t('Arcade record')}</h3>
-              ${g.best ? html`
-                <div class="rec-score">${fmt(g.best.score)}</div>
-                <div class="rec-name">${g.best.name}</div>
-                <div class="small">${prettyDetail(g.best.detail)}</div>`
-              : html`<p class="small">${g.hasScores ? t('No scores yet. Be the first!') : t('This game keeps no high scores.')}</p>`}
-              <button class="link" onClick=${() => set({ view: 'fame', fameGame: g.id })}>${t('Hall of fame →')}</button>
-            </div>
-          </div>
-        </div>
-      </div>` : html`
-      <div class="hero-empty panel">
-        <h2>${lib.folder === HIDDEN ? t('Nothing hidden') : t('This folder is empty')}</h2>
-        <p class="small">${th('Add games with {folders} on a game in {all}, or drag a game\'s card onto this folder.', {
-          folders: html`<b>📁 ${t('Folders')}</b>`, all: html`<button class="linkish" onClick=${() => openView(ALL)}>${t('All games')}</button>` })}</p>
-      </div>`}
-
-      <div class="shelf">
+    <section class=${'games lay-' + layout} style=${{ '--accent': g ? g.color : undefined }}>
+      <div class="gtop">
+        ${g ? html`<${SelBar} g=${g} onPlay=${onPlay} />` : html`<${Empty} />`}
         <${LibBar} />
-        <div class="rail" ref=${rail} role="listbox" aria-label=${t('Games')}>
-          ${games.map((x) => {
-            const genre = gameText(x).genre;
-            const sep = lib.sort === 'category' && genre !== lastGenre;
-            lastGenre = genre;
-            const on = g && x.id === g.id;
-            return html`
-            ${sep && html`<span class="rail-sep" key=${'sep-' + genre}>${genre}</span>`}
-            <button key=${x.id} class=${'card' + (on ? ' sel' : '')} style=${{ '--accent': x.color }}
-              role="option" aria-selected=${on} draggable="true"
-              onDragStart=${(e) => { e.dataTransfer.setData(DRAG, x.id); e.dataTransfer.effectAllowed = 'move'; sel(x); }}
-              onClick=${() => { if (on) onPlay(x); else { sfx.move(); sel(x); } }}
-              onMouseEnter=${() => { if (x.id !== s.selectedId) { hovered.current = true; sel(x); } }}>
-              <${Cover} game=${x} />
-              <span class="card-title">${x.title}</span>
-              <span class=${'dot ' + x.state}></span>
-              ${x.playing > 0 && html`<span class="badge">${x.playing}</span>`}
-              ${isLocked(x.id) && html`<span class="card-lock" title=${t('Locked')}>🔒</span>`}
-            </button>`;
-          })}
-        </div>
       </div>
-      <p class="nav-hint">${th('{lr} choose · {enter} play · {f} folder · {r} sort · {qe} switch tab · 🎮 supported', {
-        lr: html`<kbd>←</kbd><kbd>→</kbd>`, enter: html`<kbd>Enter</kbd>`, f: html`<kbd>F</kbd>`, r: html`<kbd>R</kbd>`, qe: html`<kbd>Q</kbd><kbd>E</kbd>` })}</p>
+      ${layout === 'table'
+        ? html`
+          <div class="tlist" ref=${list} role="listbox" aria-label=${t('Games')}>
+            <div class="thead" aria-hidden="true">
+              <span></span><span>${t('Game')}</span><span>${t('Category')}</span><span>${t('Players')}</span>
+              <span>${t('Released')}</span><span>${t('Record')}</span><span></span><span>★</span>
+            </div>
+            ${items.map((it) => it.sep != null ? html`<div class="tsep" key=${'sep-' + it.sep}>${it.sep}</div>` : row(it.game))}
+          </div>`
+        : html`
+          <div class=${'glist ' + layout} ref=${list} role="listbox" aria-label=${t('Games')}>
+            ${items.map((it) => it.sep != null ? html`<div class="gsep" key=${'sep-' + it.sep}>${it.sep}</div>` : card(it.game))}
+          </div>`}
+      <${NavHint} />
     </section>`;
+}
+
+function NavHint() {
+  return html`<p class="nav-hint">${th('{lr} choose · {enter} play · {f} folder · {r} sort · {v} view · {qe} switch tab · 🎮 supported', {
+    lr: html`<kbd>←</kbd><kbd>→</kbd>`, enter: html`<kbd>Enter</kbd>`, f: html`<kbd>F</kbd>`, r: html`<kbd>R</kbd>`, v: html`<kbd>V</kbd>`, qe: html`<kbd>Q</kbd><kbd>E</kbd>` })}</p>`;
 }

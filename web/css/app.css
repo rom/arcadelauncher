@@ -511,3 +511,99 @@ select option { background: #160c30; color: #eee; }
 .lock-game .toggle { margin: 6px 0; }
 .own-pin { display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; font-size: 12.5px; }
 .pin-card.busy .pin-pad { opacity: .6; pointer-events: none; }
+
+/* --- favourites and game list views ------------------------------------------------------ */
+.card-fav { position: absolute; top: 4px; right: 26px; color: var(--gold); font-size: 16px; text-shadow: 0 0 8px rgba(0,0,0,.9), 0 0 12px color-mix(in srgb, var(--gold) 60%, transparent); }
+.tool-fav.on { color: var(--gold); border-color: color-mix(in srgb, var(--gold) 60%, transparent); }
+.folder.fav.on { border-color: var(--gold); box-shadow: 0 0 14px color-mix(in srgb, var(--gold) 40%, transparent); }
+.layouts { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: rgb(var(--shade) / .5); }
+.lay { background: none; border: 0; color: var(--muted); padding: 5px 9px; cursor: pointer; font-size: 15px; line-height: 1; }
+.lay + .lay { border-left: 1px solid var(--line); }
+.lay:hover { color: var(--ink-strong); }
+.lay.on { color: var(--ink-strong); background: color-mix(in srgb, var(--cyan) 22%, transparent); box-shadow: inset 0 0 10px color-mix(in srgb, var(--cyan) 35%, transparent); }
+
+/* the selected game in short, on top of a gallery or the table */
+.gtop { position: sticky; top: -26px; z-index: 5; margin: -26px -30px 0; padding: 26px 30px 8px; display: flex; flex-direction: column; gap: 12px;
+  background: linear-gradient(180deg, rgb(var(--shade) / .94) 80%, rgb(var(--shade) / 0)); backdrop-filter: blur(10px); }
+.selbar { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 22px; align-items: center; animation: fadein .3s var(--ease); }
+.selbar-media { position: relative; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  box-shadow: 0 0 30px color-mix(in srgb, var(--accent) 35%, transparent); }
+.selbar-info { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.sel-title { margin: 2px 0 0; font: 900 clamp(22px, 2.6vw, 34px)/1.05 var(--display); letter-spacing: .04em; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sel-tagline { margin: 0; font: 600 14px var(--display); letter-spacing: .06em; color: color-mix(in srgb, var(--accent) 70%, #fff); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.selbar .btn.play { font-size: 15px; padding: 10px 24px; }
+.selbar .chip { padding: 4px 9px; }
+
+/* galleries: the same cards as the rail, in a grid */
+.glist { display: grid; gap: 18px; padding: 6px 4px 10px; }
+.glist.big { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.glist.small { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.glist .card { width: auto; }
+.glist .card.sel { transform: scale(1.04); }
+.glist.small .card { aspect-ratio: 16 / 10; border-radius: 12px; }
+.glist.small .card-title { font-size: 10px; padding: 18px 8px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.glist.big .card-title { font-size: 14px; padding: 36px 14px 12px; }
+.gsep { grid-column: 1 / -1; margin-top: 8px; padding-bottom: 4px; font: 700 11px var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--cyan);
+  border-bottom: 1px solid color-mix(in srgb, var(--cyan) 40%, transparent); }
+.gsep:first-child { margin-top: 0; }
+
+/* table: small thumbnails in a list */
+.tlist { display: flex; flex-direction: column; gap: 4px; padding-bottom: 10px; }
+.thead, .trow { display: grid; grid-template-columns: 88px minmax(180px, 2.4fr) minmax(90px, 1fr) 90px 110px 90px 52px 34px; gap: 14px; align-items: center; }
+.thead { padding: 0 12px 4px; font: 700 10px var(--display); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.trow { width: 100%; text-align: left; padding: 6px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--glass); color: var(--ink); cursor: pointer;
+  backdrop-filter: blur(8px); transition: border-color .2s, box-shadow .2s, background .2s; font: 500 13px var(--text); }
+.trow:hover { background: var(--glass-2); }
+.trow.sel { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 24px color-mix(in srgb, var(--accent) 45%, transparent); background: var(--glass-2); }
+.tthumb { position: relative; display: block; aspect-ratio: 16 / 10; border-radius: 8px; overflow: hidden; }
+.tthumb .cover-glyph { font-size: 18px; }
+.tname { display: flex; flex-direction: column; min-width: 0; }
+.tname b { font: 700 13px var(--display); letter-spacing: .08em; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tname small, .tgenre, .tplayers, .tdate { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tname small { font-size: 12px; }
+.trec { font-variant-numeric: tabular-nums; color: var(--gold); }
+.tstate { display: inline-flex; gap: 6px; align-items: center; }
+.tstate .badge { background: var(--cyan); color: #001; font-weight: 800; font-size: 11px; border-radius: 999px; padding: 0 7px; }
+.tfav { font-size: 18px; color: var(--muted); text-align: center; }
+.tfav.on { color: var(--gold); text-shadow: 0 0 10px color-mix(in srgb, var(--gold) 60%, transparent); }
+.tfav:hover { color: var(--gold); }
+.tsep { margin-top: 10px; padding: 0 12px 2px; font: 700 11px var(--display); letter-spacing: .2em; text-transform: uppercase; color: var(--cyan); }
+@media (max-width: 1250px) {
+  .thead, .trow { grid-template-columns: 80px minmax(160px, 2fr) minmax(90px, 1fr) 90px 52px 34px; }
+  .thead span:nth-child(5), .thead span:nth-child(6), .tdate, .trec { display: none; }
+}
+@media (max-width: 900px) {
+  .gtop { margin: -16px -16px 0; padding: 16px 16px 6px; top: -16px; }
+  .selbar { grid-template-columns: 120px minmax(0, 1fr); gap: 14px; }
+  .selbar .chips, .sel-tagline { display: none; }
+  .selbar .hero-tools { margin-left: 0; }
+  .glist.big { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .glist.small { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+  .thead, .trow { grid-template-columns: 72px minmax(0, 1fr) 40px 30px; gap: 10px; }
+  .thead span:nth-child(3), .thead span:nth-child(4), .tgenre, .tplayers { display: none; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .gtop { margin: -12px -16px 0; padding: 12px 16px 6px; top: -12px; }
+  .selbar { grid-template-columns: 110px minmax(0, 1fr); }
+}
+
+/* --- language flags -------------------------------------------------------------------- */
+.flag { display: inline-block; width: 24px; height: 16px; border-radius: 3px; overflow: hidden; flex: 0 0 auto; vertical-align: middle;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / .25), 0 1px 4px rgba(0,0,0,.5); font: 700 9px/16px var(--text); text-align: center; background: #333; color: #fff; }
+.flag svg { display: block; width: 100%; height: 100%; }
+.langs { display: inline-flex; gap: 4px; align-items: center; }
+.lang-btn { background: none; border: 1px solid transparent; border-radius: 8px; padding: 4px 5px; cursor: pointer; display: inline-flex; gap: 8px; align-items: center;
+  color: var(--muted); font: 600 13px var(--text); opacity: .55; filter: saturate(.6); transition: opacity .2s, filter .2s, border-color .2s; }
+.lang-btn:hover { opacity: 1; filter: none; }
+.lang-btn.on { opacity: 1; filter: none; border-color: color-mix(in srgb, var(--cyan) 60%, transparent); color: var(--ink-strong);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--cyan) 30%, transparent); }
+.langs.named .lang-btn { padding: 6px 10px; }
+.lang-pick .flag { width: 21px; height: 14px; margin-right: 2px; }
+/* on phones the sidebar covers the top bar's 👥 button, so it brings its own close button */
+.side-close { display: none; }
+@media (max-width: 900px) {
+  .side-close { display: block; position: absolute; top: 18px; right: 14px; z-index: 1; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line);
+    background: var(--glass); color: var(--ink); font-size: 16px; cursor: pointer; }
+}
+/* phones: the bar would take half the screen; let it scroll away */
+@media (max-width: 600px) { .gtop { position: static; } }

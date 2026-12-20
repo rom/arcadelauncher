@@ -8,6 +8,39 @@ no version numbers yet, so each entry is dated and names its pull request.
 
 ### Added
 
+- **Favourites.**
+  - Mark games with **☆ Favourite**, by dragging a card onto **⭐ Favourites**,
+    or with the star in the table.
+  - The **⭐ Favourites** view in the folder bar lists them.
+  - **Favourites first** (Settings → Game library, on by default) puts
+    favourites at the top of every folder and sort order, under their own
+    heading.
+- **Game list views.**
+  - **Showcase**: the big picture and a row of games, as before.
+  - **Big gallery**: large pictures in a grid.
+  - **Small gallery**: many small pictures at once.
+  - **Table**: one row per game with category, players, release date and
+    record.
+  - Pick a view in Settings → Game library, with the switcher next to the sort
+    menu, or with **V**. The gamepad's Select button does the same.
+  - In the galleries, ↑ ↓ move a whole row.
+- **Language flags.** Language flags in the top bar and on the join screen
+  switch the language in one click. Settings → Language still offers
+  Automatic.
+- **Games.** Bastard Backgammon, Yay, Ruthless Reversi, Super Solitaire and
+  Krazy Kalaha, with Swedish catalog texts. The arcade now has thirty-nine
+  games. Krazy Kalaha is built from its branch
+  `claude/determined-albattani-fq552z` (`source.ref`) until that is merged.
+
+### Fixed
+
+- On phones, the open players and chat panel covered the button that closes
+  it. The panel now has its own ✕.
+
+## 2026-12-19 ([#19](https://github.com/rom/arcadelauncher/pull/19))
+
+### Added
+
 - **Games.** Raccoon Rally and Laser Cats, with Swedish catalog texts. The
   arcade now has thirty-four games.
 

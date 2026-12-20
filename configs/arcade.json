@@ -1670,6 +1670,276 @@
           ]
         }
       }
+    },
+    {
+      "id": "bastard-backgammon",
+      "title": "Bastard Backgammon",
+      "tagline": "Roll dirty. Bear off clean.",
+      "description": "Backgammon with attitude: classic backgammon, Nackgammon and Hypergammon with the doubling cube, across 40 campaign levels with a cheating boss every ten levels and a megaboss at level 40. Play in a seaside garden, a corner café, a living room, a game room, a courtyard garden, a pub, a night club and a penthouse rooftop, in 2D or 3D, or against a friend on the same screen. Six difficulties from Super Easy to Insane, XP, stamina and strength, and dirty tricks.",
+      "genre": "Board game",
+      "released": "2026-12-20",
+      "color": "#ffb347",
+      "cover": "bastard-backgammon.jpg",
+      "players": "1-2",
+      "tags": ["backgammon", "3 variants", "doubling cube", "40 levels", "bosses", "2D / 3D", "6 difficulties", "gamepad"],
+      "command": "backgammon",
+      "args": ["-listen", "{address}", "-port", "{port}", "-data-dir", "{data}", "-trusted-proxies", "127.0.0.1/32,::1/128"],
+      "healthPath": "/healthz",
+      "nativeGamepad": true,
+      "highScores": {
+        "paths": ["/api/scores?difficulty=all"],
+        "list": "entries", "name": "name", "score": "score", "date": "date", "detail": "difficulty",
+        "submitPath": "/api/scores"
+      },
+      "controls": [
+        { "keys": "Mouse / touch", "action": "Tap a checker, then a glowing target" },
+        { "keys": "← →", "action": "Choose a checker" },
+        { "keys": "↑ ↓", "action": "Choose a target" },
+        { "keys": "Space / Enter", "action": "Move (roll when it is time to roll)" },
+        { "keys": "R", "action": "Roll the dice" },
+        { "keys": "X", "action": "Offer a double" },
+        { "keys": "U / Backspace", "action": "Undo" },
+        { "keys": "E", "action": "Done" },
+        { "keys": "H, 2, 3, 4", "action": "Dirty tricks: hint, nudge, re-roll, jinx" },
+        { "keys": "V", "action": "Toggle 2D / 3D view" },
+        { "keys": "Esc", "action": "Pause menu" }
+      ],
+      "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "KeyU", "x": "KeyX", "y": "KeyV", "start": "Enter", "select": "Escape" },
+      "source": { "repo": "https://github.com/rom/BastardBackgammon", "build": "make build", "install": ["bin/backgammon:backgammon"] },
+      "translations": {
+        "sv": {
+          "tagline": "Slå fult. Bär av snyggt.",
+          "description": "Backgammon med attityd: klassisk backgammon, Nackgammon och Hypergammon med dubblingstärning, i en kampanj på 40 nivåer med en fuskande boss var tionde nivå och en megaboss på nivå 40. Spela i en trädgård vid havet, ett hörnkafé, ett vardagsrum, ett spelrum, en innergård, en pub, en nattklubb och på en takterrass, i 2D eller 3D, eller mot en vän vid samma skärm. Sex svårighetsgrader från Superlätt till Galen, XP, uthållighet och styrka, och fula trick.",
+          "genre": "Brädspel",
+          "players": "1-2",
+          "tags": ["backgammon", "3 varianter", "dubblingstärning", "40 nivåer", "bossar", "2D / 3D", "6 svårighetsgrader", "handkontroll"],
+          "controls": [
+            { "keys": "Mus / pek", "action": "Tryck på en bricka, sedan på ett lysande mål" },
+            { "keys": "← →", "action": "Välj bricka" },
+            { "keys": "↑ ↓", "action": "Välj mål" },
+            { "keys": "Mellanslag / Enter", "action": "Flytta (slå när det är dags att slå)" },
+            { "keys": "R", "action": "Slå tärningarna" },
+            { "keys": "X", "action": "Erbjud dubbling" },
+            { "keys": "U / Backsteg", "action": "Ångra" },
+            { "keys": "E", "action": "Klar" },
+            { "keys": "H, 2, 3, 4", "action": "Fula trick: tips, knuff, slå om, förhäxa" },
+            { "keys": "V", "action": "Växla 2D- / 3D-vy" },
+            { "keys": "Esc", "action": "Pausmeny" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "yay",
+      "title": "YaY – Yet another Yatzi",
+      "tagline": "Roll, hold, score – Yatzy with style",
+      "description": "The classic dice game in six rule sets (Yatzy, Yahtzee, Maxi Yatzy, Forced Yatzy, Triple Yatzy and Generala) against animated opponents across a 40-level campaign with a boss every ten levels, or hot-seat for up to four players. Play in a living room, café, garden, bar, lounge, club, terrace and casino, in 2D or 3D. Six difficulties from Super Easy to Insane, XP, stamina and strength, and a demo mode.",
+      "genre": "Dice game",
+      "released": "2026-12-20",
+      "color": "#e8b23a",
+      "cover": "yay.jpg",
+      "players": "1-4",
+      "tags": ["yatzy", "6 rule sets", "40 levels", "bosses", "2D / 3D", "6 difficulties", "gamepad"],
+      "command": "yay",
+      "args": ["-listen", "{address}", "-port", "{port}", "-data-dir", "{data}", "-trusted-proxies", "127.0.0.1/32,::1/128", "-arcade-mode", "on"],
+      "healthPath": "/healthz",
+      "nativeGamepad": true,
+      "highScores": {
+        "paths": ["/api/scores?difficulty=all"],
+        "list": "entries", "name": "name", "score": "score", "date": "date", "detail": "difficulty",
+        "submitPath": "/api/scores"
+      },
+      "controls": [
+        { "keys": "Mouse / touch", "action": "Tap dice to hold, tap a box to score" },
+        { "keys": "Space", "action": "Roll the dice" },
+        { "keys": "1 – 6", "action": "Hold / release a die" },
+        { "keys": "Arrows", "action": "Move the cursor among dice and scorecard" },
+        { "keys": "Tab", "action": "Switch between dice and scorecard" },
+        { "keys": "Enter", "action": "Confirm / score the selected box" },
+        { "keys": "V", "action": "Toggle 2D / 3D view" },
+        { "keys": "H", "action": "Hold / release the selected die" },
+        { "keys": "F1 / ?", "action": "Help" },
+        { "keys": "E", "action": "Extra roll (stamina)" },
+        { "keys": "+ / −", "action": "Nudge a die (strength)" },
+        { "keys": "M", "action": "Mute" },
+        { "keys": "Esc / P", "action": "Pause menu" }
+      ],
+      "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "Tab", "x": "KeyH", "y": "KeyV", "start": "Enter", "select": "Escape" },
+      "source": { "repo": "https://github.com/rom/Yay", "build": "make build", "install": ["bin/yay:yay"] },
+      "translations": {
+        "sv": {
+          "tagline": "Slå, spara, poängsätt – Yatzy med stil",
+          "description": "Det klassiska tärningsspelet i sex regelvarianter (Yatzy, Yahtzee, Maxi-Yatzy, Tvång-Yatzy, Trippel-Yatzy och Generala) mot animerade motståndare i en kampanj med 40 nivåer och en boss var tionde nivå, eller turvis för upp till fyra spelare vid samma skärm. Spela i vardagsrum, kafé, trädgård, bar, lounge, klubb, terrass och kasino, i 2D eller 3D. Sex svårighetsgrader från Superlätt till Galen, XP, uthållighet och styrka, och ett demoläge.",
+          "genre": "Tärningsspel",
+          "players": "1-4",
+          "tags": ["yatzy", "6 regelvarianter", "40 nivåer", "bossar", "2D / 3D", "6 svårighetsgrader", "handkontroll"],
+          "controls": [
+            { "keys": "Mus / pek", "action": "Tryck på tärningar för att spara, på en ruta för att poängsätta" },
+            { "keys": "Mellanslag", "action": "Slå tärningarna" },
+            { "keys": "1 – 6", "action": "Spara / släpp en tärning" },
+            { "keys": "Piltangenter", "action": "Flytta markören mellan tärningar och protokoll" },
+            { "keys": "Tab", "action": "Växla mellan tärningar och protokoll" },
+            { "keys": "Enter", "action": "Bekräfta / poängsätt vald ruta" },
+            { "keys": "V", "action": "Växla 2D- / 3D-vy" },
+            { "keys": "H", "action": "Spara / släpp markerad tärning" },
+            { "keys": "F1 / ?", "action": "Hjälp" },
+            { "keys": "E", "action": "Extra slag (uthållighet)" },
+            { "keys": "+ / −", "action": "Knuffa en tärning (styrka)" },
+            { "keys": "M", "action": "Ljud av / på" },
+            { "keys": "Esc / P", "action": "Pausmeny" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ruthless-reversi",
+      "title": "Ruthless Reversi",
+      "tagline": "Flip them all. Show no mercy.",
+      "description": "Othello / Reversi with attitude: a 40-level campaign against twenty talking, gloating rivals in eight venues (garden, café, living room, game room, bar, gentlemen's club, jazz lounge and a penthouse), with champion matches at levels 10, 20 and 30 and Madame Noir, the Ruthless Queen, at level 40. Eight variants (Classic Othello, original 1883 Reversi, Anti-Reversi, Mini 6×6, Grand 10×10, Octagon, Black Holes, Blitz) plus custom rule sets, 2D and 3D boards, two players on one screen, six difficulties from Super Easy to Insane, XP and ranks, film sequences and music for every level.",
+      "genre": "Board game",
+      "released": "2026-12-20",
+      "color": "#1f7a4d",
+      "cover": "ruthless-reversi.jpg",
+      "players": "1-2",
+      "tags": ["reversi", "othello", "8 variants", "40 levels", "20 rivals", "2D / 3D", "6 difficulties", "gamepad"],
+      "command": "reversi",
+      "args": ["-listen", "{address}", "-port", "{port}", "-data-dir", "{data}", "-trusted-proxies", "127.0.0.1/32,::1/128"],
+      "healthPath": "/healthz",
+      "nativeGamepad": true,
+      "highScores": {
+        "paths": ["/api/scores?difficulty=all"],
+        "list": "entries", "name": "name", "score": "score", "date": "date", "detail": "difficulty",
+        "submitPath": "/api/scores"
+      },
+      "controls": [
+        { "keys": "Mouse / touch", "action": "Click or tap a highlighted square to place a disc" },
+        { "keys": "Arrows / WASD", "action": "Move the cursor" },
+        { "keys": "Space / Enter", "action": "Place a disc" },
+        { "keys": "H", "action": "Hint" },
+        { "keys": "U", "action": "Undo" },
+        { "keys": "V / C", "action": "Toggle 2D / 3D, change the 3D camera" },
+        { "keys": "Esc", "action": "Pause menu (hold to leave)" }
+      ],
+      "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "Escape", "x": "KeyH", "y": "KeyV", "start": "Enter", "select": "KeyU" },
+      "source": { "repo": "https://github.com/rom/RuthlessReversi", "build": "make build", "install": ["bin/reversi:reversi"] },
+      "translations": {
+        "sv": {
+          "tagline": "Vänd dem alla. Visa ingen nåd.",
+          "description": "Othello / Reversi med attityd: en kampanj på 40 nivåer mot tjugo pratglada, skrytsamma rivaler på åtta platser (trädgård, kafé, vardagsrum, spelrum, bar, herrklubb, jazzlounge och en takvåning), med mästarmatcher på nivå 10, 20 och 30 och Madame Noir, den hänsynslösa drottningen, på nivå 40. Åtta varianter (klassisk Othello, ursprunglig Reversi från 1883, Anti-Reversi, Mini 6×6, Stor 10×10, Oktagon, Svarta hål, Blixt) plus egna regler, 2D- och 3D-bräden, två spelare vid samma skärm, sex svårighetsgrader från Superlätt till Galen, XP och grader, filmsekvenser och musik till varje nivå.",
+          "genre": "Brädspel",
+          "players": "1-2",
+          "tags": ["reversi", "othello", "8 varianter", "40 nivåer", "20 rivaler", "2D / 3D", "6 svårighetsgrader", "handkontroll"],
+          "controls": [
+            { "keys": "Mus / pek", "action": "Klicka eller tryck på en markerad ruta för att lägga en bricka" },
+            { "keys": "Piltangenter / WASD", "action": "Flytta markören" },
+            { "keys": "Mellanslag / Enter", "action": "Lägg en bricka" },
+            { "keys": "H", "action": "Tips" },
+            { "keys": "U", "action": "Ångra" },
+            { "keys": "V / C", "action": "Växla 2D / 3D, byt 3D-kamera" },
+            { "keys": "Esc", "action": "Pausmeny (håll in för att lämna)" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "supersolitaire",
+      "title": "Super Solitaire",
+      "tagline": "Lay them out, stack them up",
+      "description": "Solitaire in 23 variants (Klondike, Vegas, FreeCell, Baker's Game, Eight Off, Seahaven, Spider, Spiderette, Scorpion, Yukon, Russian, Alaska, Forty Thieves, Lucas, Canfield, Beleaguered Castle, La Belle Lucie, Golf, TriPeaks, Pyramid, Aces Up and more) with selectable rules, a 40-level campaign in a bar, a resort, a lounge, a living room, a break room, a café and on the beach, a boss every ten levels and a different ending animation for every level. 2D and 3D tables, many card decks, backs and cloths, six difficulties from Super Easy to Insane, XP, stamina and strength.",
+      "genre": "Cards",
+      "released": "2026-12-20",
+      "color": "#3fbf6f",
+      "cover": "supersolitaire.jpg",
+      "players": "1",
+      "tags": ["solitaire", "patience", "23 variants", "40 levels", "2D / 3D", "6 difficulties", "gamepad"],
+      "command": "supersolitaire",
+      "args": ["-listen", "{address}", "-port", "{port}", "-data-dir", "{data}", "-trusted-proxies", "127.0.0.1/32,::1/128"],
+      "healthPath": "/healthz",
+      "nativeGamepad": true,
+      "highScores": {
+        "paths": ["/api/scores?difficulty=all"],
+        "list": "entries", "name": "name", "score": "score", "date": "date", "detail": "difficulty",
+        "submitPath": "/api/scores"
+      },
+      "controls": [
+        { "keys": "Mouse / touch", "action": "Drag cards, tap to send a card home" },
+        { "keys": "Arrows + Space", "action": "Cursor, pick up and put down" },
+        { "keys": "D", "action": "Deal from the stock" },
+        { "keys": "Z / H", "action": "Undo / hint" },
+        { "keys": "V", "action": "2D / 3D view" },
+        { "keys": "Esc", "action": "Pause menu (hold to leave)" }
+      ],
+      "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "KeyD", "x": "KeyZ", "y": "KeyH", "start": "Enter", "select": "Escape" },
+      "source": { "repo": "https://github.com/rom/SuperSolitaire", "build": "make build", "install": ["bin/supersolitaire:supersolitaire"] },
+      "translations": {
+        "sv": {
+          "tagline": "Lägg ut dem, bygg upp dem",
+          "description": "Patiens i 23 varianter (Klondike, Vegas, FreeCell, Bagarens spel, Åtta av, Seahaven, Spindel, Lillspindel, Skorpion, Yukon, Rysk patiens, Alaska, Fyrtio rövare, Lucas, Canfield, Belägrade slottet, La Belle Lucie, Golf, Tre toppar, Pyramid, Ess upp med flera) med valbara regler, en kampanj med 40 nivåer i en bar, på en resort, i en lounge, i ett vardagsrum, i ett fikarum, på ett kafé och på stranden, en boss var tionde nivå och en egen slutanimation för varje nivå. 2D- och 3D-bord, många kortlekar, baksidor och bordsdukar, sex svårighetsgrader från Superlätt till Galen, XP, uthållighet och styrka.",
+          "genre": "Kortspel",
+          "players": "1",
+          "tags": ["patiens", "kortspel", "23 varianter", "40 nivåer", "2D / 3D", "6 svårighetsgrader", "handkontroll"],
+          "controls": [
+            { "keys": "Mus / pek", "action": "Dra kort, tryck för att skicka ett kort hem" },
+            { "keys": "Piltangenter + Mellanslag", "action": "Markör, ta upp och lägg ned" },
+            { "keys": "D", "action": "Ge från talongen" },
+            { "keys": "Z / H", "action": "Ångra / tips" },
+            { "keys": "V", "action": "2D- / 3D-vy" },
+            { "keys": "Esc", "action": "Pausmeny (håll in för att lämna)" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "krazy-kalaha",
+      "title": "Krazy Kalaha",
+      "tagline": "Sow, capture, go krazy",
+      "description": "The classic mancala board game in seven rule sets (Kalah with 3, 4 or 6 seeds, Avalanche, Oware, Congkak and Krazy Kalaha with star, bomb, swirl and bonus pits) plus custom rules. A 40-level campaign through a garden, a living room, a café, the beach, a game room, the woods, the jungle, a club and a rooftop lounge, with a boss every ten levels and a megaboss at level 40. 2D or 3D board, six difficulties from Super Easy to Insane, XP, stamina and strength.",
+      "genre": "Board game",
+      "released": "2026-12-20",
+      "color": "#ffb02e",
+      "cover": "krazy-kalaha.jpg",
+      "players": "1",
+      "tags": ["mancala", "7 variants", "40 levels", "bosses", "2D / 3D", "6 difficulties", "gamepad"],
+      "command": "krazykalaha",
+      "args": ["-listen", "{address}", "-port", "{port}", "-data-dir", "{data}", "-trusted-proxies", "127.0.0.1/32,::1/128"],
+      "healthPath": "/healthz",
+      "nativeGamepad": true,
+      "highScores": {
+        "paths": ["/api/scores?difficulty=all"],
+        "list": "entries", "name": "name", "score": "score", "date": "date", "detail": "difficulty",
+        "submitPath": "/api/scores"
+      },
+      "controls": [
+        { "keys": "Mouse / touch", "action": "Click a pit to sow from it" },
+        { "keys": "Arrows", "action": "Choose a pit" },
+        { "keys": "Space / Enter", "action": "Sow from the pit" },
+        { "keys": "1–7", "action": "Sow straight from pit 1–7" },
+        { "keys": "H", "action": "Hint" },
+        { "keys": "U", "action": "Undo" },
+        { "keys": "V", "action": "Toggle 2D / 3D view" },
+        { "keys": "Esc", "action": "Pause menu" }
+      ],
+      "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "KeyU", "x": "KeyH", "y": "KeyV", "start": "Enter", "select": "Escape" },
+      "source": { "repo": "https://github.com/rom/KrazyKalaha", "ref": "claude/determined-albattani-fq552z", "build": "make build", "install": ["bin/krazykalaha:krazykalaha"] },
+      "translations": {
+        "sv": {
+          "tagline": "Så, fånga, bli galen",
+          "description": "Det klassiska mankalaspelet i sju regeluppsättningar (Kalah med 3, 4 eller 6 frön, Lavin, Oware, Congkak och Krazy Kalaha med stjärn-, bomb-, virvel- och bonusgropar) plus egna regler. En kampanj med 40 nivåer genom en trädgård, ett vardagsrum, ett kafé, stranden, ett spelrum, skogen, djungeln, en klubb och en taklounge, med en boss var tionde nivå och en megaboss på nivå 40. Bräde i 2D eller 3D, sex svårighetsgrader från Superlätt till Galen, XP, uthållighet och styrka.",
+          "genre": "Brädspel",
+          "players": "1",
+          "tags": ["mankala", "7 varianter", "40 nivåer", "bossar", "2D / 3D", "6 svårighetsgrader", "handkontroll"],
+          "controls": [
+            { "keys": "Mus / pek", "action": "Klicka på en grop för att så från den" },
+            { "keys": "Piltangenter", "action": "Välj grop" },
+            { "keys": "Mellanslag / Enter", "action": "Så från gropen" },
+            { "keys": "1–7", "action": "Så direkt från grop 1–7" },
+            { "keys": "H", "action": "Tips" },
+            { "keys": "U", "action": "Ångra" },
+            { "keys": "V", "action": "Växla 2D- / 3D-vy" },
+            { "keys": "Esc", "action": "Pausmeny" }
+          ]
+        }
+      }
     }
   ]
 }

@@ -8,16 +8,17 @@ import { activeTheme, applyTheme } from './themes.js';
 import { startNav } from './nav.js';
 import { sfx, configureSfx } from './sfx.js';
 import { Join } from './views/join.js';
-import { Games } from './views/games.js';
+import { Games, gridColumns } from './views/games.js';
 import { Fame } from './views/fame.js';
 import { Settings } from './views/settings.js';
 import { Sidebar } from './views/sidebar.js';
 import { Player } from './views/player.js';
 import { Boss, toggleBoss } from './views/boss.js';
-import { selectedGame, moveSelection, cycleView, cycleSort } from './library.js';
+import { selectedGame, moveSelection, cycleView, cycleSort, cycleLayout } from './library.js';
 import { PinDialog, requireGamePin, navPin, loadLock } from './childlock.js';
 import { t, N_, loadLang, detectLang } from './i18n.js';
 import { systemText } from './views/sidebar.js';
+import { LangFlags } from './flags.js';
 
 set({ settings: loadSettings() });
 
@@ -105,8 +106,13 @@ function onButton(b) {
   }
   if (b === 'x') { sfx.move(); cycleView(1); return true; }
   if (b === 'y') { sfx.move(); cycleSort(); return true; }
-  if (b === 'left' || b === 'up') { if (moveSelection(-1)) sfx.move(); return true; }
-  if (b === 'right' || b === 'down') { if (moveSelection(1)) sfx.move(); return true; }
+  if (b === 'view' || b === 'select') { sfx.move(); cycleLayout(); return true; }
+  // in a gallery ↑ ↓ move a whole row
+  const row = state.settings.layout === 'big' || state.settings.layout === 'small' ? gridColumns() : 1;
+  if (b === 'left') { if (moveSelection(-1)) sfx.move(); return true; }
+  if (b === 'right') { if (moveSelection(1)) sfx.move(); return true; }
+  if (b === 'up') { if (moveSelection(-row)) sfx.move(); return true; }
+  if (b === 'down') { if (moveSelection(row)) sfx.move(); return true; }
   if (b === 'a' || b === 'start') { play(selectedGame()); return true; }
   return false;
 }
@@ -124,6 +130,7 @@ function TopBar() {
             onClick=${() => { sfx.move(); set({ view: k }); }}>${t(label)}</button>`)}
       </nav>
       <div class="topbar-me">
+        <${LangFlags} />
         <span class=${'conn ' + (s.connected ? 'ok' : 'down')} title=${s.connected ? t('Connected') : t('Reconnecting…')}></span>
         <button class="pill" onClick=${() => set((x) => ({ sidebar: !x.sidebar, unread: 0 }))} title=${s.settings.chat ? t('Players and chat') : t('Players')}>
           👥 ${s.online.length} ${s.unread > 0 && html`<b class="unread">${s.unread}</b>`}

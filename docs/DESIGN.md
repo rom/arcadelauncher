@@ -1,6 +1,6 @@
 # Arcade: design
 
-This document describes how the Arcade turns thirty-four independent browser games
+This document describes how the Arcade turns thirty-nine independent browser games
 into one cabinet with a shared menu, chat, hall of fame and input settings,
 without changing the games. Usage is in [USAGE.md](USAGE.md). Hardening is
 in [SECURITY.md](SECURITY.md).
@@ -50,7 +50,7 @@ in [SECURITY.md](SECURITY.md).
 
 The packages, all under `internal/`, form a reusable engine layer.
 None of them knows about a particular game: the catalog in
-`configs/arcade.json` is the only place where the thirty-four games are described.
+`configs/arcade.json` is the only place where the thirty-nine games are described.
 
 | Package | Responsibility |
 |---------|----------------|
@@ -279,7 +279,8 @@ plenty for this amount of state.
 | `js/themes.js` | the list of themes; applies the active one to `<html data-theme>` |
 | `js/sfx.js` | UI sounds synthesized with WebAudio (no audio files) |
 | `js/settings.js` | input and look settings in localStorage |
-| `js/library.js` | the player's folders, hidden games and sort order; the list of games the lobby shows |
+| `js/library.js` | the player's favourites, folders, hidden games, sort order and game list view; the list of games the lobby shows |
+| `js/flags.js` | inline SVG language flags and the flag language picker |
 | `js/childlock.js` | child lock client: the lock state from `/api/childlock`, PIN checks, the PIN pad |
 | `js/i18n.js`, `i18n/*.json` | translations: `t()`, plurals, language detection and the per-game catalog texts |
 | `js/servertext.js` | marks every error text the server can send, so the translation test sees it |
