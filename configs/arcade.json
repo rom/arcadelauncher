@@ -1990,6 +1990,656 @@
           ]
         }
       }
+    },
+    {
+      "id": "hnefa",
+      "title": "Hnefa!",
+      "tagline": "The king's table of the Vikings",
+      "description": "Hnefatafl, the board game of the Vikings: guide your king to safety or trap him with your raiders. Eight rule sets (Copenhagen, Fetlar, Tablut, Brandubh, Ard Rí, Tawlbwrdd, Grand 13×13 and Alea Evangelii 19×19) plus custom rules. A 40-level saga from a humble village to Valhalla against ten champions, with a boss every ten levels (a draugr, a fjord troll, Jarl Hrafn the Sea-King) and Fenrir at Ragnarök as the megaboss. Longships, villages, raids, tent camps, Iceland, fjords, a mead hall and Valhalla, in 2D or 3D, with film sequences and music for every level. Six difficulties from Super Easy to Insane, XP, stamina and strength, two players on one screen, a demo mode and built-in help.",
+      "genre": "Board game",
+      "released": "2026-12-20",
+      "color": "#c9932e",
+      "cover": "hnefa.jpg",
+      "players": "1-2",
+      "tags": [
+        "hnefatafl",
+        "tafl",
+        "vikings",
+        "8 rule sets",
+        "40 levels",
+        "bosses",
+        "2D / 3D",
+        "6 difficulties",
+        "gamepad"
+      ],
+      "command": "hnefa",
+      "args": [
+        "-listen",
+        "{address}",
+        "-port",
+        "{port}",
+        "-data-dir",
+        "{data}",
+        "-trusted-proxies",
+        "127.0.0.1/32,::1/128",
+        "-arcade-mode",
+        "on"
+      ],
+      "healthPath": "/healthz",
+      "nativeGamepad": true,
+      "highScores": {
+        "paths": [
+          "/api/scores?difficulty=all"
+        ],
+        "list": "entries",
+        "name": "name",
+        "score": "score",
+        "date": "date",
+        "detail": "difficulty",
+        "submitPath": "/api/scores"
+      },
+      "controls": [
+        {
+          "keys": "Mouse / touch",
+          "action": "Tap a piece, then the square to move it to"
+        },
+        {
+          "keys": "Arrows / WASD",
+          "action": "Move the cursor"
+        },
+        {
+          "keys": "Space / Enter",
+          "action": "Pick up / put down a piece"
+        },
+        {
+          "keys": "X",
+          "action": "Cancel the selection"
+        },
+        {
+          "keys": "H",
+          "action": "Hint"
+        },
+        {
+          "keys": "U",
+          "action": "Undo"
+        },
+        {
+          "keys": "V / C",
+          "action": "Toggle 2D / 3D, change the 3D camera"
+        },
+        {
+          "keys": "F1 / /",
+          "action": "Help"
+        },
+        {
+          "keys": "M",
+          "action": "Mute"
+        },
+        {
+          "keys": "Esc / P",
+          "action": "Pause menu (hold Esc to leave)"
+        }
+      ],
+      "keys": {
+        "up": "ArrowUp",
+        "down": "ArrowDown",
+        "left": "ArrowLeft",
+        "right": "ArrowRight",
+        "a": "Space",
+        "b": "KeyX",
+        "x": "KeyH",
+        "y": "KeyV",
+        "start": "Enter",
+        "select": "Escape"
+      },
+      "source": {
+        "repo": "https://github.com/rom/Hnefa",
+        "build": "make build",
+        "install": [
+          "bin/hnefa:hnefa"
+        ]
+      },
+      "translations": {
+        "sv": {
+          "tagline": "Vikingarnas kungsbräde",
+          "description": "Hnefatafl, vikingarnas brädspel: led din kung i säkerhet eller fånga honom med dina plundrare. Åtta regelvarianter (Köpenhamn, Fetlar, Tablut, Brandubh, Ard Rí, Tawlbwrdd, Stort 13×13 och Alea Evangelii 19×19) plus egna regler. En saga på 40 nivåer från en enkel by till Valhall mot tio kämpar, med en boss var tionde nivå (en drauge, ett fjordtroll, jarlen Hrafn sjökungen) och Fenrir vid Ragnarök som megaboss. Långskepp, byar, plundringståg, tältläger, Island, fjordar, en mjödhall och Valhall, i 2D eller 3D, med filmsekvenser och musik till varje nivå. Sex svårighetsgrader från Superlätt till Galen, XP, uthållighet och styrka, två spelare vid samma skärm, demoläge och inbyggd hjälp.",
+          "genre": "Brädspel",
+          "players": "1-2",
+          "tags": [
+            "hnefatafl",
+            "tafl",
+            "vikingar",
+            "8 regelvarianter",
+            "40 nivåer",
+            "bossar",
+            "2D / 3D",
+            "6 svårighetsgrader",
+            "handkontroll"
+          ],
+          "controls": [
+            {
+              "keys": "Mus / pek",
+              "action": "Tryck på en pjäs och sedan på rutan den ska till"
+            },
+            {
+              "keys": "Piltangenter / WASD",
+              "action": "Flytta markören"
+            },
+            {
+              "keys": "Mellanslag / Enter",
+              "action": "Ta upp / ställ ned en pjäs"
+            },
+            {
+              "keys": "X",
+              "action": "Avbryt valet"
+            },
+            {
+              "keys": "H",
+              "action": "Tips"
+            },
+            {
+              "keys": "U",
+              "action": "Ångra"
+            },
+            {
+              "keys": "V / C",
+              "action": "Växla 2D / 3D, byt 3D-kamera"
+            },
+            {
+              "keys": "F1 / /",
+              "action": "Hjälp"
+            },
+            {
+              "keys": "M",
+              "action": "Ljud av / på"
+            },
+            {
+              "keys": "Esc / P",
+              "action": "Pausmeny (håll in Esc för att lämna)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "supersudoku",
+      "title": "SuperSudoku",
+      "tagline": "Fifteen kinds of Sudoku. One year in Japan.",
+      "description": "Classic Sudoku and its whole family: 4×4, 6×6, 9×9, 12×12 and 16×16 grids, diagonal (X), windoku, centre dot, jigsaw, killer, even-odd, anti-knight and anti-king. Four rule sets (standard, paper, zen, time attack), six difficulties from Super Easy to Insane, and a 40-level campaign through a year in Japan: a Japanese garden, a castle, a game room, a living room, a beach and a lounge, with animated hosts, a boss every ten levels and a dragon megaboss at level 40. Daily puzzle, demo mode, hints, pencil marks, film sequences, music and built-in help.",
+      "genre": "Puzzle",
+      "released": "2026-12-20",
+      "color": "#c8102e",
+      "cover": "supersudoku.jpg",
+      "players": "1",
+      "tags": [
+        "sudoku",
+        "15 variants",
+        "killer",
+        "jigsaw",
+        "16×16",
+        "40 levels",
+        "bosses",
+        "6 difficulties",
+        "gamepad"
+      ],
+      "command": "supersudoku",
+      "args": [
+        "-listen",
+        "{address}",
+        "-port",
+        "{port}",
+        "-data-dir",
+        "{data}",
+        "-trusted-proxies",
+        "127.0.0.1/32,::1/128"
+      ],
+      "healthPath": "/healthz",
+      "nativeGamepad": true,
+      "highScores": {
+        "paths": [
+          "/api/scores?difficulty=all"
+        ],
+        "list": "entries",
+        "name": "name",
+        "score": "score",
+        "date": "date",
+        "detail": "difficulty",
+        "submitPath": "/api/scores"
+      },
+      "controls": [
+        {
+          "keys": "Mouse / touch",
+          "action": "Select a cell, tap a digit"
+        },
+        {
+          "keys": "Arrows",
+          "action": "Move the cursor"
+        },
+        {
+          "keys": "1–9, A–G",
+          "action": "Enter a digit"
+        },
+        {
+          "keys": "N",
+          "action": "Pencil marks on/off"
+        },
+        {
+          "keys": "Delete / 0",
+          "action": "Erase"
+        },
+        {
+          "keys": "U / Z",
+          "action": "Undo"
+        },
+        {
+          "keys": "H",
+          "action": "Hint"
+        },
+        {
+          "keys": "Esc",
+          "action": "Pause menu"
+        }
+      ],
+      "keys": {
+        "up": "ArrowUp",
+        "down": "ArrowDown",
+        "left": "ArrowLeft",
+        "right": "ArrowRight",
+        "a": "Space",
+        "b": "Delete",
+        "x": "KeyN",
+        "y": "KeyH",
+        "start": "Enter",
+        "select": "Escape"
+      },
+      "source": {
+        "repo": "https://github.com/rom/SuperSudoku",
+        "build": "make build",
+        "install": [
+          "bin/supersudoku:supersudoku"
+        ]
+      },
+      "translations": {
+        "sv": {
+          "tagline": "Femton sorters sudoku. Ett år i Japan.",
+          "description": "Klassisk sudoku och hela dess släkt: 4×4, 6×6, 9×9, 12×12 och 16×16, diagonal (X), windoku, mittpunkt, pussel (jigsaw), killer, jämnt-udda, antispringare och antikung. Fyra regeluppsättningar (standard, papper, zen, mot klockan), sex svårighetsgrader från Superlätt till Galen och en kampanj på 40 nivåer genom ett år i Japan: en japansk trädgård, ett slott, ett spelrum, ett vardagsrum, en strand och en lounge, med animerade värdar, en boss var tionde nivå och en drakmegaboss på nivå 40. Dagens pussel, demoläge, tips, anteckningar, filmsekvenser, musik och inbyggd hjälp.",
+          "genre": "Pussel",
+          "players": "1",
+          "tags": [
+            "sudoku",
+            "15 varianter",
+            "killer",
+            "pussel",
+            "16×16",
+            "40 nivåer",
+            "bossar",
+            "6 svårighetsgrader",
+            "handkontroll"
+          ],
+          "controls": [
+            {
+              "keys": "Mus / pek",
+              "action": "Välj en ruta, tryck på en siffra"
+            },
+            {
+              "keys": "Piltangenter",
+              "action": "Flytta markören"
+            },
+            {
+              "keys": "1–9, A–G",
+              "action": "Skriv en siffra"
+            },
+            {
+              "keys": "N",
+              "action": "Anteckningar på/av"
+            },
+            {
+              "keys": "Delete / 0",
+              "action": "Sudda"
+            },
+            {
+              "keys": "U / Z",
+              "action": "Ångra"
+            },
+            {
+              "keys": "H",
+              "action": "Tips"
+            },
+            {
+              "keys": "Esc",
+              "action": "Pausmeny"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ordjakt",
+      "title": "Ordjakt",
+      "tagline": "Hunt words in four languages",
+      "description": "Seven word games in one: a Scrabble-style crossword board game (classic, feud, alfa, random, super and mini boards), word guessing, letter dice, the longest word, hangman, word search and crosswords. Play in English, Swedish, German or Italian against twelve rivals in a 40-level campaign through the morning paper, a café, a jazz club, the beach, the jungle, a train and more, with a boss every ten levels and the megaboss Babel at level 40. 2D and 3D boards, six difficulties from Super Easy to Insane, XP, stamina and strength, a demo mode and built-in help.",
+      "genre": "Word game",
+      "released": "2026-12-20",
+      "color": "#f2b544",
+      "cover": "ordjakt.jpg",
+      "players": "1",
+      "tags": ["word games", "crossword board", "word guess", "letter grid", "7 games", "4 languages", "40 levels", "bosses", "2D / 3D", "6 difficulties"],
+      "command": "ordjakt",
+      "args": ["-listen", "{address}", "-port", "{port}", "-data-dir", "{data}", "-trusted-proxies", "127.0.0.1/32,::1/128"],
+      "healthPath": "/healthz",
+      "highScores": {
+        "paths": ["/api/scores?difficulty=all"],
+        "list": "entries",
+        "name": "name",
+        "score": "score",
+        "date": "date",
+        "detail": "difficulty",
+        "submitPath": "/api/scores"
+      },
+      "controls": [
+        { "keys": "Mouse / touch", "action": "Drag tiles, select letters" },
+        { "keys": "Letters", "action": "Type words" },
+        { "keys": "Enter", "action": "Play the word" },
+        { "keys": "Backspace", "action": "Take back / erase" },
+        { "keys": "Space", "action": "Shuffle tiles" },
+        { "keys": "F4", "action": "Hint" },
+        { "keys": "F6", "action": "Toggle 2D / 3D" },
+        { "keys": "Esc", "action": "Pause menu" }
+      ],
+      "keys": {
+        "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight",
+        "a": "Enter", "b": "Backspace", "x": "Space", "y": "F4", "start": "Escape", "select": "F6"
+      },
+      "source": {
+        "repo": "https://github.com/rom/Ordjakt",
+        "build": "make build",
+        "install": ["bin/ordjakt:ordjakt"]
+      },
+      "translations": {
+        "sv": {
+          "tagline": "Ordjakt på fyra språk",
+          "description": "Sju ordspel i ett: ett korsordsbrädspel i Scrabble-stil (klassiskt, feud, alfa, slumpat, super och mini), ordgissning, bokstavstärningar, längsta ordet, hänga gubbe, ordletning och korsord. Spela på engelska, svenska, tyska eller italienska mot tolv rivaler i en kampanj på 40 nivåer genom morgontidningen, ett kafé, en jazzklubb, stranden, djungeln, ett tåg och mer, med en boss var tionde nivå och megabossen Babel på nivå 40. 2D- och 3D-bräden, sex svårighetsgrader från Superlätt till Galen, XP, uthållighet och styrka, demoläge och inbyggd hjälp.",
+          "genre": "Ordspel",
+          "players": "1",
+          "tags": ["ordspel", "korsordsbräde", "ordgissning", "bokstavsgryta", "7 spel", "4 språk", "40 nivåer", "bossar", "2D / 3D", "6 svårighetsgrader"],
+          "controls": [
+            { "keys": "Mus / pek", "action": "Dra brickor, välj bokstäver" },
+            { "keys": "Bokstäver", "action": "Skriv ord" },
+            { "keys": "Enter", "action": "Lägg ordet" },
+            { "keys": "Backsteg", "action": "Ta tillbaka / sudda" },
+            { "keys": "Mellanslag", "action": "Blanda brickorna" },
+            { "keys": "F4", "action": "Tips" },
+            { "keys": "F6", "action": "Växla 2D / 3D" },
+            { "keys": "Esc", "action": "Pausmeny" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "kortbordet",
+      "title": "Kortbordet",
+      "tagline": "Fifteen classic card games around one table",
+      "description": "Hearts (Hjärter), Whist, Spades, Plump, Skitgubbe, War, Vändåtta, Go Fish (Finns i sjön), Svarte Petter, Sevens (Sjuan), Blackjack, Rummy, Gin Rummy, 500 Rum (Fem hundra) and Kasino, with their common variants and custom rules, against chatty computer opponents or friends online. A 40-level campaign through a club, a garden, a café, a game room, a living room, the beach, the woods, the jungle and a lounge, with a boss every ten levels and the Card King at level 40. 2D and 3D tables, film sequences, music for every level, six difficulties from Super Easy to Insane, XP, stamina and strength.",
+      "genre": "Cards",
+      "released": "2026-12-20",
+      "color": "#e6b84f",
+      "cover": "kortbordet.jpg",
+      "players": "1-8 online",
+      "tags": [
+        "card games",
+        "15 games",
+        "40 levels",
+        "2D / 3D",
+        "online + chat",
+        "6 difficulties"
+      ],
+      "command": "kortbordet",
+      "args": [
+        "-listen",
+        "{address}",
+        "-port",
+        "{port}",
+        "-data-dir",
+        "{data}",
+        "-trusted-proxies",
+        "127.0.0.1/32,::1/128"
+      ],
+      "healthPath": "/healthz",
+      "highScores": {
+        "paths": [
+          "/api/scores?difficulty=all"
+        ],
+        "list": "entries",
+        "name": "name",
+        "score": "score",
+        "date": "date",
+        "detail": "difficulty",
+        "submitPath": "/api/scores"
+      },
+      "controls": [
+        {
+          "keys": "Mouse / touch",
+          "action": "Play a card, draw from a pile"
+        },
+        {
+          "keys": "Arrows + Space",
+          "action": "Choose a card or button and play it"
+        },
+        {
+          "keys": "H",
+          "action": "Hint"
+        },
+        {
+          "keys": "V",
+          "action": "2D / 3D view"
+        },
+        {
+          "keys": "T",
+          "action": "Chat"
+        },
+        {
+          "keys": "Esc",
+          "action": "Pause menu (hold to leave)"
+        }
+      ],
+      "keys": {
+        "up": "ArrowUp",
+        "down": "ArrowDown",
+        "left": "ArrowLeft",
+        "right": "ArrowRight",
+        "a": "Space",
+        "b": "KeyH",
+        "x": "KeyV",
+        "y": "KeyS",
+        "start": "Enter",
+        "select": "Escape"
+      },
+      "source": {
+        "repo": "https://github.com/rom/Kortbordet",
+        "build": "make build",
+        "install": [
+          "bin/kortbordet:kortbordet"
+        ]
+      },
+      "translations": {
+        "sv": {
+          "tagline": "Femton klassiska kortspel runt ett bord",
+          "description": "Hjärter, Whist, Spader, Plump, Skitgubbe, Krig, Vändåtta, Finns i sjön, Svarte Petter, Sjuan, Blackjack, Rummy, Gin Rummy, Fem hundra och Kasino, med vanliga varianter och egna regler, mot pratsamma datorspelare eller vänner online. En kampanj med 40 nivåer genom en klubb, en trädgård, ett kafé, ett spelrum, ett vardagsrum, stranden, skogen, djungeln och en lounge, med en boss var tionde nivå och Kortkungen på nivå 40. 2D- och 3D-bord, filmsekvenser, musik för varje nivå, sex svårighetsgrader från Superlätt till Galen, XP, uthållighet och styrka.",
+          "genre": "Kortspel",
+          "players": "1-8 online",
+          "tags": [
+            "kortspel",
+            "15 spel",
+            "40 nivåer",
+            "2D / 3D",
+            "online + chatt",
+            "6 svårighetsgrader"
+          ],
+          "controls": [
+            {
+              "keys": "Mus / pek",
+              "action": "Spela ett kort, dra från en hög"
+            },
+            {
+              "keys": "Piltangenter + Mellanslag",
+              "action": "Välj kort eller knapp och spela"
+            },
+            {
+              "keys": "H",
+              "action": "Tips"
+            },
+            {
+              "keys": "V",
+              "action": "2D- / 3D-vy"
+            },
+            {
+              "keys": "T",
+              "action": "Chatt"
+            },
+            {
+              "keys": "Esc",
+              "action": "Pausmeny (håll in för att lämna)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "brickbreaker",
+      "title": "BrickBreaker",
+      "tagline": "Smash every brick, beat every boss",
+      "description": "Arkanoid-style brick breaking in eight variants (Arkanoid, Classic, Progressive, Cavity, Double, Time Attack, Zen and Survival) across 40 levels with a boss every tenth level and a megaboss at level 40. Seven scenes, capsules, lasers and animal heroes riding the paddle, in 2D or 3D. Six difficulties from Super Easy to Insane, XP, stamina and strength.",
+      "genre": "Arcade",
+      "released": "2026-12-20",
+      "color": "#ff3d7f",
+      "cover": "brickbreaker.jpg",
+      "players": "1",
+      "tags": [
+        "breakout",
+        "8 variants",
+        "40 levels",
+        "bosses",
+        "2D/3D",
+        "6 difficulties",
+        "gamepad"
+      ],
+      "command": "brickbreaker",
+      "args": [
+        "-addr",
+        "{address}",
+        "-port",
+        "{port}",
+        "-data-dir",
+        "{data}",
+        "-trust-proxy=true"
+      ],
+      "healthPath": "/api/health",
+      "nativeGamepad": true,
+      "highScores": {
+        "paths": [
+          "/api/highscores?variant=all&difficulty=all"
+        ],
+        "list": "entries",
+        "name": "name",
+        "score": "score",
+        "date": "date",
+        "detail": "variant",
+        "submitPath": "/api/highscores"
+      },
+      "controls": [
+        {
+          "keys": "Left / Right, A / D, mouse or touch",
+          "action": "Move the paddle"
+        },
+        {
+          "keys": "Space",
+          "action": "Launch the ball / fire the laser"
+        },
+        {
+          "keys": "P / Esc",
+          "action": "Pause"
+        },
+        {
+          "keys": "V",
+          "action": "Toggle 2D / 3D view"
+        },
+        {
+          "keys": "M",
+          "action": "Mute"
+        },
+        {
+          "keys": "F",
+          "action": "Fullscreen"
+        },
+        {
+          "keys": "H",
+          "action": "Help"
+        }
+      ],
+      "keys": {
+        "left": "ArrowLeft",
+        "right": "ArrowRight",
+        "up": "ArrowUp",
+        "down": "ArrowDown",
+        "a": "Space",
+        "b": "KeyV",
+        "start": "Enter",
+        "select": "Escape"
+      },
+      "source": {
+        "repo": "https://github.com/rom/BrickBreaker",
+        "build": "make build",
+        "install": [
+          "bin/brickbreaker:brickbreaker"
+        ]
+      },
+      "translations": {
+        "sv": {
+          "tagline": "Krossa varje tegelsten, besegra varje boss",
+          "description": "Tegelkrossare i Arkanoid-stil i åtta varianter (Arkanoid, Klassisk, Progressiv, Kavitet, Dubbel, Tidsjakt, Zen och Överlevnad) genom 40 nivåer med en boss var tionde nivå och en megaboss på nivå 40. Sju miljöer, kapslar, laser och djurhjältar som rider på racketen, i 2D eller 3D. Sex svårighetsgrader från Superlätt till Galen, XP, uthållighet och styrka.",
+          "genre": "Arkad",
+          "players": "1",
+          "tags": [
+            "tegelkrossare",
+            "8 varianter",
+            "40 nivåer",
+            "bossar",
+            "2D/3D",
+            "6 svårighetsgrader",
+            "handkontroll"
+          ],
+          "controls": [
+            {
+              "keys": "Vänster / Höger, A / D, mus eller pek",
+              "action": "Flytta racketen"
+            },
+            {
+              "keys": "Mellanslag",
+              "action": "Skjut iväg bollen / avfyra lasern"
+            },
+            {
+              "keys": "P / Esc",
+              "action": "Paus"
+            },
+            {
+              "keys": "V",
+              "action": "Växla 2D- / 3D-vy"
+            },
+            {
+              "keys": "M",
+              "action": "Ljud av/på"
+            },
+            {
+              "keys": "F",
+              "action": "Helskärm"
+            },
+            {
+              "keys": "H",
+              "action": "Hjälp"
+            }
+          ]
+        }
+      }
     }
   ]
 }
