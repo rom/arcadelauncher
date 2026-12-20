@@ -1920,7 +1920,7 @@
         { "keys": "Esc", "action": "Pause menu" }
       ],
       "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "KeyU", "x": "KeyH", "y": "KeyV", "start": "Enter", "select": "Escape" },
-      "source": { "repo": "https://github.com/rom/KrazyKalaha", "ref": "claude/determined-albattani-fq552z", "build": "make build", "install": ["bin/krazykalaha:krazykalaha"] },
+      "source": { "repo": "https://github.com/rom/KrazyKalaha", "build": "make build", "install": ["bin/krazykalaha:krazykalaha"] },
       "translations": {
         "sv": {
           "tagline": "Så, fånga, bli galen",
