@@ -1,6 +1,6 @@
 # Arcade: usage
 
-The Arcade puts forty-five browser games in one cabinet. You get one menu, one
+The Arcade puts forty-six browser games in one cabinet. You get one menu, one
 player name, one chat, one hall of fame and one set of controls for all of
 them. The launcher is a single Go binary. It starts every game server,
 keeps it running, shows it in a frame and takes over again when you leave
@@ -60,6 +60,7 @@ See also [DESIGN.md](DESIGN.md) (how it works) and
 | Ordjakt | Word game | [rom/Ordjakt](https://github.com/rom/Ordjakt) |
 | Kortbordet | Cards | [rom/Kortbordet](https://github.com/rom/Kortbordet) |
 | BrickBreaker | Arcade | [rom/BrickBreaker](https://github.com/rom/BrickBreaker) |
+| GreatSisters | Platformer | [rom/GreatSisters](https://github.com/rom/GreatSisters) |
 
 ---
 
@@ -87,7 +88,7 @@ make run
 ```
 
 - `make build` builds `bin/arcade`.
-- `make games` clones and builds the forty-five games into `./games`.
+- `make games` clones and builds the forty-six games into `./games`.
 - `make run` starts the launcher on <http://127.0.0.1:8080>. Use
   `make run PORT=9000` for another port; the games then use 9001–9010.
 
