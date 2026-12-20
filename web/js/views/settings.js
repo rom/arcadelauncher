@@ -6,9 +6,10 @@ import { THEMES, themeById } from '../themes.js';
 import { BOSS_VIEWS, toggleBoss } from './boss.js';
 import { BUTTONS, BUTTON_LABELS, PRESETS, effectiveRemap, keyLabel, saveSettings } from '../settings.js';
 import { lockOn, isLocked, ownPin, anyLock, unlockSettings, change, newPin } from '../childlock.js';
-import { renameFolder, deleteFolder, setHidden, cleanName, FOLDER_NAME_MAX } from '../library.js';
-import { t, tp, th, LANGS, locale } from '../i18n.js';
+import { renameFolder, deleteFolder, setHidden, setFav, setFavFirst, setLayout, cleanName, LAYOUTS, FOLDER_NAME_MAX } from '../library.js';
+import { t, tp, th, N_, LANGS, locale } from '../i18n.js';
 import { setLanguage } from '../settings-actions.js';
+import { Flag } from '../flags.js';
 
 export function update(patch) {
   const s = { ...state.settings, ...patch };
@@ -186,17 +187,44 @@ function ChildLock() {
     </div>`;
 }
 
+const LAYOUT_HINT = {
+  showcase: N_('Showcase: the selected game large, the others in a row below.'),
+  big: N_('Big gallery: large pictures of every game in a grid.'),
+  small: N_('Small gallery: many small pictures at once.'),
+  table: N_('Table: one row per game with category, players, release date and record.'),
+};
+
 function Library() {
   const lib = state.settings.library;
   const [edit, setEdit] = useState(null);
   const [name, setName] = useState('');
   const title = (id) => { const g = state.games.find((x) => x.id === id); return g ? g.title : id; };
   const hidden = lib.hidden.filter((id) => state.games.some((g) => g.id === id));
+  const favs = lib.favs.filter((id) => state.games.some((g) => g.id === id));
+  const layout = state.settings.layout;
   return html`
     <div class="panel">
       <h2>${t('Game library')}</h2>
-      <p class="small">${th('Folders and hidden games, kept in this browser. In the games list, use {folders} and {hide} on a game, or drag its card onto a folder.', {
-        folders: html`<b>📁 ${t('Folders')}</b>`, hide: html`<b>🙈 ${t('Hide')}</b>` })}</p>
+      <p class="small">${th('The game list, favourites, folders and hidden games, kept in this browser. In the games list, use {fav}, {folders} and {hide} on a game, or drag its card onto a folder.', {
+        fav: html`<b>☆ ${t('Favourite')}</b>`, folders: html`<b>📁 ${t('Folders')}</b>`, hide: html`<b>🙈 ${t('Hide')}</b>` })}</p>
+      <div class="small">${t('Game list view')}</div>
+      <div class="row presets" role="radiogroup" aria-label=${t('Game list view')}>
+        ${LAYOUTS.map(([k, label, icon]) => html`
+          <button role="radio" aria-checked=${layout === k} class=${'btn small' + (layout === k ? ' active' : '')}
+            onClick=${() => { sfx.select(); setLayout(k); }}><span aria-hidden="true">${icon}</span> ${t(label)}</button>`)}
+      </div>
+      <p class="small">${t(LAYOUT_HINT[layout] || LAYOUT_HINT.showcase)} ${th('{v} in the games list switches the view.', { v: html`<kbd>V</kbd>` })}</p>
+      <label class="toggle">
+        <input type="checkbox" checked=${lib.favFirst} onChange=${(e) => { sfx.move(); setFavFirst(e.target.checked); }} />
+        <span class="sw"></span><span>${t('Favourites first')}<small>${t('Your favourites lead the game list, in every folder and sort order.')}</small></span>
+      </label>
+      <div class="small">⭐ ${t('Favourites')}</div>
+      ${favs.length === 0 && html`<p class="small">${t('None yet.')}</p>`}
+      <ul class="lib-list">
+        ${favs.map((id) => html`
+          <li key=${id}><span>★ ${title(id)}</span>
+            <button class="btn small ghost" onClick=${() => setFav(id, false)}>${t('Remove')}</button></li>`)}
+      </ul>
       <div class="small">${t('Folders')}</div>
       ${lib.folders.length === 0 && html`<p class="small">${t('None yet.')}</p>`}
       <ul class="lib-list">
@@ -231,9 +259,9 @@ function Language() {
       <div class="row presets" role="radiogroup" aria-label=${t('Language')}>
         <button role="radio" aria-checked=${cur === ''} class=${'btn small' + (cur === '' ? ' active' : '')} onClick=${() => pick('')}>${t('Automatic')}</button>
         ${LANGS.map(([k, label]) => html`
-          <button role="radio" aria-checked=${cur === k} lang=${k} class=${'btn small' + (cur === k ? ' active' : '')} onClick=${() => pick(k)}>${label}</button>`)}
+          <button role="radio" aria-checked=${cur === k} lang=${k} class=${'btn small lang-pick' + (cur === k ? ' active' : '')} onClick=${() => pick(k)}><${Flag} code=${k} /> ${label}</button>`)}
       </div>
-      <p class="small">${t('Automatic follows the browser\'s language. Stored in this browser.')}</p>
+      <p class="small">${t('Automatic follows the browser\'s language. Stored in this browser. The flags at the top of the screen switch it too.')}</p>
     </div>`;
 }
 

@@ -5,7 +5,7 @@ import { PRESETS } from './settings.js';
 const DEFAULT_KEYS = {
   ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right',
   KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right',
-  Enter: 'a', Space: 'a', Escape: 'b', Backspace: 'b', KeyQ: 'prev', KeyE: 'next', KeyF: 'x', KeyR: 'y', Tab: null,
+  Enter: 'a', Space: 'a', Escape: 'b', Backspace: 'b', KeyQ: 'prev', KeyE: 'next', KeyF: 'x', KeyR: 'y', KeyV: 'view', Tab: null,
 };
 const PAD = { 0: 'a', 1: 'b', 2: 'x', 3: 'y', 4: 'prev', 5: 'next', 8: 'select', 9: 'start', 12: 'up', 13: 'down', 14: 'left', 15: 'right' };
 

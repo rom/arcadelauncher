@@ -1,9 +1,9 @@
+import { LangFlags } from '../flags.js';
 import { html, useState, useRef, useEffect } from '../lib.js';
 import { api } from '../api.js';
 import { state, set } from '../store.js';
 import { sfx } from '../sfx.js';
-import { t, tp, LANGS } from '../i18n.js';
-import { setLanguage } from '../settings-actions.js';
+import { t, tp } from '../i18n.js';
 
 export function Join({ onJoined }) {
   const [name, setName] = useState(localStorage.getItem('arcade.lastName') || '');
@@ -51,11 +51,7 @@ export function Join({ onJoined }) {
           </button>
           <p class="hint">${t('2–16 letters, digits, spaces, - or _. Your name is shown to other players.')}</p>
         </form>
-        <div class="join-lang" role="radiogroup" aria-label=${t('Language')}>
-          ${LANGS.map(([k, label]) => html`
-            <button type="button" role="radio" aria-checked=${state.lang === k} class=${'link' + (state.lang === k ? ' on' : '')}
-              onClick=${() => setLanguage(k)}>${label}</button>`)}
-        </div>
+        <div class="join-lang"><${LangFlags} names /></div>
       </div>
     </div>`;
 }

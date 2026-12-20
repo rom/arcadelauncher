@@ -81,6 +81,7 @@ export function systemText(m) {
 export function Sidebar() {
   return html`
     <aside class=${'sidebar' + (state.sidebar ? '' : ' hidden')}>
+      <button class="side-close" aria-label=${t('Close')} title=${t('Close')} onClick=${() => set({ sidebar: false })}>✕</button>
       <${Online} />
       <${Chat} />
     </aside>`;

@@ -1,16 +1,16 @@
 # Arcade launcher
 
-One cabinet for thirty-four browser games, with a shared menu, a shared hall of
+One cabinet for forty browser games, with a shared menu, a shared hall of
 fame, chat, a list of who is online, and one set of keyboard and gamepad
 controls for every game. The launcher is a single static Go binary with a
 Preact UI. It starts each game's server, keeps it running, shows it in a
 frame and takes over again when you leave the game. Each game runs as its
 own sandboxed process in its own browser origin. And when someone walks
 by, the boss key (F8) pauses the game behind a spreadsheet, a slide deck, a
-report or a code wiki. Players can sort the games, put them in their own
-folders, hide the ones they never play, and lock games (and the settings)
+report or a code wiki. Players can mark favourites, pick a showcase,
+gallery or table view, sort the games, put them in their own folders, hide the ones they never play, and lock games (and the settings)
 behind a parent PIN, which can be reset from the command line. The menu
-speaks English and Swedish.
+speaks English and Swedish, switched with a flag.
 
 <p align="center">
   <img src="docs/images/arcade-games.webp" alt="The Arcade launcher: game picker, controls, online list and lobby chat" width="900">
@@ -52,6 +52,12 @@ speaks English and Swedish.
 | Grandmaster Go | Strategy | 1-2 | Go on 9×9, 13×13 or 19×19 against six masters, with eight rule sets | [rom/GrandmasterGo](https://github.com/rom/GrandmasterGo) |
 | Raccoon Rally | Platformer | 1 | Raccoon snack heists, gang fights, races and first-person joyrides; 40 levels | [rom/RaccoonRally](https://github.com/rom/RaccoonRally) |
 | Laser Cats | Action / party | 1 | Cat comedy: chase laser dots, knock things off tables, round up kittens; 40 levels | [rom/LaserCats](https://github.com/rom/LaserCats) |
+| Bastard Backgammon | Board game | 1-2 | Backgammon, Nackgammon and Hypergammon with the doubling cube and dirty tricks; 40 levels | [rom/BastardBackgammon](https://github.com/rom/BastardBackgammon) |
+| YaY – Yet another Yatzi | Dice game | 1-4 | Yatzy, Yahtzee and four more rule sets against animated opponents; 40 levels | [rom/Yay](https://github.com/rom/Yay) |
+| Ruthless Reversi | Board game | 1-2 | Othello in eight variants against twenty gloating rivals, in 2D or 3D; 40 levels | [rom/RuthlessReversi](https://github.com/rom/RuthlessReversi) |
+| Super Solitaire | Cards | 1 | 23 solitaire games, from Klondike and FreeCell to Spider and Pyramid; 40 levels | [rom/SuperSolitaire](https://github.com/rom/SuperSolitaire) |
+| Krazy Kalaha | Board game | 1 | Mancala in seven rule sets, with star, bomb and swirl pits; 40 levels | [rom/KrazyKalaha](https://github.com/rom/KrazyKalaha) |
+| TikTakTok | Board game | 1-2 | Tic-tac-toe and its family (connect four, gomoku, 3D qubic, ultimate) in nine variants; 40 levels | [rom/TikTakTok](https://github.com/rom/TikTakTok) |
 
 ## Quick start
 
@@ -69,7 +75,7 @@ make games
 make run
 ```
 
-The first command builds `bin/arcade`. The second clones and builds the thirty-four
+The first command builds `bin/arcade`. The second clones and builds the forty
 games into `./games`. The third starts the launcher. Open
 <http://localhost:8080/>, choose a player name and press **Insert coin**.
 
