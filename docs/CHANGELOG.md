@@ -8,6 +8,13 @@ no version numbers yet, so each entry is dated and names its pull request.
 
 ### Added
 
+- **Games.** GreatSisters, with cover and Swedish catalog texts; it also
+  opens in the arcade's language. The arcade now has forty-six games.
+
+## 2026-12-20 ([#22](https://github.com/rom/arcadelauncher/pull/22))
+
+### Added
+
 - **Games follow the arcade's language.** Games that speak several
   languages open in the arcade's language, even if another one was picked
   inside the game earlier. The catalog's new `language` field says where a

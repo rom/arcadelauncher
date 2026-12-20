@@ -1,6 +1,6 @@
 # Arcade launcher
 
-One cabinet for forty-five browser games, with a shared menu, a shared hall of
+One cabinet for forty-six browser games, with a shared menu, a shared hall of
 fame, chat, a list of who is online, and one set of keyboard and gamepad
 controls for every game. The launcher is a single static Go binary with a
 Preact UI. It starts each game's server, keeps it running, shows it in a
@@ -65,6 +65,7 @@ that speak both open in the arcade's language.
 | Ordjakt | Word game | 1 | Seven word games (crossword board, hangman, word search…) in English, Swedish, German or Italian; 40 levels | [rom/Ordjakt](https://github.com/rom/Ordjakt) |
 | Kortbordet | Cards | 1-8 online | Fifteen classic card games (Hearts, Whist, Gin Rummy, Kasino…) against the computer or friends online; 40 levels | [rom/Kortbordet](https://github.com/rom/Kortbordet) |
 | BrickBreaker | Arcade | 1 | Brick breaking in eight variants with bosses, capsules and lasers, in 2D or 3D; 40 levels | [rom/BrickBreaker](https://github.com/rom/BrickBreaker) |
+| GreatSisters | Platformer | 1-2 | Two sisters in a dream world, alone or together on one screen; eight worlds with a boss each, 40 levels | [rom/GreatSisters](https://github.com/rom/GreatSisters) |
 
 ## Quick start
 
@@ -82,7 +83,7 @@ make games
 make run
 ```
 
-The first command builds `bin/arcade`. The second clones and builds the forty-five
+The first command builds `bin/arcade`. The second clones and builds the forty-six
 games into `./games`. The third starts the launcher. Open
 <http://localhost:8080/>, choose a player name and press **Insert coin**.
 
