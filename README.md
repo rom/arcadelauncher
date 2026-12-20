@@ -1,6 +1,6 @@
 # Arcade launcher
 
-One cabinet for thirty-nine browser games, with a shared menu, a shared hall of
+One cabinet for forty browser games, with a shared menu, a shared hall of
 fame, chat, a list of who is online, and one set of keyboard and gamepad
 controls for every game. The launcher is a single static Go binary with a
 Preact UI. It starts each game's server, keeps it running, shows it in a
@@ -57,6 +57,7 @@ speaks English and Swedish, switched with a flag.
 | Ruthless Reversi | Board game | 1-2 | Othello in eight variants against twenty gloating rivals, in 2D or 3D; 40 levels | [rom/RuthlessReversi](https://github.com/rom/RuthlessReversi) |
 | Super Solitaire | Cards | 1 | 23 solitaire games, from Klondike and FreeCell to Spider and Pyramid; 40 levels | [rom/SuperSolitaire](https://github.com/rom/SuperSolitaire) |
 | Krazy Kalaha | Board game | 1 | Mancala in seven rule sets, with star, bomb and swirl pits; 40 levels | [rom/KrazyKalaha](https://github.com/rom/KrazyKalaha) |
+| TikTakTok | Board game | 1-2 | Tic-tac-toe and its family (connect four, gomoku, 3D qubic, ultimate) in nine variants; 40 levels | [rom/TikTakTok](https://github.com/rom/TikTakTok) |
 
 ## Quick start
 
@@ -74,7 +75,7 @@ make games
 make run
 ```
 
-The first command builds `bin/arcade`. The second clones and builds the thirty-nine
+The first command builds `bin/arcade`. The second clones and builds the forty
 games into `./games`. The third starts the launcher. Open
 <http://localhost:8080/>, choose a player name and press **Insert coin**.
 

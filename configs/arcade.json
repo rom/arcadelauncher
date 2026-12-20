@@ -1940,6 +1940,56 @@
           ]
         }
       }
+    },
+    {
+      "id": "tiktaktok",
+      "title": "TikTakTok",
+      "tagline": "Noughts and crosses, all grown up",
+      "description": "Tic-tac-toe and its whole family: classic 3×3, misère, fading marks, wild X-or-O, 4×4, connect four, gomoku, 3D qubic and ultimate tic-tac-toe. Battle ten characters across a 40-level campaign in a jazz club, a garden, a café, a game room, a living room, a beach, the woods, the jungle, a lounge and a railway station, with a boss every ten levels and a cosmic megaboss at level 40. 2D and 3D boards, six difficulties from Super Easy to Insane, XP, stamina and strength, a demo mode and built-in help.",
+      "genre": "Board game",
+      "released": "2026-12-20",
+      "color": "#ff5277",
+      "cover": "tiktaktok.jpg",
+      "players": "1-2",
+      "tags": ["tic-tac-toe", "gomoku", "connect four", "9 variants", "40 levels", "bosses", "2D / 3D", "6 difficulties", "gamepad"],
+      "command": "tiktaktok",
+      "args": ["-listen", "{address}", "-port", "{port}", "-data-dir", "{data}", "-trusted-proxies", "127.0.0.1/32,::1/128"],
+      "healthPath": "/healthz",
+      "nativeGamepad": true,
+      "highScores": {
+        "paths": ["/api/scores?difficulty=all"],
+        "list": "entries", "name": "name", "score": "score", "date": "date", "detail": "difficulty",
+        "submitPath": "/api/scores"
+      },
+      "controls": [
+        { "keys": "Mouse / touch", "action": "Place a mark" },
+        { "keys": "Arrows", "action": "Move the cursor" },
+        { "keys": "Space / Enter", "action": "Place a mark" },
+        { "keys": "U", "action": "Undo" },
+        { "keys": "H", "action": "Hint" },
+        { "keys": "V", "action": "Toggle 2D / 3D view" },
+        { "keys": "Esc", "action": "Pause menu" }
+      ],
+      "keys": { "up": "ArrowUp", "down": "ArrowDown", "left": "ArrowLeft", "right": "ArrowRight", "a": "Space", "b": "KeyU", "x": "KeyH", "y": "KeyV", "start": "Enter", "select": "Escape" },
+      "source": { "repo": "https://github.com/rom/TikTakTok", "build": "make build", "install": ["bin/tiktaktok:tiktaktok"] },
+      "translations": {
+        "sv": {
+          "tagline": "Tre i rad, fast på riktigt",
+          "description": "Tre i rad och hela dess släkt: klassiskt 3×3, misère, blekande markeringar, valfritt X eller O, 4×4, fyra i rad, luffarschack, 3D-qubic och ultimate tre i rad. Möt tio figurer i en kampanj på 40 nivåer på en jazzklubb, i en trädgård, på ett kafé, i ett spelrum, i ett vardagsrum, på en strand, i skogen, i djungeln, i en lounge och på en järnvägsstation, med en boss var tionde nivå och en kosmisk megaboss på nivå 40. 2D- och 3D-bräden, sex svårighetsgrader från Superlätt till Galen, XP, uthållighet och styrka, demoläge och inbyggd hjälp.",
+          "genre": "Brädspel",
+          "players": "1-2",
+          "tags": ["tre i rad", "luffarschack", "fyra i rad", "9 varianter", "40 nivåer", "bossar", "2D / 3D", "6 svårighetsgrader", "handkontroll"],
+          "controls": [
+            { "keys": "Mus / pek", "action": "Sätt en markering" },
+            { "keys": "Piltangenter", "action": "Flytta markören" },
+            { "keys": "Mellanslag / Enter", "action": "Sätt en markering" },
+            { "keys": "U", "action": "Ångra" },
+            { "keys": "H", "action": "Tips" },
+            { "keys": "V", "action": "Växla 2D- / 3D-vy" },
+            { "keys": "Esc", "action": "Pausmeny" }
+          ]
+        }
+      }
     }
   ]
 }

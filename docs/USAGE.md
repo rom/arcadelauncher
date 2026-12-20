@@ -1,6 +1,6 @@
 # Arcade: usage
 
-The Arcade puts thirty-nine browser games in one cabinet. You get one menu, one
+The Arcade puts forty browser games in one cabinet. You get one menu, one
 player name, one chat, one hall of fame and one set of controls for all of
 them. The launcher is a single Go binary. It starts every game server,
 keeps it running, shows it in a frame and takes over again when you leave
@@ -54,6 +54,7 @@ See also [DESIGN.md](DESIGN.md) (how it works) and
 | Ruthless Reversi | Board game | [rom/RuthlessReversi](https://github.com/rom/RuthlessReversi) |
 | Super Solitaire | Cards | [rom/SuperSolitaire](https://github.com/rom/SuperSolitaire) |
 | Krazy Kalaha | Board game | [rom/KrazyKalaha](https://github.com/rom/KrazyKalaha) |
+| TikTakTok | Board game | [rom/TikTakTok](https://github.com/rom/TikTakTok) |
 
 ---
 
@@ -81,7 +82,7 @@ make run
 ```
 
 - `make build` builds `bin/arcade`.
-- `make games` clones and builds the thirty-nine games into `./games`.
+- `make games` clones and builds the forty games into `./games`.
 - `make run` starts the launcher on <http://127.0.0.1:8080>. Use
   `make run PORT=9000` for another port; the games then use 9001–9010.
 

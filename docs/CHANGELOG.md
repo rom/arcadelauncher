@@ -27,9 +27,9 @@ no version numbers yet, so each entry is dated and names its pull request.
 - **Language flags.** Language flags in the top bar and on the join screen
   switch the language in one click. Settings → Language still offers
   Automatic.
-- **Games.** Bastard Backgammon, Yay, Ruthless Reversi, Super Solitaire and
-  Krazy Kalaha, with Swedish catalog texts. The arcade now has thirty-nine
-  games. Krazy Kalaha is built from its branch
+- **Games.** Bastard Backgammon, Yay, Ruthless Reversi, Super Solitaire,
+  Krazy Kalaha and TikTakTok, with Swedish catalog texts. The arcade now has
+  forty games. Krazy Kalaha is built from its branch
   `claude/determined-albattani-fq552z` (`source.ref`) until that is merged.
 
 ### Fixed
