@@ -8,6 +8,14 @@ no version numbers yet, so each entry is dated and names its pull request.
 
 ### Added
 
+- **Games.** Hnefa!, SuperSudoku, Ordjakt, Kortbordet and BrickBreaker, with
+  covers and Swedish catalog texts. Word game and Arcade are new categories.
+  The arcade now has forty-five games.
+
+## 2026-12-20 ([#20](https://github.com/rom/arcadelauncher/pull/20))
+
+### Added
+
 - **Favourites.**
   - Mark games with **☆ Favourite**, by dragging a card onto **⭐ Favourites**,
     or with the star in the table.

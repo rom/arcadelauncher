@@ -1,6 +1,6 @@
 # Arcade launcher
 
-One cabinet for forty browser games, with a shared menu, a shared hall of
+One cabinet for forty-five browser games, with a shared menu, a shared hall of
 fame, chat, a list of who is online, and one set of keyboard and gamepad
 controls for every game. The launcher is a single static Go binary with a
 Preact UI. It starts each game's server, keeps it running, shows it in a
@@ -58,6 +58,11 @@ speaks English and Swedish, switched with a flag.
 | Super Solitaire | Cards | 1 | 23 solitaire games, from Klondike and FreeCell to Spider and Pyramid; 40 levels | [rom/SuperSolitaire](https://github.com/rom/SuperSolitaire) |
 | Krazy Kalaha | Board game | 1 | Mancala in seven rule sets, with star, bomb and swirl pits; 40 levels | [rom/KrazyKalaha](https://github.com/rom/KrazyKalaha) |
 | TikTakTok | Board game | 1-2 | Tic-tac-toe and its family (connect four, gomoku, 3D qubic, ultimate) in nine variants; 40 levels | [rom/TikTakTok](https://github.com/rom/TikTakTok) |
+| Hnefa! | Board game | 1-2 | Hnefatafl, the Viking king's table, in eight rule sets from 7×7 to 19×19; 40 levels | [rom/Hnefa](https://github.com/rom/Hnefa) |
+| SuperSudoku | Puzzle | 1 | Sudoku in grids from 4×4 to 16×16 and many variants (killer, jigsaw, windoku…); 40 levels through a year in Japan | [rom/SuperSudoku](https://github.com/rom/SuperSudoku) |
+| Ordjakt | Word game | 1 | Seven word games (crossword board, hangman, word search…) in English, Swedish, German or Italian; 40 levels | [rom/Ordjakt](https://github.com/rom/Ordjakt) |
+| Kortbordet | Cards | 1-8 online | Fifteen classic card games (Hearts, Whist, Gin Rummy, Kasino…) against the computer or friends online; 40 levels | [rom/Kortbordet](https://github.com/rom/Kortbordet) |
+| BrickBreaker | Arcade | 1 | Brick breaking in eight variants with bosses, capsules and lasers, in 2D or 3D; 40 levels | [rom/BrickBreaker](https://github.com/rom/BrickBreaker) |
 
 ## Quick start
 
@@ -75,7 +80,7 @@ make games
 make run
 ```
 
-The first command builds `bin/arcade`. The second clones and builds the forty
+The first command builds `bin/arcade`. The second clones and builds the forty-five
 games into `./games`. The third starts the launcher. Open
 <http://localhost:8080/>, choose a player name and press **Insert coin**.
 
