@@ -17,7 +17,7 @@ no version numbers yet, so each entry is dated and names its pull request.
 - A game whose score list is `null` while it is empty (as Go servers write
   an empty list) no longer counts as a failed hall of fame update.
 
-## 2026-12-21 ([#23](https://github.com/rom/arcadelauncher/pull/23))
+## 2026-12-20 ([#23](https://github.com/rom/arcadelauncher/pull/23))
 
 ### Added
 
