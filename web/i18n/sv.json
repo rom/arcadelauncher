@@ -470,5 +470,6 @@
   "Largest": "Störst",
   "Makes the menus, buttons and texts of the arcade bigger or smaller, for screens that are hard to read. Stored in this browser; the games keep their own sizes.": "Gör arkadens menyer, knappar och texter större eller mindre, för skärmar som är svåra att läsa. Sparas i den här webbläsaren; spelen behåller sina egna storlekar.",
   "Small": "Liten",
-  "Text size": "Textstorlek"
+  "Text size": "Textstorlek",
+  "Play {game}": "Spela {game}"
 }

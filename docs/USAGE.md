@@ -113,7 +113,7 @@ those games. Run `scripts/build-games.sh -h` for all options.
 
 | Area | What it does |
 |------|--------------|
-| **Games** | The big hero shows the selected game: description, controls, the arcade record and its state (ready, starting, crashed, unavailable). The rail at the bottom lists the games of the open folder, in the chosen order. The other game list views (see below) show the games as a gallery or a table instead. |
+| **Games** | The big hero shows the selected game: description, controls, the arcade record and its state (ready, starting, crashed, unavailable). The rail at the bottom lists the games of the open folder, in the chosen order. The other game list views (see below) show the games as a gallery or a table instead. Click the selected game's picture (or the selected card) to play it, like **Play**. |
 | **Hall of Fame** | Best scores of every game and the arcade champions. A gold medal is worth 3 points, silver 2 and bronze 1. |
 | **Settings** | Player name, language, the shared key mapping, gamepad, leaving games, boss mode, child lock, game library, theme, look, sound and chat. |
 | **Online** | Who is in the arcade and what they are playing. |

@@ -614,3 +614,16 @@ select option { background: #160c30; color: #eee; }
 
 /* --- text size ---------------------------------------------------------------- */
 .text-sizes .aa { font-weight: 800; line-height: 1; display: inline-block; min-width: 1em; text-align: center; }
+
+/* --- the selected game's picture starts it ------------------------------------------- */
+.playable { cursor: pointer; }
+.media-play { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; display: grid; place-items: center;
+  background: rgb(var(--shade) / .55); border: 2px solid color-mix(in srgb, var(--accent) 80%, white); box-shadow: 0 0 30px color-mix(in srgb, var(--accent) 60%, transparent);
+  opacity: 0; transform: scale(.85); transition: opacity .2s, transform .2s; pointer-events: none; backdrop-filter: blur(4px); }
+.media-play svg { width: 34px; height: 34px; margin-left: 4px; fill: var(--ink-strong); }
+.playable:hover .media-play { opacity: 1; transform: none; }
+.hero-media:not(.playable) .media-play, .selbar-media:not(.playable) .media-play { display: none; }
+.selbar-media .media-play { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
+.selbar-media .media-play svg { width: 20px; height: 20px; margin-left: 2px; }
+/* touch screens have no hover: show a small ▶ all the time */
+@media (hover: none) { .playable .media-play { opacity: .8; transform: scale(.7); } }
