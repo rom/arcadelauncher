@@ -215,14 +215,23 @@ function PlayRow({ g, onPlay }) {
     </div>`;
 }
 
+// The selected game's picture starts it, like the Play button (unless the
+// game could not be started). A ▶ shows on hover.
+function playableMedia(g, onPlay) {
+  if (g.state === 'failed') return {};
+  return { role: 'button', title: t('Play {game}', { game: g.title }), 'aria-label': t('Play {game}', { game: g.title }), onClick: () => onPlay(g) };
+}
+const MEDIA_PLAY = html`<span class="media-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" /></svg></span>`;
+
 // Hero: the selected game in full (the showcase view).
 function Hero({ g, onPlay }) {
   const tx = gameText(g);
   return html`
     <div class="hero" key=${g.id}>
-      <div class="hero-media">
+      <div class=${'hero-media' + (g.state === 'failed' ? '' : ' playable')} ...${playableMedia(g, onPlay)}>
         <${Cover} game=${g} big />
         <div class="hero-shade"></div>
+        ${MEDIA_PLAY}
         ${isLocked(g.id) && html`<div class="hero-lock" title=${t('Locked: asks for a PIN')}>🔒</div>`}
       </div>
       <div class="hero-info">
@@ -258,7 +267,7 @@ function SelBar({ g, onPlay }) {
   const tx = gameText(g);
   return html`
     <div class="selbar" key="selbar">
-      <div class="selbar-media"><${Cover} game=${g} />${isLocked(g.id) && html`<span class="card-lock">🔒</span>`}</div>
+      <div class=${'selbar-media' + (g.state === 'failed' ? '' : ' playable')} ...${playableMedia(g, onPlay)}><${Cover} game=${g} />${MEDIA_PLAY}${isLocked(g.id) && html`<span class="card-lock">🔒</span>`}</div>
       <div class="selbar-info">
         <${Chips} g=${g} tx=${tx} max=${2} />
         <h1 class="sel-title">${g.title}</h1>

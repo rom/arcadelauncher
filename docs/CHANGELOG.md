@@ -8,6 +8,14 @@ no version numbers yet, so each entry is dated and names its pull request.
 
 ### Added
 
+- **Click the picture to play.** Clicking the selected game's picture, the
+  big one in the showcase or the one above the galleries and the table,
+  starts the game like the Play button. A ▶ shows on hover.
+
+## 2026-12-21 ([#24](https://github.com/rom/arcadelauncher/pull/24))
+
+### Added
+
 - **Games.** GeoQuiz, the geography quiz, with cover and Swedish catalog
   texts; it opens in the arcade's language. Quiz is a new category. The
   arcade now has forty-seven games.
