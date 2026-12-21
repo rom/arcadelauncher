@@ -8,6 +8,19 @@ no version numbers yet, so each entry is dated and names its pull request.
 
 ### Added
 
+- **Games.** GeoQuiz, the geography quiz, with cover and Swedish catalog
+  texts; it opens in the arcade's language. Quiz is a new category. The
+  arcade now has forty-seven games.
+
+### Fixed
+
+- A game whose score list is `null` while it is empty (as Go servers write
+  an empty list) no longer counts as a failed hall of fame update.
+
+## 2026-12-20 ([#23](https://github.com/rom/arcadelauncher/pull/23))
+
+### Added
+
 - **Games.** GreatSisters, with cover and Swedish catalog texts; it also
   opens in the arcade's language. The arcade now has forty-six games.
 

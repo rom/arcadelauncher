@@ -2809,6 +2809,141 @@
           ]
         }
       }
+    },
+    {
+      "id": "geoquiz",
+      "title": "GeoQuiz",
+      "tagline": "The quirky geography quiz",
+      "description": "Capitals, flags, mountains, rivers, landmarks and very odd facts on a spinning 3D globe, hosted by Professor Atlas Owlington. Multiple choice, drop a pin, click the country or estimate a number, with every answer shown on the map. Twelve rulesets (Classic, Time Attack, Survival, Globe-onaire, Map Hunter, Flag Frenzy, Pub Quiz, Buzzer Battle and more), the whole world or any continent, region or country, a 100-level World Tour with a boss in each of its ten worlds, six difficulties, computer rivals, pass-and-play, buzzer parties on one keyboard and online rooms.",
+      "genre": "Quiz",
+      "released": "2026-12-21",
+      "color": "#e8743b",
+      "cover": "geoquiz.jpg",
+      "players": "1-12",
+      "tags": [
+        "geography",
+        "quiz",
+        "12 rulesets",
+        "100 levels",
+        "bosses",
+        "6 difficulties",
+        "online"
+      ],
+      "command": "geoquiz",
+      "args": [
+        "-listen",
+        "{address}",
+        "-port",
+        "{port}",
+        "-data-dir",
+        "{data}",
+        "-trust-proxy-headers=true"
+      ],
+      "healthPath": "/healthz",
+      "highScores": {
+        "paths": [
+          "/api/highscores?variant=all&difficulty=all"
+        ],
+        "list": "entries",
+        "name": "name",
+        "score": "score",
+        "date": "date",
+        "detail": "variant",
+        "submitPath": "/api/highscores"
+      },
+      "language": {
+        "storage": "geoquiz.settings.v1",
+        "field": "lang",
+        "create": true
+      },
+      "controls": [
+        {
+          "keys": "Mouse / touch",
+          "action": "Answer, place pins"
+        },
+        {
+          "keys": "1 – 5",
+          "action": "Choose an answer"
+        },
+        {
+          "keys": "Enter",
+          "action": "Confirm / next"
+        },
+        {
+          "keys": "H",
+          "action": "Hint"
+        },
+        {
+          "keys": "A L Z M",
+          "action": "Buzzers (party)"
+        },
+        {
+          "keys": "Esc",
+          "action": "Pause / back"
+        }
+      ],
+      "keys": {
+        "up": "ArrowUp",
+        "down": "ArrowDown",
+        "left": "ArrowLeft",
+        "right": "ArrowRight",
+        "a": "Enter",
+        "b": "KeyH",
+        "x": "Digit1",
+        "y": "Digit2",
+        "start": "Enter",
+        "select": "Escape"
+      },
+      "source": {
+        "repo": "https://github.com/rom/GeoQuiz",
+        "build": "make build",
+        "install": [
+          "bin/geoquiz:geoquiz"
+        ]
+      },
+      "translations": {
+        "sv": {
+          "tagline": "Den knasiga geografifrågesporten",
+          "description": "Huvudstäder, flaggor, berg, floder, landmärken och väldigt udda fakta på en snurrande 3D-jordglob, med professor Atlas Owlington som programledare. Flerval, sätt en nål, klicka på landet eller uppskatta ett tal, och varje svar visas på kartan. Tolv spelvarianter (Klassisk, Tidsjakt, Överlevnad, Globmiljonären, Kartjägaren, Flaggfeber, Pubquiz, Knappduellen med flera), hela världen eller valfri kontinent, region eller land, Världsturnén med 100 nivåer och en boss i var och en av dess tio världar, sex svårighetsgrader, datormotståndare, turas om, knappfester vid ett tangentbord och onlinerum.",
+          "genre": "Frågesport",
+          "players": "1-12",
+          "tags": [
+            "geografi",
+            "frågesport",
+            "12 spelvarianter",
+            "100 nivåer",
+            "bossar",
+            "6 svårighetsgrader",
+            "online"
+          ],
+          "controls": [
+            {
+              "keys": "Mus / pek",
+              "action": "Svara, sätt nålar"
+            },
+            {
+              "keys": "1 – 5",
+              "action": "Välj svar"
+            },
+            {
+              "keys": "Enter",
+              "action": "Bekräfta / nästa"
+            },
+            {
+              "keys": "H",
+              "action": "Ledtråd"
+            },
+            {
+              "keys": "A L Z M",
+              "action": "Knappar (fest)"
+            },
+            {
+              "keys": "Esc",
+              "action": "Paus / tillbaka"
+            }
+          ]
+        }
+      }
     }
   ]
 }
