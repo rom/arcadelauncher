@@ -260,7 +260,11 @@ func listAt(v any, path []string) []any {
 			}
 			return out
 		}
-		return listAt(t[seg], path[1:])
+		x, ok := t[seg]
+		if ok && x == nil && len(path) == 1 {
+			return []any{} // "entries": null, as Go writes an empty list
+		}
+		return listAt(x, path[1:])
 	case []any:
 		if seg == "*" {
 			out := []any{}

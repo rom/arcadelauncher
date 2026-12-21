@@ -45,6 +45,12 @@ func TestExtractShapes(t *testing.T) {
 			spec: config.HighScores{Name: "name", Score: "score"},
 			want: []Entry{{Name: "Eve", Score: 9}},
 		},
+		{
+			name: "null list is empty",
+			body: `{"entries":null}`,
+			spec: config.HighScores{List: "entries", Name: "name", Score: "score"},
+			want: nil,
+		},
 	}
 	for _, c := range cases {
 		got, err := Extract([]byte(c.body), c.spec)
@@ -64,6 +70,9 @@ func TestExtractShapes(t *testing.T) {
 	}
 	if _, err := Extract([]byte(`{"x":1}`), config.HighScores{List: "scores", Name: "n", Score: "s"}); err == nil {
 		t.Errorf("missing list not reported")
+	}
+	if _, err := Extract([]byte(`{"entries":{"x":null}}`), config.HighScores{List: "entries.x.y", Name: "n", Score: "s"}); err == nil {
+		t.Errorf("null in the middle of the path taken as an empty list")
 	}
 	if _, err := Extract([]byte(`not json`), config.HighScores{}); err == nil {
 		t.Errorf("invalid JSON accepted")
