@@ -589,7 +589,7 @@ func (c *Config) Validate() error {
 		bad("logFormat must be text or json")
 	}
 	if !slices.Contains(Themes, c.Theme) {
-		bad("theme must be one of " + strings.Join(Themes, ", "))
+		bad("theme must be one of %s", strings.Join(Themes, ", "))
 	}
 	if c.MaxBodyBytes < 1024 || c.MaxBodyBytes > 1<<20 {
 		bad("maxBodyBytes must be between 1 KiB and 1 MiB")
