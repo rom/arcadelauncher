@@ -11,6 +11,14 @@ no version numbers yet, so each entry is dated and names its pull request.
 - **Click the picture to play.** Clicking the selected game's picture, the
   big one in the showcase or the one above the galleries and the table,
   starts the game like the Play button. A ▶ shows on hover.
+- **Games.** NoMemory, the memory game, with cover and Swedish catalog
+  texts; it opens in the arcade's language. Memory is a new category. The
+  arcade now has forty-eight games. NoMemory is built from its branch
+  `claude/eloquent-hamilton-w6k6ku` (`source.ref`) until that is merged.
+
+### Fixed
+
+- `make test` no longer stops in `go vet` with Go 1.27.
 
 ## 2026-12-21 ([#24](https://github.com/rom/arcadelauncher/pull/24))
 

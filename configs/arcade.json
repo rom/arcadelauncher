@@ -2944,6 +2944,137 @@
           ]
         }
       }
+    },
+    {
+      "id": "nomemory",
+      "title": "NoMemory",
+      "tagline": "The memory game you will never remember",
+      "description": "Find the pairs before a goldfish, a gnome or an elephant does. 216 cards for kids and grown-ups, nine rulesets, seven places and a tour of 35 levels, alone, together or online, in 2D and 3D.",
+      "genre": "Memory",
+      "released": "2026-12-22",
+      "color": "#ff4f81",
+      "cover": "nomemory.jpg",
+      "players": "1-6",
+      "tags": [
+        "2D and 3D",
+        "online",
+        "35 levels",
+        "6 difficulties"
+      ],
+      "command": "nomemory",
+      "args": [
+        "-listen",
+        "{address}",
+        "-port",
+        "{port}",
+        "-data-dir",
+        "{data}",
+        "-trusted-proxies",
+        "127.0.0.1/32,::1/128"
+      ],
+      "healthPath": "/healthz",
+      "highScores": {
+        "paths": [
+          "/api/scores?difficulty=all"
+        ],
+        "list": "entries",
+        "name": "name",
+        "score": "score",
+        "date": "date",
+        "detail": "difficulty",
+        "submitPath": "/api/scores"
+      },
+      "controls": [
+        {
+          "keys": "Mouse / touch",
+          "action": "Turn a card"
+        },
+        {
+          "keys": "Arrows + Space",
+          "action": "Move and turn"
+        },
+        {
+          "keys": "H",
+          "action": "Hint"
+        },
+        {
+          "keys": "V",
+          "action": "2D / 3D"
+        },
+        {
+          "keys": "S",
+          "action": "Sound"
+        },
+        {
+          "keys": "Esc / P",
+          "action": "Pause"
+        }
+      ],
+      "keys": {
+        "up": "ArrowUp",
+        "down": "ArrowDown",
+        "left": "ArrowLeft",
+        "right": "ArrowRight",
+        "a": "Space",
+        "b": "KeyH",
+        "x": "KeyV",
+        "y": "KeyS",
+        "start": "Enter",
+        "select": "Escape"
+      },
+      "language": {
+        "storage": "nomemory.settings.v1",
+        "field": "lang",
+        "create": true
+      },
+      "source": {
+        "repo": "https://github.com/rom/NoMemory",
+        "ref": "claude/eloquent-hamilton-w6k6ku",
+        "build": "make build",
+        "install": [
+          "bin/nomemory:nomemory"
+        ]
+      },
+      "translations": {
+        "sv": {
+          "tagline": "Memoryspelet du aldrig kommer ihåg",
+          "description": "Hitta paren före en guldfisk, en tomte eller en elefant. 216 kort för barn och vuxna, nio regelverk, sju platser och en turné på 35 banor, ensam, tillsammans eller på nätet, i 2D och 3D.",
+          "genre": "Memory",
+          "players": "1-6",
+          "tags": [
+            "2D och 3D",
+            "på nätet",
+            "35 banor",
+            "6 svårighetsgrader"
+          ],
+          "controls": [
+            {
+              "keys": "Mus / pek",
+              "action": "Vänd ett kort"
+            },
+            {
+              "keys": "Piltangenter + Mellanslag",
+              "action": "Flytta och vänd"
+            },
+            {
+              "keys": "H",
+              "action": "Ledtråd"
+            },
+            {
+              "keys": "V",
+              "action": "2D / 3D"
+            },
+            {
+              "keys": "S",
+              "action": "Ljud"
+            },
+            {
+              "keys": "Esc / P",
+              "action": "Paus"
+            }
+          ]
+        }
+      }
     }
   ]
 }
