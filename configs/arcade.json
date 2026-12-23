@@ -3443,6 +3443,159 @@
           ]
         }
       }
+    },
+    {
+      "id": "donutdash",
+      "title": "Donut Dash",
+      "tagline": "One shark. One mole. All the snacks.",
+      "description": "Meg the Megalodon and Bob the Mole take back the world's stolen lunches in 3D: eat, fight, race and build robots through 40 levels, twelve bosses and a very big lava dragon.",
+      "genre": "Action",
+      "categories": [
+        "action",
+        "platformer",
+        "racing"
+      ],
+      "features": [
+        "single",
+        "local",
+        "online",
+        "coop",
+        "versus",
+        "3d"
+      ],
+      "released": "2026-12-23",
+      "color": "#ff5fa2",
+      "cover": "donutdash.jpg",
+      "players": "1-8",
+      "tags": [
+        "40 levels",
+        "12 bosses",
+        "6 difficulties",
+        "online"
+      ],
+      "command": "donutdash",
+      "args": [
+        "-listen",
+        "{address}",
+        "-port",
+        "{port}",
+        "-data-dir",
+        "{data}",
+        "-trusted-proxies",
+        "127.0.0.1/32,::1/128"
+      ],
+      "healthPath": "/healthz",
+      "idleStop": "30m",
+      "nativeGamepad": true,
+      "highScores": {
+        "paths": [
+          "/api/scores?difficulty=all"
+        ],
+        "list": "scores",
+        "name": "name",
+        "score": "score",
+        "date": "date",
+        "detail": "difficulty",
+        "submitPath": "/api/scores"
+      },
+      "controls": [
+        {
+          "keys": "W A S D / arrows",
+          "action": "Move and steer"
+        },
+        {
+          "keys": "Space",
+          "action": "Jump (twice in the air)"
+        },
+        {
+          "keys": "J",
+          "action": "Use the tool"
+        },
+        {
+          "keys": "Left Shift",
+          "action": "Dash, bite, turbo"
+        },
+        {
+          "keys": "L",
+          "action": "Supersonic donut laugh"
+        },
+        {
+          "keys": "E / Q",
+          "action": "Switch tools"
+        },
+        {
+          "keys": "Esc / P",
+          "action": "Pause"
+        }
+      ],
+      "keys": {
+        "up": "KeyW",
+        "down": "KeyS",
+        "left": "KeyA",
+        "right": "KeyD",
+        "a": "Space",
+        "b": "ShiftLeft",
+        "x": "KeyJ",
+        "y": "KeyL",
+        "start": "KeyP",
+        "select": "KeyE"
+      },
+      "language": {
+        "storage": "donutdash.settings",
+        "field": "lang",
+        "create": true
+      },
+      "source": {
+        "repo": "https://github.com/rom/DonutDash",
+        "build": "make build",
+        "install": [
+          "bin/donutdash:donutdash"
+        ]
+      },
+      "translations": {
+        "sv": {
+          "tagline": "En haj. En mullvad. Allt käk.",
+          "description": "Megalodonten Meg och mullvaden Bob tar tillbaka världens stulna luncher i 3D: ät, slåss, kör lopp och bygg robotar genom 40 banor, tolv bossar och en väldigt stor lavadrake.",
+          "genre": "Action",
+          "players": "1-8",
+          "tags": [
+            "40 banor",
+            "12 bossar",
+            "6 svårighetsgrader",
+            "online"
+          ],
+          "controls": [
+            {
+              "keys": "W A S D / piltangenter",
+              "action": "Gå och styr"
+            },
+            {
+              "keys": "Mellanslag",
+              "action": "Hoppa (två gånger i luften)"
+            },
+            {
+              "keys": "J",
+              "action": "Använd verktyget"
+            },
+            {
+              "keys": "Vänster skift",
+              "action": "Rusa, bit, turbo"
+            },
+            {
+              "keys": "L",
+              "action": "Supersoniskt donutskratt"
+            },
+            {
+              "keys": "E / Q",
+              "action": "Byt verktyg"
+            },
+            {
+              "keys": "Esc / P",
+              "action": "Paus"
+            }
+          ]
+        }
+      }
     }
   ]
 }
