@@ -34,6 +34,9 @@ no version numbers yet, so each entry is dated and names its pull request.
 - **Games.** Slingshot Salvage, the cave flyer, and RollinRollinRollin, the
   marble racer, with covers and Swedish catalog texts; both open in the
   arcade's language. The arcade now has fifty games.
+- **Games.** Donut Dash, the 3D adventure of a shark and a mole, with cover
+  and Swedish catalog texts; it opens in the arcade's language. The arcade
+  now has fifty-one games.
 
 ### Changed
 
