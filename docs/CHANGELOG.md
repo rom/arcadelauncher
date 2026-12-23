@@ -13,8 +13,7 @@ no version numbers yet, so each entry is dated and names its pull request.
   starts the game like the Play button. A ▶ shows on hover.
 - **Games.** NoMemory, the memory game, with cover and Swedish catalog
   texts; it opens in the arcade's language. Memory is a new category. The
-  arcade now has forty-eight games. NoMemory is built from its branch
-  `claude/eloquent-hamilton-w6k6ku` (`source.ref`) until that is merged.
+  arcade now has forty-eight games.
 
 ### Fixed
 
