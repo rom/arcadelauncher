@@ -144,3 +144,38 @@ func TestPersistence(t *testing.T) {
 		t.Errorf("chat not restored: %+v", hist)
 	}
 }
+
+// Switching players replaces the browser's session.
+func TestReplace(t *testing.T) {
+	h := newHub(t, "")
+	h.Join("Trinity")
+	tok, _, _ := h.Join("Neo")
+	if err := h.Mute("Neo", true); err != nil {
+		t.Fatal(err)
+	}
+	if _, _, err := h.Replace(tok, "trinity"); !errors.Is(err, ErrNameTaken) {
+		t.Errorf("someone else's name: %v", err)
+	}
+	if _, ok := h.Lookup(tok); !ok {
+		t.Fatal("a failed switch ended the old session")
+	}
+	same, _, err := h.Replace(tok, "NEO")
+	if err != nil {
+		t.Fatalf("own name: %v", err)
+	}
+	next, p, err := h.Replace(same, "Morpheus")
+	if err != nil || p.Name != "Morpheus" {
+		t.Fatalf("switch: %v %+v", err, p)
+	}
+	for _, old := range []string{tok, same} {
+		if _, ok := h.Lookup(old); ok {
+			t.Error("a replaced session is still valid")
+		}
+	}
+	if _, err := h.Say(next, "hi"); !errors.Is(err, ErrMuted) {
+		t.Errorf("switching players ended the mute: %v", err)
+	}
+	if _, _, err := h.Join("Neo"); err != nil {
+		t.Errorf("the old name is not free: %v", err)
+	}
+}

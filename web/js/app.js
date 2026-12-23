@@ -7,10 +7,12 @@ import { startBackground } from './bg.js';
 import { activeTheme, applyTheme } from './themes.js';
 import { startNav } from './nav.js';
 import { sfx, configureSfx } from './sfx.js';
-import { Join } from './views/join.js';
+import { Join, navJoin } from './views/join.js';
 import { Games, gridColumns } from './views/games.js';
 import { Fame } from './views/fame.js';
 import { Settings } from './views/settings.js';
+import { Help, navHelp } from './views/help.js';
+import { focusSearch, navFilters } from './views/filters.js';
 import { Sidebar } from './views/sidebar.js';
 import { Player } from './views/player.js';
 import { Boss, toggleBoss } from './views/boss.js';
@@ -19,10 +21,11 @@ import { PinDialog, requireGamePin, navPin, loadLock } from './childlock.js';
 import { t, N_, loadLang, detectLang } from './i18n.js';
 import { systemText } from './views/sidebar.js';
 import { LangFlags } from './flags.js';
+import { loadPlayers, usePlayer, rememberPlayer, rememberedPlayer, forgetPlayer } from './players.js';
 
-set({ settings: loadSettings() });
+set({ settings: loadSettings(), players: loadPlayers() });
 
-const TABS = [['games', N_('Games')], ['fame', N_('Hall of Fame')], ['settings', N_('Settings')]];
+const TABS = [['games', N_('Games')], ['fame', N_('Hall of Fame')], ['settings', N_('Settings')], ['help', N_('Help')]];
 
 // --- data --------------------------------------------------------------------
 
@@ -61,7 +64,7 @@ function connect() {
   es.addEventListener('chatCleared', () => set({ chat: [] }));
   es.addEventListener('game', (e) => applyStatuses([JSON.parse(e.data)]));
   es.addEventListener('scores', () => { loadScores().catch(() => {}); loadGames().catch(() => {}); });
-  es.addEventListener('kicked', () => { es.close(); set({ me: null }); toast(t('You were removed from the arcade.'), 'error', 10000); });
+  es.addEventListener('kicked', () => { es.close(); forgetPlayer(); usePlayer(''); set({ me: null, session: null, playing: null, view: 'games' }); toast(t('You were removed from the arcade.'), 'error', 10000); });
   es.addEventListener('childlock', () => { loadLock(); });
 }
 
@@ -89,15 +92,52 @@ function exitGame() {
   setTimeout(() => window.focus(), 0);
 }
 
-function onButton(b) {
-  if (!state.me || state.view === 'play' || state.boss) return false;
+// enter opens the lobby for a session and a saved player ('' = without one).
+// The child lock is loaded first, so no locked game can slip through.
+async function enter(me, player, notSaved) {
+  rememberPlayer(player);
+  set({ session: me });
+  await loadLock();
+  set({ me, view: 'games' });
+  connect();
+  if (notSaved) toast(t('This browser does not let the arcade save players. You are playing without one.'), 'error', 9000);
+  else if (player) {
+    const p = state.players.find((x) => x.id === player);
+    if (p && p.name.toLowerCase() !== me.name.toLowerCase()) toast(t('{name} is in the arcade somewhere else, so you are {alias} here.', { name: p.name, alias: me.name }), 'info', 8000);
+  }
+}
+
+// switchPlayer goes back to the question who is playing. The session stays
+// until somebody is chosen, so the passphrase is not asked for again.
+async function switchPlayer() {
+  sfx.back();
+  if (es) { es.close(); es = null; }
+  forgetPlayer();
+  const session = state.me;
+  await usePlayer('');
+  set({ me: null, session, players: loadPlayers(), view: 'games', connected: false });
+}
+
+function onButton(b, repeat) {
+  if (state.view === 'play' || state.boss) return false;
+  if (!state.me) return state.config ? navJoin(b, repeat) : false;
   if (state.pin) return navPin(b);
+  // a key held down since the last screen starts nothing
+  if (repeat && (b === 'a' || b === 'start')) return true;
+  if (state.view === 'games' && state.filterOpen && navFilters(b, repeat)) return true;
   const tabs = TABS.map((x) => x[0]);
   const ti = tabs.indexOf(state.view);
   if (b === 'next' || b === 'prev') {
     const n = (ti + (b === 'next' ? 1 : tabs.length - 1)) % tabs.length;
     sfx.move();
     set({ view: tabs[n] });
+    return true;
+  }
+  if (state.view === 'help' && navHelp(b)) return true;
+  if (b === 'filter' || b === 'search') {
+    set({ view: 'games', ...(b === 'filter' ? { filterOpen: true } : {}) });
+    if (b === 'search' && !focusSearch()) setTimeout(focusSearch, 0); // not drawn yet from another tab
+    sfx.move();
     return true;
   }
   if (state.view !== 'games') {
@@ -135,6 +175,7 @@ function TopBar() {
         <button class="pill" onClick=${() => set((x) => ({ sidebar: !x.sidebar, unread: 0 }))} title=${s.settings.chat ? t('Players and chat') : t('Players')}>
           👥 ${s.online.length} ${s.unread > 0 && html`<b class="unread">${s.unread}</b>`}
         </button>
+        ${s.players.length > 0 && html`<button class="pill" title=${t('Change player')} aria-label=${t('Change player')} onClick=${switchPlayer}>⇄</button>`}
         ${s.me && html`<button class="pill name" style=${{ '--c': s.me.color }} onClick=${() => set({ view: 'settings' })}>${s.me.name}</button>`}
       </div>
     </header>`;
@@ -190,7 +231,7 @@ function App() {
   return html`
     <canvas class="bg" ref=${canvas} aria-hidden="true"></canvas>
     <div class="crt-overlay" aria-hidden="true"></div>
-    ${!joined && s.config && html`<${Join} onJoined=${() => { connect(); loadLock(); }} />`}
+    ${!joined && s.config && html`<${Join} onJoined=${enter} />`}
     ${joined && html`
       <div class=${'shell' + (s.view === 'play' ? ' behind' : '')}>
         <${TopBar} />
@@ -199,6 +240,7 @@ function App() {
             ${s.view === 'games' && html`<${Games} onPlay=${play} />`}
             ${s.view === 'fame' && html`<${Fame} />`}
             ${s.view === 'settings' && html`<${Settings} />`}
+            ${s.view === 'help' && html`<${Help} />`}
           </main>
           <${Sidebar} />
         </div>
@@ -214,9 +256,19 @@ function App() {
 async function boot() {
   try {
     const [config, me] = await Promise.all([api.config(), api.me()]);
-    set({ config, me: me.player, needPassphrase: !!(config.needPassphrase && !me.player) });
-    await Promise.all([loadGames(), loadScores(), me.player ? loadLock() : null]);
-    if (me.player) connect();
+    // with saved players: go on with this tab's one after a reload, else ask
+    let player = '';
+    let ask = false;
+    if (me.player && state.players.length) {
+      const id = rememberedPlayer(config.run);
+      ask = id === null;
+      player = id || '';
+    }
+    if (player) await usePlayer(player);
+    const go = !!me.player && !ask;
+    await Promise.all([loadGames(), loadScores(), go ? loadLock() : null]);
+    set({ config, session: me.player, me: go ? me.player : null });
+    if (go) connect();
   } catch (e) {
     toast(t('The arcade server is not reachable: {error}', { error: e.message }), 'error', 60000);
   }

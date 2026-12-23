@@ -23,6 +23,8 @@ type GameInfo struct {
 	Tagline       string                     `json:"tagline"`
 	Description   string                     `json:"description"`
 	Genre         string                     `json:"genre"`
+	Categories    []string                   `json:"categories,omitempty"`
+	Features      []string                   `json:"features,omitempty"`
 	Year          int                        `json:"year,omitempty"`
 	Released      string                     `json:"released,omitempty"`
 	Translations  map[string]config.GameText `json:"translations,omitempty"`
@@ -44,6 +46,7 @@ type GameInfo struct {
 func (s *Server) handleConfig(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]any{
 		"version":        Version,
+		"run":            s.run,
 		"chat":           s.cfg.Chat.Enabled,
 		"chatMaxLength":  s.cfg.Chat.MaxLength,
 		"needPassphrase": len(s.passphrase) > 0,
@@ -70,6 +73,7 @@ func (s *Server) games(r *http.Request) []GameInfo {
 		}
 		gi := GameInfo{
 			ID: g.ID, Title: g.Title, Tagline: g.Tagline, Description: g.Description, Genre: g.Genre,
+			Categories: g.Categories, Features: g.Features,
 			Year: g.Year, Released: g.Released, Translations: g.Translations, Color: g.Color, Cover: g.Cover, Players: g.Players, Tags: g.Tags,
 			Controls: g.Controls, Keys: g.Keys, NativeGamepad: g.NativeGamepad,
 			Origin: s.cfg.GameOrigin(i, r.Host), HasScores: g.HighScores != nil,
@@ -113,7 +117,11 @@ func (s *Server) setCookie(w http.ResponseWriter, tok string, maxAge int) {
 }
 
 func (s *Server) handleJoin(w http.ResponseWriter, r *http.Request) {
-	if !s.joinLim.Allow(clientIP(r, s.cfg.TrustProxyHeaders)) {
+	// Whoever has a session already gave the passphrase: switching players
+	// replaces that session and does not ask again.
+	old := s.token(r)
+	_, known := s.hub.Lookup(old)
+	if !known && !s.joinLim.Allow(clientIP(r, s.cfg.TrustProxyHeaders)) {
 		writeError(w, http.StatusTooManyRequests, "too many attempts, try again in a minute")
 		return
 	}
@@ -125,7 +133,7 @@ func (s *Server) handleJoin(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, err.Error())
 		return
 	}
-	if len(s.passphrase) > 0 {
+	if len(s.passphrase) > 0 && !known {
 		a := sha256.Sum256([]byte(req.Passphrase))
 		b := sha256.Sum256(s.passphrase)
 		if subtle.ConstantTimeCompare(a[:], b[:]) != 1 {
@@ -133,10 +141,7 @@ func (s *Server) handleJoin(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
-	if old := s.token(r); old != "" {
-		s.hub.Leave(old)
-	}
-	tok, p, err := s.hub.Join(req.Name)
+	tok, p, err := s.hub.Replace(old, req.Name)
 	if err != nil {
 		code := http.StatusBadRequest
 		if errors.Is(err, hub.ErrNameTaken) {

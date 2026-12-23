@@ -1,6 +1,7 @@
 import { N_, t } from './i18n.js';
 
-// Launcher settings, kept in localStorage. The input part is sent to every
+// Launcher settings, kept in localStorage: one set for the browser and one
+// for each saved player (see players.js). The input part is sent to every
 // game's bridge, so one configuration covers all games.
 export const BUTTONS = ['up', 'down', 'left', 'right', 'a', 'b', 'x', 'y', 'start', 'select'];
 export const BUTTON_LABELS = {
@@ -29,6 +30,29 @@ export const PRESETS = {
 };
 
 const KEY = 'arcade.settings.v1';
+let owner = ''; // whose settings are in use: a player's id, '' = the browser's own
+const keyOf = (id) => (id ? KEY + '.' + id : KEY);
+
+export function useSettingsOf(id) {
+  owner = id;
+}
+
+// copySettings gives one owner another's settings; false when it could not
+// be stored.
+export function copySettings(from, to) {
+  try {
+    localStorage.setItem(keyOf(to), localStorage.getItem(keyOf(from)) || '{}');
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function dropSettings(id) {
+  if (!id) return;
+  try { localStorage.removeItem(keyOf(id)); } catch { /* nothing kept */ }
+}
+
 const DEFAULTS = {
   preset: 'off',
   remap: {},
@@ -75,7 +99,7 @@ function cleanLibrary(l) {
 
 export function loadSettings() {
   try {
-    const s = JSON.parse(localStorage.getItem(KEY) || '{}');
+    const s = JSON.parse(localStorage.getItem(keyOf(owner)) || '{}');
     const layout = ['showcase', 'big', 'small', 'table'].includes(s.layout) ? s.layout : DEFAULTS.layout;
     const textSize = TEXT_SIZES.some(([f]) => f === s.textSize) ? s.textSize : DEFAULTS.textSize;
     return { ...DEFAULTS, ...s, layout, textSize, remap: { ...(s.remap || {}) }, library: cleanLibrary(s.library) };
@@ -85,7 +109,7 @@ export function loadSettings() {
 }
 
 export function saveSettings(s) {
-  try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* private mode */ }
+  try { localStorage.setItem(keyOf(owner), JSON.stringify(s)); } catch { /* private mode */ }
 }
 
 // What the bridge needs.

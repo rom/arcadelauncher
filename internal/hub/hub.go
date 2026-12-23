@@ -159,36 +159,57 @@ func (h *Hub) nameInUse(n string, except *session) bool {
 }
 
 // Join creates a session and returns its secret token.
-func (h *Hub) Join(name string) (string, Player, error) {
+func (h *Hub) Join(name string) (string, Player, error) { return h.Replace("", name) }
+
+// Replace is Join for a browser that may have a session already (old is its
+// token, "" = none): the new session takes the old one's place, and may keep
+// its name. When it fails the old session stays. A muted player stays muted.
+func (h *Hub) Replace(old, name string) (string, Player, error) {
+	tok, p, replaced, err := h.join(old, name)
+	if replaced {
+		h.broadcastPresence()
+	}
+	return tok, p, err
+}
+
+func (h *Hub) join(old, name string) (string, Player, bool, error) {
 	n, err := NormalizeName(name)
 	if err != nil {
-		return "", Player{}, err
+		return "", Player{}, false, err
 	}
 	if h.reserved(n) {
-		return "", Player{}, ErrNameBlocked
+		return "", Player{}, false, ErrNameBlocked
 	}
 	h.mu.Lock()
 	defer h.mu.Unlock()
 	if until, ok := h.kicked[strings.ToLower(n)]; ok && time.Now().Before(until) {
-		return "", Player{}, ErrNameBlocked
+		return "", Player{}, false, ErrNameBlocked
 	}
 	h.expireLocked()
-	if h.nameInUse(n, nil) {
-		return "", Player{}, ErrNameTaken
+	var prev *session
+	if old != "" {
+		prev = h.sessions[hashToken(old)]
 	}
-	if h.o.MaxSessions > 0 && len(h.sessions) >= h.o.MaxSessions {
-		return "", Player{}, ErrTooMany
+	if h.nameInUse(n, prev) {
+		return "", Player{}, false, ErrNameTaken
+	}
+	if prev == nil && h.o.MaxSessions > 0 && len(h.sessions) >= h.o.MaxSessions {
+		return "", Player{}, false, ErrTooMany
 	}
 	b := make([]byte, 32)
 	if _, err := rand.Read(b); err != nil {
-		return "", Player{}, err
+		return "", Player{}, false, err
 	}
 	tok := hex.EncodeToString(b)
 	now := time.Now()
 	s := &session{tokenHash: hashToken(tok), Name: n, Created: now, LastSeen: now, since: now}
+	if prev != nil {
+		s.Muted = prev.Muted
+		delete(h.sessions, prev.tokenHash)
+	}
 	h.sessions[s.tokenHash] = s
 	h.dirty = true
-	return tok, h.playerLocked(s), nil
+	return tok, h.playerLocked(s), prev != nil, nil
 }
 
 // Lookup returns the player of a token.

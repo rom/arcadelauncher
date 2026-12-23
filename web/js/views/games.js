@@ -8,6 +8,8 @@ import {
 } from '../library.js';
 import { lockOn, isLocked, ownPin, unlockSettings, change } from '../childlock.js';
 import { t, th, N_, locale, gameText } from '../i18n.js';
+import { filterOn, sortGroup } from '../criteria.js';
+import { SearchTools, FilterPanel, FilterLine, NoMatch } from './filters.js';
 
 const STATE_LABEL = { running: N_('Ready'), starting: N_('Starting'), stopped: N_('Sleeping'), crashed: N_('Restarting'), failed: N_('Offline') };
 
@@ -91,6 +93,7 @@ function LibBar() {
           : html`<button class="folder add" onClick=${() => setEditing('new')} title=${t('New folder')}>＋ ${t('Folder')}</button>`}
       </div>
       <div class="libtools">
+        <${SearchTools} />
         ${cur && editing !== cur.id && html`
           <button class="btn small ghost" onClick=${() => setEditing(cur.id)}>✎ ${t('Rename')}</button>
           ${confirm
@@ -108,7 +111,9 @@ function LibBar() {
           </select>
         </label>
       </div>
-    </div>`;
+    </div>
+    ${state.filterOpen && html`<${FilterPanel} />`}
+    <${FilterLine} />`;
 }
 
 // FolderMenu: put the game in folders, take it out, or hide it.
@@ -173,7 +178,7 @@ function HeroTools({ g }) {
 }
 
 // groups splits the list into labelled sections: the favourites first (when
-// they lead the list), then the genres when sorting by category.
+// they lead the list), then the headings of the sort order.
 function groups(games, lib) {
   const favFirst = favFirstApplies(lib);
   const favs = new Set(lib.favs);
@@ -182,7 +187,7 @@ function groups(games, lib) {
   for (const g of games) {
     let l = null;
     if (favFirst && favs.has(g.id)) l = '★ ' + t('Favourites');
-    else if (lib.sort === 'category') l = gameText(g).genre;
+    else if (sortGroup(g, lib.sort)) l = sortGroup(g, lib.sort);
     else if (favFirst) l = t('Other games');
     if (l !== label) { out.push({ sep: l }); label = l; }
     out.push({ game: g });
@@ -279,6 +284,7 @@ function SelBar({ g, onPlay }) {
 
 function Empty() {
   const lib = state.settings.library;
+  if (filterOn(state.filter)) return html`<${NoMatch} />`;
   return html`
     <div class="hero-empty panel">
       <h2>${lib.folder === HIDDEN ? t('Nothing hidden') : t('This folder is empty')}</h2>
@@ -405,6 +411,7 @@ export function Games({ onPlay }) {
 }
 
 function NavHint() {
-  return html`<p class="nav-hint">${th('{lr} choose · {enter} play · {f} folder · {r} sort · {v} view · {qe} switch tab · 🎮 supported', {
+  return html`<p class="nav-hint">${th('{lr} choose · {enter} play · {c} filter · {s} search · {f} folder · {r} sort · {v} view · {qe} switch tab · 🎮 supported', {
+    c: html`<kbd>C</kbd>`, s: html`<kbd>/</kbd>`,
     lr: html`<kbd>←</kbd><kbd>→</kbd>`, enter: html`<kbd>Enter</kbd>`, f: html`<kbd>F</kbd>`, r: html`<kbd>R</kbd>`, v: html`<kbd>V</kbd>`, qe: html`<kbd>Q</kbd><kbd>E</kbd>` })}</p>`;
 }

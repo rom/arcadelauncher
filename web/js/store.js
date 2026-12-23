@@ -5,12 +5,16 @@ import { useEffect, useReducer } from './lib.js';
 export const state = {
   config: null,
   me: null,
-  needPassphrase: false,
   games: [],
   online: [],
   chat: [],
   scores: null,
-  view: 'games', // games | fame | settings | play
+  view: 'games', // games | fame | settings | help | play
+  players: [], // the saved players of this browser (see players.js)
+  player: '', // the one in use, '' = playing without a player
+  session: null, // the server's session while nobody is chosen yet
+  filter: { q: '', cats: [], crit: [] }, // search and filters (see criteria.js)
+  filterOpen: false, // the filter panel
   selectedId: '', // highlighted game in the lobby (see library.js)
   pin: null, // the PIN pad while it is open (see childlock.js)
   settingsUnlocked: false, // the master PIN was entered for this visit to Settings

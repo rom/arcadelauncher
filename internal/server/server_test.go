@@ -238,3 +238,46 @@ func TestChildLockAPI(t *testing.T) {
 		t.Fatalf("after off: %v", out)
 	}
 }
+
+// The passphrase is asked for once per browser: switching players with a
+// valid session does not need it, a forged session does not help.
+func TestSwitchPlayerKeepsPassphrase(t *testing.T) {
+	s, h := newServer(t, nil)
+	s.passphrase = []byte("opensesame")
+	join := func(body, sid string) *httptest.ResponseRecorder {
+		hdr := map[string]string{"X-Arcade": "1"}
+		if sid != "" {
+			hdr["Cookie"] = "arcade_sid=" + sid
+		}
+		return do(h, req{"POST", "/api/session", body, hdr})
+	}
+	if w := join(`{"name":"Anna"}`, "forged"); w.Code != http.StatusForbidden {
+		t.Fatalf("join without the passphrase: %d %s", w.Code, w.Body)
+	}
+	w := join(`{"name":"Anna","passphrase":"opensesame"}`, "")
+	if w.Code != http.StatusOK {
+		t.Fatalf("join: %d %s", w.Code, w.Body)
+	}
+	sid := w.Result().Cookies()[0].Value
+	// more switches than the join limiter lets a stranger make
+	for i := range 8 {
+		w = join([]string{`{"name":"Bo"}`, `{"name":"Anna"}`}[i%2], sid)
+		if w.Code != http.StatusOK {
+			t.Fatalf("switch %d: %d %s", i, w.Code, w.Body)
+		}
+		next := w.Result().Cookies()[0].Value
+		if next == sid {
+			t.Fatal("the session token did not change")
+		}
+		sid = next
+	}
+}
+
+// A settings token of the child lock ends with the player who got it.
+func TestSwitchPlayerDropsSettingsToken(t *testing.T) {
+	s, _ := newServer(t, nil)
+	tok := s.lockTokens.issue("session-of-anna")
+	if !s.lockTokens.valid(tok, "session-of-anna") || s.lockTokens.valid(tok, "session-of-bo") {
+		t.Fatal("settings token not bound to the session")
+	}
+}

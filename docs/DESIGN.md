@@ -1,6 +1,6 @@
 # Arcade: design
 
-This document describes how the Arcade turns forty-eight independent browser games
+This document describes how the Arcade turns fifty independent browser games
 into one cabinet with a shared menu, chat, hall of fame and input settings,
 without changing the games. Usage is in [USAGE.md](USAGE.md). Hardening is
 in [SECURITY.md](SECURITY.md).
@@ -50,7 +50,7 @@ in [SECURITY.md](SECURITY.md).
 
 The packages, all under `internal/`, form a reusable engine layer.
 None of them knows about a particular game: the catalog in
-`configs/arcade.json` is the only place where the forty-eight games are described.
+`configs/arcade.json` is the only place where the fifty games are described.
 
 | Package | Responsibility |
 |---------|----------------|
@@ -218,6 +218,11 @@ session token in an `HttpOnly`, `SameSite=Strict` cookie (`__Host-`
 prefixed with TLS). The hub stores only the SHA-256 of the token. Sessions
 expire after `sessionTTL` without visits, which frees the name.
 
+Joining with a name while a session exists replaces that session in one
+step: the old token stops working, the old name is free, and a mute moves
+along. When the new name is refused, the old session stays. Changing player
+in the UI uses this.
+
 The launcher opens one `EventSource` (`/api/events`). The hub publishes
 these events on it:
 
@@ -276,8 +281,10 @@ plenty for this amount of state.
 | File | Purpose |
 |------|---------|
 | `js/app.js` | shell, top bar, tabs, event stream, play/exit flow |
-| `js/views/join.js` | "insert coin" screen |
+| `js/views/join.js` | the way in: "Who is playing?", or the name form when there is no saved player |
 | `js/views/games.js` | hero, cover art, game rail, folder bar, sort menu |
+| `js/views/filters.js` | search field, filter panel, the line with what is chosen, the empty result |
+| `js/views/help.js` | the Help tab |
 | `js/views/fame.js` | podium and per-game tables |
 | `js/views/settings.js` | key binder, presets, pad tester, theme picker, toggles |
 | `js/views/sidebar.js` | online list and chat (also used in game) |
@@ -287,7 +294,9 @@ plenty for this amount of state.
 | `js/bg.js` | the animated backgrounds, one scene per theme (canvas) |
 | `js/themes.js` | the list of themes; applies the active one to `<html data-theme>` |
 | `js/sfx.js` | UI sounds synthesized with WebAudio (no audio files) |
-| `js/settings.js` | input and look settings in localStorage |
+| `js/settings.js` | input and look settings in localStorage, one set per player |
+| `js/players.js` | saved players: the list, switching, which one this tab uses |
+| `js/criteria.js` | categories and criteria; matching, searching and sorting games (no state, tested with node) |
 | `js/library.js` | the player's favourites, folders, hidden games, sort order and game list view; the list of games the lobby shows |
 | `js/flags.js` | inline SVG language flags and the flag language picker |
 | `js/childlock.js` | child lock client: the lock state from `/api/childlock`, PIN checks, the PIN pad |
@@ -327,12 +336,45 @@ the hero, the rail and the glow. Details:
 - a layout that turns the sidebar into a drawer below 900 px.
 
 **Controls.** The menu is fully usable with keyboard and gamepad (D-pad,
-A/B, bumpers for tabs, X/Y for folders and sort), so the arcade works on a
+A/B, bumpers for tabs, triggers for the filter, X/Y for folders and sort), so the arcade works on a
 TV. The focus ring follows the selection, and the selected card scrolls into
 view (except when the mouse picked it: scrolling would slide other cards
 under the pointer and select them in turn).
 
-**Library.** Folders, hidden games and the sort order are per browser, in
+**Players.** Saved players live in the browser's localStorage, not on the
+server. Settings have always been there, and the server has no accounts, only
+a name and a session. A list of players on the server would need logins, or
+let everyone on the network see and change the household's players. The
+consequences:
+
+- players belong to one browser and one origin, do not follow a person to
+  another device, and disappear with the browser's data;
+- a player is a set of settings, not an identity, and has no password;
+- the server learns nothing new and has nothing new to trust or store;
+- a game's own saved settings live in the game's origin and are shared.
+
+| Key | Content |
+|-----|---------|
+| `arcade.settings.v1` | the browser's own settings, used without a player (unchanged from before players) |
+| `arcade.settings.v1.<id>` | one player's settings, first a copy of the browser's own |
+| `arcade.players.v1` | `[{id, name}]`, at most 24 |
+| `arcade.player` (sessionStorage) | which player this tab uses, and in which run of the server |
+
+`/api/config` carries `run`, a random id made when the server starts. A
+reload finds the same run and goes on with the same player; a new tab or a
+restarted arcade asks who is playing.
+
+**Categories and criteria.** The catalog gives each game `categories` and
+`features` from fixed lists (`config.Categories`, `config.Features`). The
+configuration check refuses unknown ids and features that contradict
+`players`, and a test demands labels on every shipped game. The UI has the
+names of the ids; a test checks that both sides have the same ones. Criteria
+that follow from other fields (multiplayer, four or more, own gamepad
+support) are computed. Categories combine with *or*, criteria with *and*,
+since a game is in a category but has to meet a wish. The filter and the
+search are not saved: a forgotten filter would look like missing games.
+
+**Library.** Folders, hidden games and the sort order are per player, in
 the same localStorage settings as the rest: the server knows nothing about
 them, and games are still identified by their catalog id, so a folder
 survives catalog changes (unknown ids are ignored). The selection is a game
@@ -347,7 +389,9 @@ settings; a correct master PIN returns a short-lived token bound to the
 player's session, and `POST /api/childlock` changes the lock only with that
 token (or freely while no master PIN is set). Wrong PINs are slowed down on
 the server, and every change is pushed over the event stream so open
-browsers update. The lock is a deterrent: it is checked before the UI starts
+browsers update. It does not depend on the player: changing player gives a
+new session, which makes the settings token useless, and the lobby shows
+only after the lock state is loaded. The lock is a deterrent: it is checked before the UI starts
 a game, while a game's own origin stays reachable.
 
 **Languages.** The English text is the key: the UI wraps every visible
@@ -390,6 +434,6 @@ A game fits the arcade if:
 - ideally it has a JSON score list and a POST endpoint for new scores.
 
 Add a catalog entry (see [USAGE.md](USAGE.md#adding-or-changing-a-game))
-with a `source` block, drop a 960×600 cover into `web/img/covers/`,
+with a `source` block, `categories` and `features`, drop a 960×600 cover into `web/img/covers/`,
 and run `scripts/build-games.sh <id>`. Nothing in the Go code or the UI is
 specific to any game.

@@ -14,6 +14,31 @@ no version numbers yet, so each entry is dated and names its pull request.
 - **Games.** NoMemory, the memory game, with cover and Swedish catalog
   texts; it opens in the arcade's language. Memory is a new category. The
   arcade now has forty-eight games.
+- **Players.** People who share a browser can each have their own settings:
+  language, theme, sort order, view, favourites, folders, keys and more.
+  With a saved player, the arcade starts with "Who is playing?": choose a
+  player, create a new one, or skip. ⇄ in the top bar changes player.
+  Players are kept in the browser; the settings from before are still there
+  without a player, and new players start with a copy of them. The child
+  lock is the same for everyone.
+- **Categories.** Every game has one or more of twelve categories, and facts
+  such as online play, same screen, co-op, 3D view and level editor. The
+  catalog fields `categories` and `features` are checked at start.
+- **Search and filters.** A search field (`/`) and a filter (`C`, or a
+  trigger on a gamepad) above the games, in every view. They combine, show
+  how many games each choice leads to, and are cleared with one button.
+  `players:4`, `category:puzzle` and `-word` work in the search.
+- **Sorting** by multiplayer, online play and number of players.
+- **Help tab** in English and Swedish: filters, search, sorting, players,
+  folders and keys.
+- **Games.** Slingshot Salvage, the cave flyer, and RollinRollinRollin, the
+  marble racer, with covers and Swedish catalog texts; both open in the
+  arcade's language. The arcade now has fifty games.
+
+### Changed
+
+- Sorting by category uses the new categories instead of the genre text.
+- Joining again from the same browser replaces the old session at once.
 
 ### Fixed
 
