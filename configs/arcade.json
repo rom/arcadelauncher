@@ -3029,7 +3029,6 @@
       },
       "source": {
         "repo": "https://github.com/rom/NoMemory",
-        "ref": "claude/eloquent-hamilton-w6k6ku",
         "build": "make build",
         "install": [
           "bin/nomemory:nomemory"
