@@ -24,8 +24,8 @@ func load(t *testing.T, args ...string) *Config {
 
 func TestShippedConfigIsValid(t *testing.T) {
 	cfg := load(t, "-config", "../../configs/arcade.json")
-	if len(cfg.Games) != 48 {
-		t.Fatalf("want 48 games, got %d", len(cfg.Games))
+	if len(cfg.Games) != 50 {
+		t.Fatalf("want 50 games, got %d", len(cfg.Games))
 	}
 	for _, g := range cfg.Games {
 		if g.HighScores == nil || len(g.HighScores.Paths) == 0 {
@@ -39,6 +39,13 @@ func TestShippedConfigIsValid(t *testing.T) {
 		}
 		if g.Released == "" {
 			t.Errorf("%s: no release date (the UI sorts by it)", g.ID)
+		}
+		// unknown labels fail validation, which load runs
+		if len(g.Categories) == 0 || len(g.Features) == 0 {
+			t.Errorf("%s: needs categories and features (the UI filters by them)", g.ID)
+		}
+		if MaxPlayers(g.Players) == 0 {
+			t.Errorf("%s: players %q has no number (the UI sorts by it)", g.ID, g.Players)
 		}
 	}
 }
@@ -169,6 +176,15 @@ func TestValidate(t *testing.T) {
 		"bad release date":    func(c *Config) { c.Games[0].Released = "12/11/2026" },
 		"language no storage": func(c *Config) { c.Games[0].Language = &Language{Field: "lang"} },
 		"language bad field":  func(c *Config) { c.Games[0].Language = &Language{Storage: "k", Field: "a..b"} },
+		"unknown category":    func(c *Config) { c.Games[0].Categories = []string{"puzzel"} },
+		"category twice":      func(c *Config) { c.Games[0].Categories = []string{"puzzle", "puzzle"} },
+		"unknown feature":     func(c *Config) { c.Games[0].Features = []string{"multiplayer"} },
+		"nobody can play":     func(c *Config) { c.Games[0].Features = []string{"3d"} },
+		"coop alone":          func(c *Config) { c.Games[0].Features = []string{"single", "coop"} },
+		"online for one": func(c *Config) {
+			c.Games[0].Players, c.Games[0].Features = "1", []string{"single", "online"}
+		},
+		"four but single":     func(c *Config) { c.Games[0].Players, c.Games[0].Features = "1-4", []string{"single"} },
 		"language deep field": func(c *Config) { c.Games[0].Language = &Language{Storage: "k", Field: "a.b.c.d.e"} },
 	}
 	for name, mutate := range cases {
@@ -271,6 +287,35 @@ func TestThemesMatchUI(t *testing.T) {
 	for _, id := range Themes[1:] { // "original" is the base stylesheet
 		if !bytes.Contains(css, []byte(`[data-theme="`+id+`"]`)) {
 			t.Errorf("themes.css has no rules for %s", id)
+		}
+	}
+}
+
+func TestMaxPlayers(t *testing.T) {
+	for in, want := range map[string]int{"1": 1, "1-4": 4, "1-8 online": 8, "2–12": 12, "": 0, "many": 0} {
+		if got := MaxPlayers(in); got != want {
+			t.Errorf("MaxPlayers(%q) = %d, want %d", in, got, want)
+		}
+	}
+}
+
+// The UI names every category and feature the server accepts, and only those.
+func TestLabelsMatchUI(t *testing.T) {
+	js, err := os.ReadFile("../../web/js/criteria.js")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for name, want := range map[string][]string{"CATEGORIES": Categories, "FEATURES": Features} {
+		block := regexp.MustCompile(`(?s)export const ` + name + ` = \[\n(.*?)\n\];`).FindSubmatch(js)
+		if block == nil {
+			t.Fatalf("criteria.js has no %s", name)
+		}
+		var ui []string
+		for _, m := range regexp.MustCompile(`(?m)^\s*\{ id: '([a-z0-9]+)'`).FindAllSubmatch(block[1], -1) {
+			ui = append(ui, string(m[1]))
+		}
+		if !slices.Equal(ui, want) {
+			t.Errorf("criteria.js %s lists %v, config has %v", name, ui, want)
 		}
 	}
 }

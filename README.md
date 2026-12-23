@@ -1,13 +1,16 @@
 # Arcade launcher
 
-One cabinet for forty-eight browser games, with a shared menu, a shared hall of
+One cabinet for fifty browser games, with a shared menu, a shared hall of
 fame, chat, a list of who is online, and one set of keyboard and gamepad
 controls for every game. The launcher is a single static Go binary with a
 Preact UI. It starts each game's server, keeps it running, shows it in a
 frame and takes over again when you leave the game. Each game runs as its
 own sandboxed process in its own browser origin. And when someone walks
 by, the boss key (F8) pauses the game behind a spreadsheet, a slide deck, a
-report or a code wiki. Players can mark favourites, pick a showcase,
+report or a code wiki. Everyone who shares a browser can be a saved player
+with settings, language, theme, sort order and view of their own. Every game
+has categories and facts such as online play or co-op, to search, filter and
+sort by. Players can mark favourites, pick a showcase,
 gallery or table view, sort the games, put them in their own folders, hide
 the ones they never play, choose a larger text size, and lock games (and
 the settings) behind a parent PIN, which can be reset from the command
@@ -68,6 +71,8 @@ that speak both open in the arcade's language.
 | GreatSisters | Platformer | 1-2 | Two sisters in a dream world, alone or together on one screen; eight worlds with a boss each, 40 levels | [rom/GreatSisters](https://github.com/rom/GreatSisters) |
 | GeoQuiz | Quiz | 1-12 | Geography quiz on a 3D globe: twelve rulesets, a 100-level World Tour, parties and online rooms | [rom/GeoQuiz](https://github.com/rom/GeoQuiz) |
 | NoMemory | Memory | 1-6 | Find the pairs before a goldfish, a gnome or an elephant does: 216 cards, nine rulesets, in 2D or 3D; 35 levels | [rom/NoMemory](https://github.com/rom/NoMemory) |
+| Slingshot Salvage | Cave flyer | 1-2 | Tow a swinging core out of caves under gravity, alone or two ships on one core; cave editor, 40 levels | [rom/SlingshotSalvage](https://github.com/rom/SlingshotSalvage) |
+| RollinRollinRollin | Racing | 1-4 | Roll a monkey in a glass ball through tilting 3D levels, or race, bowl and brawl with friends; 60 levels | [rom/RollinRollinRollin](https://github.com/rom/RollinRollinRollin) |
 
 ## Quick start
 
@@ -85,9 +90,10 @@ make games
 make run
 ```
 
-The first command builds `bin/arcade`. The second clones and builds the forty-eight
+The first command builds `bin/arcade`. The second clones and builds the fifty
 games into `./games`. The third starts the launcher. Open
 <http://localhost:8080/>, choose a player name and press **Insert coin**.
+The **Help** tab explains searching, filtering, sorting and players.
 
 ## Documentation
 

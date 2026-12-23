@@ -24,6 +24,8 @@
       "tagline": "Sparkling match-three mayhem",
       "description": "Line up gems, metals and boulders, craft blasters, bombs and prisms, break ice and cages and defuse time bombs across 12 glittering levels.",
       "genre": "Puzzle",
+      "categories": ["puzzle"],
+      "features": ["single"],
       "released": "2026-12-08",
       "color": "#ff5fb8",
       "cover": "crishcrash.jpg",
@@ -69,6 +71,8 @@
       "tagline": "Dig deep. Don't get crushed.",
       "description": "Tunnel through 12 caves, dodge tumbling boulders and prowling monsters, and grab enough gems to open the exit portal before the clock runs out.",
       "genre": "Action puzzle",
+      "categories": ["puzzle", "action"],
+      "features": ["single"],
       "released": "2026-12-08",
       "color": "#ffb347",
       "cover": "dashing-boulders.jpg",
@@ -112,6 +116,8 @@
       "tagline": "Neon maze chase",
       "description": "Gobble every dot in glowing mazes while four ghosts hunt you down. Power-ups, themed levels and six difficulties from Super Easy to Insane.",
       "genre": "Maze",
+      "categories": ["arcade"],
+      "features": ["single"],
       "released": "2026-12-08",
       "color": "#ffe14d",
       "cover": "paxmax.jpg",
@@ -156,6 +162,8 @@
       "tagline": "Thrust, spin, blast",
       "description": "Pilot a lone ship through 35 levels in five sectors of drifting rock, saucers and bosses, with procedurally synthesised music. Written in Go and WebAssembly.",
       "genre": "Shooter",
+      "categories": ["shooter", "arcade"],
+      "features": ["single"],
       "released": "2026-11-11",
       "color": "#5fd4ff",
       "cover": "stars-n-asteroids.jpg",
@@ -203,6 +211,8 @@
       "tagline": "Stack. Spin. Clear.",
       "description": "The classic falling-block puzzle, sharpened: 30 levels, hold and ghost pieces, T-spins, themes and six difficulties.",
       "genre": "Puzzle",
+      "categories": ["puzzle", "arcade"],
+      "features": ["single"],
       "released": "2026-12-08",
       "color": "#9b6bff",
       "cover": "tetrox.jpg",
@@ -250,6 +260,8 @@
       "tagline": "Ten enchanted tables",
       "description": "Physics pinball with a neon wizard theme: ten tables in 2D or 3D, daily challenges, local and online multiplayer and a table editor.",
       "genre": "Pinball",
+      "categories": ["arcade"],
+      "features": ["single", "local", "online", "versus", "3d", "editor"],
       "released": "2026-11-29",
       "color": "#43f0b0",
       "cover": "wizard-pinball.jpg",
@@ -308,6 +320,8 @@
       "tagline": "From the first fire to the farthest stars",
       "description": "An isometric real-time strategy epic: guide your people from the Dawn Age to the Interstellar Age against AI rivals or other players online, with a campaign and level editor.",
       "genre": "Strategy",
+      "categories": ["strategy"],
+      "features": ["single", "online", "coop", "versus", "editor"],
       "released": "2026-11-14",
       "color": "#e8c06a",
       "cover": "lords-of-the-lowlands.jpg",
@@ -351,6 +365,8 @@
       "tagline": "Protect the colonists",
       "description": "A side-scrolling planet defence shooter in the spirit of the early eighties: blast the invaders before they carry off your colonists, through 30 waves.",
       "genre": "Shooter",
+      "categories": ["shooter", "arcade"],
+      "features": ["single", "editor"],
       "released": "2026-11-11",
       "color": "#ff6b4a",
       "cover": "star-defender.jpg",
@@ -396,6 +412,8 @@
       "tagline": "Hold the line",
       "description": "Twenty-five levels of descending alien fleets, bosses and power-ups, six difficulty tiers, a level editor and a live shared defence net.",
       "genre": "Shooter",
+      "categories": ["shooter", "arcade"],
+      "features": ["single", "editor"],
       "released": "2026-11-08",
       "color": "#7cff5f",
       "cover": "star-invaders.jpg",
@@ -439,6 +457,8 @@
       "tagline": "Skim the hull. Wreck the guns.",
       "description": "Race low over the hull of an enemy capital ship, wreck its turrets and whatever guards the far end, then move on to the next hull. Upgrades, bosses and co-op.",
       "genre": "Shooter",
+      "categories": ["shooter"],
+      "features": ["single", "online", "coop"],
       "released": "2026-10-31",
       "color": "#c0c8d8",
       "cover": "rivets-n-ruin.jpg",
@@ -488,6 +508,8 @@
       "tagline": "Eat, grow, don't bite",
       "description": "Steer a hungry worm through 30 hand-made levels in six worlds: meadows, deserts, glaciers, the abyss, volcanoes and a neon grid. Portals, wrap-around edges, wandering beetles, per-level music and six difficulties from Super Easy to Insane.",
       "genre": "Snake",
+      "categories": ["arcade"],
+      "features": ["single"],
       "released": "2026-12-09",
       "color": "#7ee06a",
       "cover": "walle-the-worm.jpg",
@@ -534,6 +556,8 @@
       "tagline": "Tiny cars. Big drifts.",
       "description": "Top-down miniature car racing. Drift through twelve circuits (meadows, dunes, a rainy harbour, ice, a neon figure-eight with a flyover, a lava ring, the moon and more) against computer drivers that follow the racing line, or up to four friends on one keyboard or with gamepads. Quick races, cups and time trials, per-track music and six difficulties from Super Easy to Insane.",
       "genre": "Racing",
+      "categories": ["racing"],
+      "features": ["single", "local", "versus"],
       "released": "2026-12-09",
       "color": "#ffd23f",
       "cover": "minimotors.jpg",
@@ -582,6 +606,8 @@
       "tagline": "Vector tanks, first person",
       "description": "Command a tank through its periscope across twelve wireframe sectors: radar, weaving missiles, saucers, Goliath bosses, per-sector music and six difficulties from Super Easy to Insane.",
       "genre": "3D shooter",
+      "categories": ["shooter"],
+      "features": ["single", "3d"],
       "released": "2026-12-09",
       "color": "#4ff7ff",
       "cover": "bzt.jpg",
@@ -630,6 +656,8 @@
       "tagline": "Altitude matters",
       "description": "Fly an isometric assault through floating fortresses: thread wall gaps and force fields by altitude, shoot fuel tanks to stay airborne, duel fighters in open space and topple a colossus at the end of every world. 24 levels, per-level music and six difficulties from Super Easy to Insane.",
       "genre": "Shooter",
+      "categories": ["shooter"],
+      "features": ["single"],
       "released": "2026-12-09",
       "color": "#5fd4ff",
       "cover": "noxxaz.jpg",
@@ -676,6 +704,8 @@
       "tagline": "Patch it before the window closes",
       "description": "A falling-block puzzle for sysadmins: vulnerabilities rain onto your servers and you fit patches over them before the maintenance window closes. Reboot patches clear whole rows but cost uptime, unpatched bugs get exploited and spread, and the CISO's patience keeps running out. 12 monthly levels, per-level music and six difficulties from Super Easy to Insane.",
       "genre": "Puzzle",
+      "categories": ["puzzle"],
+      "features": ["single"],
       "released": "2026-12-10",
       "color": "#3fd0ff",
       "cover": "patch-tuesday.jpg",
@@ -728,6 +758,8 @@
       "tagline": "Roll, jump and race a glass marble down 22 isometric courses",
       "description": "Guide your marble over twisting isometric tracks, ice, conveyors, springs and half-pipes before the clock runs out. Dodge steelies, munchers, birds and vacuums. Six difficulties from super easy to insane, with music for every course.",
       "genre": "Racing",
+      "categories": ["racing"],
+      "features": ["single"],
       "released": "2026-12-10",
       "color": "#ff3fa4",
       "cover": "mad-marbles.jpg",
@@ -775,6 +807,8 @@
       "tagline": "Skim the hull. Flip. Land. Detonate.",
       "description": "Scream low over twelve colossal dreadnoughts, flip-turn through their walls, shoot down fighter waves and ground cores, then land on the runway to set off the reactor. Six difficulties from Super Easy to Insane.",
       "genre": "Shoot 'em up",
+      "categories": ["shooter"],
+      "features": ["single"],
       "released": "2026-12-10",
       "color": "#39ffb0",
       "cover": "radium.jpg",
@@ -821,6 +855,8 @@
       "tagline": "Hunt the convoys, dodge the hunters",
       "description": "Command a U-boat across 24 levels in six operations: raise the periscope, lead your torpedoes onto merchant ships, rescue divers, and run silent and deep when escorts, aircraft and depth charges come for you.",
       "genre": "Action",
+      "categories": ["action"],
+      "features": ["single"],
       "released": "2026-12-10",
       "color": "#2fa4c8",
       "cover": "uboat.jpg",
@@ -873,6 +909,8 @@
       "tagline": "Forty streets. One champion.",
       "description": "A 2D street-fighting game in the classic arcade style: quarter circles and dragon punches, chains, juggles, supers and dizzies. Twenty fighters, forty levels with a boss every ten and the Overlord at level 40. Every win makes your fighter stronger.",
       "genre": "Fighting",
+      "categories": ["fighting"],
+      "features": ["single", "local", "versus"],
       "released": "2026-12-10",
       "color": "#ff3fa4",
       "cover": "hoodlum-fighter.jpg",
@@ -922,6 +960,8 @@
       "tagline": "Forty missions. One ace.",
       "description": "A vertical-scrolling Second World War air combat shooter in the classic arcade style. Fly for the USA (P-38 over the Pacific, P-51 over Europe), Germany (Bf 109) or Japan (A6M Zero) against fighters, bombers, tanks, flak, trains and battle fleets. Forty missions per campaign with a boss every ten and a megaboss at mission 40; every mission won makes your pilot stronger.",
       "genre": "Shoot 'em up",
+      "categories": ["shooter"],
+      "features": ["single"],
       "released": "2026-12-11",
       "color": "#d9b45a",
       "cover": "ww2-airbattle.jpg",
@@ -971,6 +1011,8 @@
       "tagline": "Chess where every capture is a fight",
       "description": "Play chess against 40 armies whose captures are settled by real-time duels in a crystal arena. Light and dark squares ebb with the tide, tilting each fight. Bosses every 10 levels, the Eclipse King at level 40, six difficulties from Super Easy to Insane.",
       "genre": "Strategy",
+      "categories": ["strategy", "board", "action"],
+      "features": ["single"],
       "released": "2026-12-11",
       "color": "#64f0d8",
       "cover": "battlechess.jpg",
@@ -1017,6 +1059,8 @@
       "tagline": "Infiltrate. Link. Take over.",
       "description": "A top-down robot-hacking shooter. You are a tiny ghost droid on a hostile station: shoot robots down, or link with them and win a split-second circuit-routing duel to take over their bodies and weapons. Forty decks, a boss every ten and the Mainframe on deck 40. Every deck you clear raises your XP, strength and stamina.",
       "genre": "Action / Hacking",
+      "categories": ["action", "shooter"],
+      "features": ["single"],
       "released": "2026-12-11",
       "color": "#26e7ff",
       "cover": "droid.jpg",
@@ -1064,6 +1108,8 @@
       "tagline": "Keep the grid in balance",
       "description": "Run a Nordic power grid in real time: read the forecast lane, ramp hydro, fire batteries and keep the needle at 50.00 Hz through storms, cold snaps, hackers and four bosses across 40 levels.",
       "genre": "Arcade strategy",
+      "categories": ["strategy", "arcade"],
+      "features": ["single"],
       "released": "2026-12-11",
       "color": "#2ee6a6",
       "cover": "50hz.jpg",
@@ -1114,6 +1160,8 @@
       "tagline": "Forty floors of fire and fury",
       "description": "A fast retro first person shooter in the browser: forty floors of demons, secrets and bosses up to the megaboss on floor 40, with six difficulties from Super Easy to Insane, music and gamepad support.",
       "genre": "FPS",
+      "categories": ["shooter"],
+      "features": ["single", "3d"],
       "released": "2026-12-11",
       "color": "#ff3b1f",
       "cover": "wolf-van-doomstein.jpg",
@@ -1166,6 +1214,8 @@
       "tagline": "Deal yourself in, somewhere smoky",
       "description": "Hold'em, Omaha, Short Deck, Five Card Draw and Seven Card Stud against up to five computer players with personalities. Play in a Vegas casino, the backroom behind a restaurant kitchen, a wine cellar, a saloon, a riverboat, Monte Carlo, a speakeasy or a penthouse. Six difficulties from Super Easy to Insane, XP and levels.",
       "genre": "Cards",
+      "categories": ["cards"],
+      "features": ["single"],
       "released": "2026-12-19",
       "color": "#e8b85c",
       "cover": "backroompoker.jpg",
@@ -1214,6 +1264,8 @@
       "tagline": "Paws. Claws. Total war.",
       "description": "40 levels of feline tower defense: lead the tabby, ginger, black, white, grey, iron, calico or egyptian cat clan against waves of rival cats, with a big-cat boss every 10 levels (leopards, cheetahs, lynx, pumas, jaguars, panthers, tigers and lions) and a megaboss at level 40. Six difficulties from Super Easy to Insane, XP, stamina and strength that grow with every level you win, and a demo mode.",
       "genre": "Tower defense",
+      "categories": ["strategy"],
+      "features": ["single"],
       "released": "2026-12-19",
       "color": "#ff8a3d",
       "cover": "cat-conflict.jpg",
@@ -1268,6 +1320,8 @@
       "tagline": "Be the pet. Cause the chaos.",
       "description": "A gloriously silly 3D pet sandbox in the browser: be a goat, sheep, cat, kitten, dog, puppy or frog and headbutt, bark and ragdoll your way through 40 levels of food hunts, friend finding, escapes from animal control and angry neighbours, kids with pet candy and quirky quizzes, with bosses every 10 levels, a megaboss at level 40 and six difficulties from Super Easy to Insane.",
       "genre": "Action sandbox",
+      "categories": ["action"],
+      "features": ["single", "3d"],
       "released": "2026-12-19",
       "color": "#7ed957",
       "cover": "petemulator.jpg",
@@ -1328,6 +1382,8 @@
       "tagline": "Pool and snooker against the house",
       "description": "8-Ball, 9-Ball, 10-Ball, UK 8-Ball, Snooker and Six-Red Snooker against sixteen computer opponents with real ball physics: spin, swerve, cushions and jaws. Play in an English pub, a cellar, a downtown pool hall, a tiki beach bar, a riverboat, a snooker club, a Las Vegas casino or a skyline penthouse. Six difficulties from Super Easy to Insane, a World Tour, XP and levels.",
       "genre": "Sports",
+      "categories": ["sports"],
+      "features": ["single"],
       "released": "2026-12-19",
       "color": "#1d6e3c",
       "cover": "poolnsnooker.jpg",
@@ -1380,6 +1436,8 @@
       "tagline": "Darts, axes, knives, arrows and balls",
       "description": "Throw your way through 40 levels in the pub, the tivoli, the amusement park, the club, the barn and the target range. Beat three bosses and the Grand Marshal von Bullseye. Six difficulties, three camera views.",
       "genre": "Sports",
+      "categories": ["sports"],
+      "features": ["single", "3d"],
       "released": "2026-12-19",
       "color": "#e6a84a",
       "cover": "arrowsnaxes.jpg",
@@ -1429,6 +1487,8 @@
       "tagline": "Tiles, tea and a thousand layouts",
       "description": "Mahjong solitaire on dozens of layouts, Connect, Triples, Memory and Zen variants, and the four-seat table game against characters with Hong Kong, Riichi, Chinese and classic scoring. 2D and 3D views, five scenes from a smoky club to a neon city, six difficulties from Super Easy to Insane.",
       "genre": "Puzzle",
+      "categories": ["puzzle", "board"],
+      "features": ["single", "local", "versus", "3d"],
       "released": "2026-12-19",
       "color": "#d4a947",
       "cover": "mastermahjong.jpg",
@@ -1478,6 +1538,8 @@
       "tagline": "Slam the bones, feel the heat",
       "description": "Latin-flavoured dominoes in six variants (Draw, Block, All Fives, Fives & Threes, Cuban and Mexican Train) across 40 campaign levels with a boss every ten levels and a megaboss at level 40. Play in a Havana garden, a Florida garden, a latino café, a club, a pub, a small town or the big city by night, in 2D or 3D. Six difficulties from Super Easy to Insane, XP, stamina and strength.",
       "genre": "Board game",
+      "categories": ["board"],
+      "features": ["single", "3d"],
       "released": "2026-12-19",
       "color": "#ff6a3d",
       "cover": "dominoes-caliente.jpg",
@@ -1529,6 +1591,8 @@
       "tagline": "The ancient game of Go, with masters, dragons and castles",
       "description": "Play Go (Baduk, Weiqi) on 9×9, 13×13 or 19×19 boards against six masters from Japan, Korea and China, from a gentle temple novice to the dragon Ryūjin. Japanese, Chinese, Korean, AGA, New Zealand, Ing, Tromp–Taylor and stone-counting rules; 2D and 3D boards; six difficulties from Super Easy to Insane.",
       "genre": "Strategy",
+      "categories": ["strategy", "board"],
+      "features": ["single", "local", "versus", "3d"],
       "released": "2026-12-19",
       "color": "#d8a04a",
       "cover": "grandmastergo.jpg",
@@ -1582,6 +1646,8 @@
       "tagline": "Sneaky raccoons, stolen snacks, total chaos",
       "description": "Eight very different raccoons raid backyards, bakeries and dumpsters while the humans are at work: 40 levels of snack heists, gang fights, races, joyrides in first person, eating contests and dance-offs, a boss every ten levels and the RoboSweeper 9000 mega boss. Six difficulties from Super Easy to Insane.",
       "genre": "Platformer",
+      "categories": ["platformer", "action"],
+      "features": ["single"],
       "released": "2026-12-19",
       "color": "#ffb43b",
       "cover": "raccoonrally.jpg",
@@ -1633,6 +1699,8 @@
       "tagline": "Chase the dot. Knock it off the table.",
       "description": "A quirky cat comedy in 40 levels: chase laser dots, wand toys, wind-up mice and dogs, round up kittens, steal yarn from rival cats, knock things off tables and do tricks for applause. Bosses every 10 levels and the MegaMouse megaboss at level 40. 2D and 3D views, six difficulties from Super Easy to Insane, XP, stamina and strength that grow with every level you win.",
       "genre": "Action / party",
+      "categories": ["action"],
+      "features": ["single", "3d"],
       "released": "2026-12-19",
       "color": "#ff4a6e",
       "cover": "laser-cats.jpg",
@@ -1684,6 +1752,8 @@
       "tagline": "Roll dirty. Bear off clean.",
       "description": "Backgammon with attitude: classic backgammon, Nackgammon and Hypergammon with the doubling cube, across 40 campaign levels with a cheating boss every ten levels and a megaboss at level 40. Play in a seaside garden, a corner café, a living room, a game room, a courtyard garden, a pub, a night club and a penthouse rooftop, in 2D or 3D, or against a friend on the same screen. Six difficulties from Super Easy to Insane, XP, stamina and strength, and dirty tricks.",
       "genre": "Board game",
+      "categories": ["board"],
+      "features": ["single", "local", "versus", "3d"],
       "released": "2026-12-20",
       "color": "#ffb347",
       "cover": "bastard-backgammon.jpg",
@@ -1743,6 +1813,8 @@
       "tagline": "Roll, hold, score – Yatzy with style",
       "description": "The classic dice game in six rule sets (Yatzy, Yahtzee, Maxi Yatzy, Forced Yatzy, Triple Yatzy and Generala) against animated opponents across a 40-level campaign with a boss every ten levels, or hot-seat for up to four players. Play in a living room, café, garden, bar, lounge, club, terrace and casino, in 2D or 3D. Six difficulties from Super Easy to Insane, XP, stamina and strength, and a demo mode.",
       "genre": "Dice game",
+      "categories": ["board"],
+      "features": ["single", "local", "versus", "3d"],
       "released": "2026-12-20",
       "color": "#e8b23a",
       "cover": "yay.jpg",
@@ -1806,6 +1878,8 @@
       "tagline": "Flip them all. Show no mercy.",
       "description": "Othello / Reversi with attitude: a 40-level campaign against twenty talking, gloating rivals in eight venues (garden, café, living room, game room, bar, gentlemen's club, jazz lounge and a penthouse), with champion matches at levels 10, 20 and 30 and Madame Noir, the Ruthless Queen, at level 40. Eight variants (Classic Othello, original 1883 Reversi, Anti-Reversi, Mini 6×6, Grand 10×10, Octagon, Black Holes, Blitz) plus custom rule sets, 2D and 3D boards, two players on one screen, six difficulties from Super Easy to Insane, XP and ranks, film sequences and music for every level.",
       "genre": "Board game",
+      "categories": ["board"],
+      "features": ["single", "local", "versus", "3d"],
       "released": "2026-12-20",
       "color": "#1f7a4d",
       "cover": "ruthless-reversi.jpg",
@@ -1857,6 +1931,8 @@
       "tagline": "Lay them out, stack them up",
       "description": "Solitaire in 23 variants (Klondike, Vegas, FreeCell, Baker's Game, Eight Off, Seahaven, Spider, Spiderette, Scorpion, Yukon, Russian, Alaska, Forty Thieves, Lucas, Canfield, Beleaguered Castle, La Belle Lucie, Golf, TriPeaks, Pyramid, Aces Up and more) with selectable rules, a 40-level campaign in a bar, a resort, a lounge, a living room, a break room, a café and on the beach, a boss every ten levels and a different ending animation for every level. 2D and 3D tables, many card decks, backs and cloths, six difficulties from Super Easy to Insane, XP, stamina and strength.",
       "genre": "Cards",
+      "categories": ["cards"],
+      "features": ["single", "3d"],
       "released": "2026-12-20",
       "color": "#3fbf6f",
       "cover": "supersolitaire.jpg",
@@ -1906,6 +1982,8 @@
       "tagline": "Sow, capture, go krazy",
       "description": "The classic mancala board game in seven rule sets (Kalah with 3, 4 or 6 seeds, Avalanche, Oware, Congkak and Krazy Kalaha with star, bomb, swirl and bonus pits) plus custom rules. A 40-level campaign through a garden, a living room, a café, the beach, a game room, the woods, the jungle, a club and a rooftop lounge, with a boss every ten levels and a megaboss at level 40. 2D or 3D board, six difficulties from Super Easy to Insane, XP, stamina and strength.",
       "genre": "Board game",
+      "categories": ["board"],
+      "features": ["single", "3d"],
       "released": "2026-12-20",
       "color": "#ffb02e",
       "cover": "krazy-kalaha.jpg",
@@ -1959,6 +2037,8 @@
       "tagline": "Noughts and crosses, all grown up",
       "description": "Tic-tac-toe and its whole family: classic 3×3, misère, fading marks, wild X-or-O, 4×4, connect four, gomoku, 3D qubic and ultimate tic-tac-toe. Battle ten characters across a 40-level campaign in a jazz club, a garden, a café, a game room, a living room, a beach, the woods, the jungle, a lounge and a railway station, with a boss every ten levels and a cosmic megaboss at level 40. 2D and 3D boards, six difficulties from Super Easy to Insane, XP, stamina and strength, a demo mode and built-in help.",
       "genre": "Board game",
+      "categories": ["board"],
+      "features": ["single", "local", "versus", "3d"],
       "released": "2026-12-20",
       "color": "#ff5277",
       "cover": "tiktaktok.jpg",
@@ -2010,6 +2090,8 @@
       "tagline": "The king's table of the Vikings",
       "description": "Hnefatafl, the board game of the Vikings: guide your king to safety or trap him with your raiders. Eight rule sets (Copenhagen, Fetlar, Tablut, Brandubh, Ard Rí, Tawlbwrdd, Grand 13×13 and Alea Evangelii 19×19) plus custom rules. A 40-level saga from a humble village to Valhalla against ten champions, with a boss every ten levels (a draugr, a fjord troll, Jarl Hrafn the Sea-King) and Fenrir at Ragnarök as the megaboss. Longships, villages, raids, tent camps, Iceland, fjords, a mead hall and Valhalla, in 2D or 3D, with film sequences and music for every level. Six difficulties from Super Easy to Insane, XP, stamina and strength, two players on one screen, a demo mode and built-in help.",
       "genre": "Board game",
+      "categories": ["board", "strategy"],
+      "features": ["single", "local", "versus", "3d"],
       "released": "2026-12-20",
       "color": "#c9932e",
       "cover": "hnefa.jpg",
@@ -2181,6 +2263,8 @@
       "tagline": "Fifteen kinds of Sudoku. One year in Japan.",
       "description": "Classic Sudoku and its whole family: 4×4, 6×6, 9×9, 12×12 and 16×16 grids, diagonal (X), windoku, centre dot, jigsaw, killer, even-odd, anti-knight and anti-king. Four rule sets (standard, paper, zen, time attack), six difficulties from Super Easy to Insane, and a 40-level campaign through a year in Japan: a Japanese garden, a castle, a game room, a living room, a beach and a lounge, with animated hosts, a boss every ten levels and a dragon megaboss at level 40. Daily puzzle, demo mode, hints, pencil marks, film sequences, music and built-in help.",
       "genre": "Puzzle",
+      "categories": ["puzzle"],
+      "features": ["single"],
       "released": "2026-12-20",
       "color": "#c8102e",
       "cover": "supersudoku.jpg",
@@ -2334,6 +2418,8 @@
       "tagline": "Hunt words in four languages",
       "description": "Seven word games in one: a Scrabble-style crossword board game (classic, feud, alfa, random, super and mini boards), word guessing, letter dice, the longest word, hangman, word search and crosswords. Play in English, Swedish, German or Italian against twelve rivals in a 40-level campaign through the morning paper, a café, a jazz club, the beach, the jungle, a train and more, with a boss every ten levels and the megaboss Babel at level 40. 2D and 3D boards, six difficulties from Super Easy to Insane, XP, stamina and strength, a demo mode and built-in help.",
       "genre": "Word game",
+      "categories": ["words", "board"],
+      "features": ["single", "3d"],
       "released": "2026-12-20",
       "color": "#f2b544",
       "cover": "ordjakt.jpg",
@@ -2397,6 +2483,8 @@
       "tagline": "Fifteen classic card games around one table",
       "description": "Hearts (Hjärter), Whist, Spades, Plump, Skitgubbe, War, Vändåtta, Go Fish (Finns i sjön), Svarte Petter, Sevens (Sjuan), Blackjack, Rummy, Gin Rummy, 500 Rum (Fem hundra) and Kasino, with their common variants and custom rules, against chatty computer opponents or friends online. A 40-level campaign through a club, a garden, a café, a game room, a living room, the beach, the woods, the jungle and a lounge, with a boss every ten levels and the Card King at level 40. 2D and 3D tables, film sequences, music for every level, six difficulties from Super Easy to Insane, XP, stamina and strength.",
       "genre": "Cards",
+      "categories": ["cards"],
+      "features": ["single", "online", "versus", "3d"],
       "released": "2026-12-20",
       "color": "#e6b84f",
       "cover": "kortbordet.jpg",
@@ -2527,6 +2615,8 @@
       "tagline": "Smash every brick, beat every boss",
       "description": "Arkanoid-style brick breaking in eight variants (Arkanoid, Classic, Progressive, Cavity, Double, Time Attack, Zen and Survival) across 40 levels with a boss every tenth level and a megaboss at level 40. Seven scenes, capsules, lasers and animal heroes riding the paddle, in 2D or 3D. Six difficulties from Super Easy to Insane, XP, stamina and strength.",
       "genre": "Arcade",
+      "categories": ["arcade"],
+      "features": ["single", "3d"],
       "released": "2026-12-20",
       "color": "#ff3d7f",
       "cover": "brickbreaker.jpg",
@@ -2665,6 +2755,8 @@
       "tagline": "Two sisters, one dream, a giant diamond",
       "description": "A side-scrolling platform adventure through a dream world. Lova and Maja must find the giant diamond to wake up at home: run, jump and stomp through 40 levels in eight worlds, with a boss at the end of every world. A fire wheel turns your hair punk so you can headbutt bricks apart, and dream balls, homing shots, clocks, lightning and water drops help you on the way. Two players play together, one sister each. Three variants (Dream journey, Time attack, One life), six difficulties from Super Easy to Insane, and XP, stamina and strength that grow with every level won.",
       "genre": "Platformer",
+      "categories": ["platformer"],
+      "features": ["single", "local", "coop"],
       "released": "2026-12-20",
       "color": "#7a5cff",
       "cover": "greatsisters.jpg",
@@ -2816,6 +2908,8 @@
       "tagline": "The quirky geography quiz",
       "description": "Capitals, flags, mountains, rivers, landmarks and very odd facts on a spinning 3D globe, hosted by Professor Atlas Owlington. Multiple choice, drop a pin, click the country or estimate a number, with every answer shown on the map. Twelve rulesets (Classic, Time Attack, Survival, Globe-onaire, Map Hunter, Flag Frenzy, Pub Quiz, Buzzer Battle and more), the whole world or any continent, region or country, a 100-level World Tour with a boss in each of its ten worlds, six difficulties, computer rivals, pass-and-play, buzzer parties on one keyboard and online rooms.",
       "genre": "Quiz",
+      "categories": ["words"],
+      "features": ["single", "local", "online", "versus", "3d"],
       "released": "2026-12-21",
       "color": "#e8743b",
       "cover": "geoquiz.jpg",
@@ -2951,6 +3045,8 @@
       "tagline": "The memory game you will never remember",
       "description": "Find the pairs before a goldfish, a gnome or an elephant does. 216 cards for kids and grown-ups, nine rulesets, seven places and a tour of 35 levels, alone, together or online, in 2D and 3D.",
       "genre": "Memory",
+      "categories": ["puzzle"],
+      "features": ["single", "local", "online", "versus", "3d"],
       "released": "2026-12-22",
       "color": "#ff4f81",
       "cover": "nomemory.jpg",
@@ -3066,6 +3162,279 @@
             {
               "keys": "S",
               "action": "Ljud"
+            },
+            {
+              "keys": "Esc / P",
+              "action": "Paus"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "slingshot-salvage",
+      "title": "Slingshot Salvage",
+      "tagline": "Fly in. Hook on. Haul out.",
+      "description": "A gravity-and-towing cave flyer in the spirit of Thrust and Gravitar. Fly down into the cave, shoot the turrets, hook the core with your tow cable and haul it out. The core swings, drags you around and is also your wrecking ball. 40 levels over eight moons, each with its own rule, eight bosses that only fear a swinging load, two ships on one core (same screen or online), a cave editor, six difficulties, six themes, demo mode, English and Swedish.",
+      "genre": "Cave flyer",
+      "categories": ["action", "shooter"],
+      "features": ["single", "local", "online", "coop", "editor"],
+      "color": "#ff8a3a",
+      "cover": "slingshot-salvage.jpg",
+      "players": "1-2",
+      "tags": [
+        "gravity",
+        "towing",
+        "40 levels",
+        "6 difficulties",
+        "bosses",
+        "co-op",
+        "level editor"
+      ],
+      "command": "slingshot",
+      "args": [
+        "-listen",
+        "{address}",
+        "-port",
+        "{port}",
+        "-data-dir",
+        "{data}",
+        "-trusted-proxies",
+        "127.0.0.1/32,::1/128"
+      ],
+      "healthPath": "/healthz",
+      "nativeGamepad": true,
+      "highScores": {
+        "paths": [
+          "/api/scores?difficulty=all&limit=50"
+        ],
+        "list": "entries",
+        "name": "name",
+        "score": "score",
+        "date": "date",
+        "detail": "difficulty",
+        "submitPath": "/api/scores"
+      },
+      "controls": [
+        {
+          "keys": "A D / arrows / stick",
+          "action": "Turn the ship"
+        },
+        {
+          "keys": "W / Up (A or RT)",
+          "action": "Thrust"
+        },
+        {
+          "keys": "Space (X)",
+          "action": "Fire"
+        },
+        {
+          "keys": "S / Down (B or LT)",
+          "action": "Shield"
+        },
+        {
+          "keys": "E (Y)",
+          "action": "Hook on, cut the cable"
+        },
+        {
+          "keys": "P / Esc (Start)",
+          "action": "Pause menu"
+        },
+        {
+          "keys": "Hold Esc",
+          "action": "Back to the arcade"
+        }
+      ],
+      "keys": {
+        "up": "KeyW",
+        "down": "KeyS",
+        "left": "KeyA",
+        "right": "KeyD",
+        "a": "KeyW",
+        "b": "KeyS",
+        "x": "Space",
+        "y": "KeyE",
+        "start": "KeyP",
+        "select": "Escape"
+      },
+      "source": {
+        "repo": "https://github.com/rom/SlingshotSalvage",
+        "build": "make build",
+        "install": [
+          "bin/slingshot:slingshot"
+        ]
+      },
+      "language": {
+        "storage": "slingshot.settings",
+        "field": "lang",
+        "create": true
+      },
+      "released": "2026-12-23",
+      "translations": {
+        "sv": {
+          "tagline": "Flyg in. Haka på. Bogsera ut.",
+          "description": "Grottflygning med gravitation och bogsering, i samma anda som Thrust och Gravitar. Flyg ner i grottan, skjut kanontornen, haka på kärnan med vajern och dra ut den. Kärnan svänger, drar omkring dig och är också din rivningskula. 40 banor på åtta månar med var sin regel, åtta bossar som bara är rädda för en svängande last, två skepp om en kärna (samma skärm eller via nätet), grottverkstad, sex svårighetsgrader, sex teman, demoläge, svenska och engelska.",
+          "genre": "Grottflygning",
+          "players": "1-2",
+          "tags": [
+            "gravitation",
+            "bogsering",
+            "40 banor",
+            "6 svårighetsgrader",
+            "bossar",
+            "samarbete",
+            "baneditor"
+          ],
+          "controls": [
+            {
+              "keys": "A D / pilar / spak",
+              "action": "Sväng skeppet"
+            },
+            {
+              "keys": "W / Upp (A eller RT)",
+              "action": "Gasa"
+            },
+            {
+              "keys": "Mellanslag (X)",
+              "action": "Skjut"
+            },
+            {
+              "keys": "S / Ner (B eller LT)",
+              "action": "Sköld"
+            },
+            {
+              "keys": "E (Y)",
+              "action": "Haka på, kapa vajern"
+            },
+            {
+              "keys": "P / Esc (Start)",
+              "action": "Pausmeny"
+            },
+            {
+              "keys": "Håll Esc",
+              "action": "Tillbaka till arkaden"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rollinrollinrollin",
+      "title": "RollinRollinRollin",
+      "tagline": "Monkeys. Marbles. Missing buns.",
+      "description": "Baron von Knäcke has stolen every cinnamon bun. Roll a monkey, a moose or a very calm capybara in a glass ball through 60 tilting levels in six 3D worlds, or race, bowl, glide and brawl with friends.",
+      "genre": "Racing",
+      "categories": ["racing", "action"],
+      "features": ["single", "local", "versus", "3d"],
+      "released": "2026-12-23",
+      "color": "#ff3b5c",
+      "cover": "rollinrollinrollin.jpg",
+      "players": "1-4",
+      "tags": [
+        "3D",
+        "gamepad",
+        "60 levels",
+        "6 difficulties"
+      ],
+      "command": "rollinrollinrollin",
+      "args": [
+        "-listen",
+        "{address}",
+        "-port",
+        "{port}",
+        "-data-dir",
+        "{data}",
+        "-trusted-proxies",
+        "127.0.0.1/32,::1/128"
+      ],
+      "healthPath": "/healthz",
+      "idleStop": "30m",
+      "nativeGamepad": true,
+      "highScores": {
+        "paths": [
+          "/api/scores?difficulty=all"
+        ],
+        "list": "scores",
+        "name": "name",
+        "score": "score",
+        "date": "date",
+        "detail": "difficulty",
+        "submitPath": "/api/scores"
+      },
+      "controls": [
+        {
+          "keys": "Arrows / WASD / stick",
+          "action": "Tilt the world"
+        },
+        {
+          "keys": "Space / A",
+          "action": "Jump, punch, bowl"
+        },
+        {
+          "keys": "C",
+          "action": "Camera"
+        },
+        {
+          "keys": "R",
+          "action": "Restart level"
+        },
+        {
+          "keys": "Esc / P",
+          "action": "Pause"
+        }
+      ],
+      "keys": {
+        "up": "ArrowUp",
+        "down": "ArrowDown",
+        "left": "ArrowLeft",
+        "right": "ArrowRight",
+        "a": "Space",
+        "b": "Escape",
+        "x": "KeyR",
+        "y": "KeyC",
+        "start": "KeyP",
+        "select": "Escape"
+      },
+      "language": {
+        "storage": "rrr.settings",
+        "field": "lang",
+        "create": true
+      },
+      "source": {
+        "repo": "https://github.com/rom/RollinRollinRollin",
+        "build": "make build",
+        "install": [
+          "bin/rollinrollinrollin:rollinrollinrollin"
+        ]
+      },
+      "translations": {
+        "sv": {
+          "tagline": "Apor. Kulor. Försvunna bullar.",
+          "description": "Baron von Knäcke har stulit varenda kanelbulle. Rulla en apa, en älg eller en mycket lugn kapybara i en glaskula genom 60 lutande banor i sex 3D-världar, eller tävla, bowla, glid och knuffas med vänner.",
+          "genre": "Racing",
+          "players": "1-4",
+          "tags": [
+            "3D",
+            "handkontroll",
+            "60 banor",
+            "6 svårighetsgrader"
+          ],
+          "controls": [
+            {
+              "keys": "Piltangenter / WASD / spak",
+              "action": "Luta världen"
+            },
+            {
+              "keys": "Mellanslag / A",
+              "action": "Hoppa, slå, bowla"
+            },
+            {
+              "keys": "C",
+              "action": "Kamera"
+            },
+            {
+              "keys": "R",
+              "action": "Starta om banan"
             },
             {
               "keys": "Esc / P",

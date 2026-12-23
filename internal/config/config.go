@@ -179,8 +179,13 @@ type Game struct {
 	Title       string `json:"title"`
 	Tagline     string `json:"tagline"`
 	Description string `json:"description"`
-	Genre       string `json:"genre"`
-	Year        int    `json:"year,omitempty"`
+	// Genre is the free text on the game's label. Categories (ids from
+	// Categories, the main one first) and Features (ids from Features) are
+	// what the UI filters, sorts and searches by.
+	Genre      string   `json:"genre"`
+	Categories []string `json:"categories,omitempty"`
+	Features   []string `json:"features,omitempty"`
+	Year       int      `json:"year,omitempty"`
 	// Released is the release date, YYYY-MM-DD; the UI can sort by it.
 	Released string `json:"released,omitempty"`
 	// Translations of the text above by language code ("sv"). Missing
@@ -297,6 +302,69 @@ type GameText struct {
 	Players     string    `json:"players,omitempty"`
 	Tags        []string  `json:"tags,omitempty"`
 	Controls    []Control `json:"controls,omitempty"`
+}
+
+// Categories are the kinds of games the UI can filter and sort by. The ids
+// must match CATEGORIES in web/js/criteria.js, which holds their names.
+var Categories = []string{
+	"action", "arcade", "shooter", "platformer", "racing", "fighting",
+	"sports", "puzzle", "board", "cards", "strategy", "words",
+}
+
+// Features are facts about a game the UI can filter by: single (one person
+// can play), local (several people at one screen), online (over the
+// network), coop (people play together), versus (people play against each
+// other), 3d (a 3D view) and editor (a level editor). They must match
+// FEATURES in web/js/criteria.js.
+var Features = []string{"single", "local", "online", "coop", "versus", "3d", "editor"}
+
+var numberRe = regexp.MustCompile(`[0-9]+`)
+
+// MaxPlayers is the highest number in a "players" text ("1-8 online" = 8),
+// or 0 when it holds none.
+func MaxPlayers(s string) int {
+	max := 0
+	for _, m := range numberRe.FindAllString(s, -1) {
+		if n, err := strconv.Atoi(m); err == nil && n > max {
+			max = n
+		}
+	}
+	return max
+}
+
+// labelProblems checks a game's categories and features. Both are optional;
+// features must agree with the number of players.
+func labelProblems(g Game) []string {
+	var out []string
+	check := func(field string, have, known []string) {
+		seen := map[string]bool{}
+		for _, x := range have {
+			if !slices.Contains(known, x) {
+				out = append(out, fmt.Sprintf("%s: unknown %q (use %s)", field, x, strings.Join(known, ", ")))
+			}
+			if seen[x] {
+				out = append(out, fmt.Sprintf("%s: %q is listed twice", field, x))
+			}
+			seen[x] = true
+		}
+	}
+	check("categories", g.Categories, Categories)
+	check("features", g.Features, Features)
+	if len(g.Features) == 0 {
+		return out
+	}
+	has := func(f string) bool { return slices.Contains(g.Features, f) }
+	several := has("local") || has("online")
+	if !several && !has("single") {
+		out = append(out, "features: needs single, local or online")
+	}
+	if (has("coop") || has("versus")) && !several {
+		out = append(out, "features: coop and versus need local or online")
+	}
+	if n := MaxPlayers(g.Players); n > 0 && several != (n > 1) {
+		out = append(out, fmt.Sprintf("features: %s do not agree with players %q", strings.Join(g.Features, ", "), g.Players))
+	}
+	return out
 }
 
 var langRe = regexp.MustCompile(`^[a-z]{2}$`)
@@ -628,6 +696,9 @@ func (c *Config) Validate() error {
 			if len(tr.Controls) > 0 && len(tr.Controls) != len(g.Controls) {
 				bad("%s: translations.%s: %d controls for %d", where, code, len(tr.Controls), len(g.Controls))
 			}
+		}
+		for _, p := range labelProblems(g) {
+			bad("%s: %s", where, p)
 		}
 		if g.Released != "" {
 			if _, err := time.Parse(time.DateOnly, g.Released); err != nil {

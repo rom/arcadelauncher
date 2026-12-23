@@ -1,15 +1,20 @@
 // The player's game library: user-named folders, favourites, hidden games
-// and the sort order. Everything lives in the browser's settings (localStorage), so each
-// browser keeps its own arrangement of the arcade's catalog.
+// and the sort order, plus the search and the filters. The arrangement is
+// part of the settings (localStorage), so every player and browser has their
+// own; the search and the filters last until the arcade is opened again.
 import { state, set } from './store.js';
 import { saveSettings } from './settings.js';
-import { N_, gameText, lang } from './i18n.js';
+import { N_, lang } from './i18n.js';
+import { NO_FILTER, filterOn, matches, sortGames } from './criteria.js';
 
 export const SORTS = [
   ['arcade', N_('Arcade order')],
   ['az', 'A → Z'],
   ['za', 'Z → A'],
   ['category', N_('Category')],
+  ['multi', N_('Multiplayer first')],
+  ['online', N_('Online first')],
+  ['players', N_('Most players first')],
   ['newest', N_('Newest first')],
   ['oldest', N_('Oldest first')],
 ];
@@ -42,22 +47,7 @@ export function library() {
   return state.settings.library;
 }
 
-const byTitle = (a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: 'base', numeric: true });
-
-function sorted(list, sort) {
-  const out = [...list];
-  switch (sort) {
-    case 'az': return out.sort(byTitle);
-    case 'za': return out.sort((a, b) => byTitle(b, a));
-    case 'category': return out.sort((a, b) => (gameText(a).genre || '').localeCompare(gameText(b).genre || '') || byTitle(a, b));
-    // games without a date go last either way
-    case 'newest': return out.sort((a, b) => (b.released || '').localeCompare(a.released || '') || byTitle(a, b));
-    case 'oldest': return out.sort((a, b) => (a.released || '\uffff').localeCompare(b.released || '\uffff') || byTitle(a, b));
-    default: return out;
-  }
-}
-
-let memo = { games: null, lib: null, lang: '', list: [] };
+let memo = { games: null, lib: null, filter: null, lang: '', list: [] };
 
 // favFirstApplies tells whether favourites lead the list being shown: the
 // setting is on and the view mixes favourites with other games.
@@ -70,21 +60,50 @@ export function favFirstApplies(lib = library()) {
 // favourites first when the player wants that.
 export function visibleGames(s = state) {
   const lib = s.settings.library;
-  if (memo.games === s.games && memo.lib === lib && memo.lang === lang()) return memo.list;
+  if (memo.games === s.games && memo.lib === lib && memo.filter === s.filter && memo.lang === lang()) return memo.list;
+  let list = folderGames(s);
+  if (filterOn(s.filter)) list = list.filter((g) => matches(g, s.filter));
+  list = sortGames(list, lib.sort);
+  const favs = new Set(lib.favs);
+  if (favFirstApplies(lib)) list = [...list.filter((g) => favs.has(g.id)), ...list.filter((g) => !favs.has(g.id))];
+  memo = { games: s.games, lib, filter: s.filter, lang: lang(), list };
+  return list;
+}
+
+// folderGames is the open folder without the search and the filters.
+export function folderGames(s = state) {
+  const lib = s.settings.library;
   const hidden = new Set(lib.hidden);
   const favs = new Set(lib.favs);
-  let list;
-  if (lib.folder === HIDDEN) list = s.games.filter((g) => hidden.has(g.id));
-  else if (lib.folder === FAVS) list = s.games.filter((g) => favs.has(g.id) && !hidden.has(g.id));
-  else {
-    const f = lib.folders.find((x) => x.id === lib.folder);
-    const inFolder = f ? new Set(f.games) : null;
-    list = s.games.filter((g) => !hidden.has(g.id) && (!inFolder || inFolder.has(g.id)));
-  }
-  list = sorted(list, lib.sort);
-  if (favFirstApplies(lib)) list = [...list.filter((g) => favs.has(g.id)), ...list.filter((g) => !favs.has(g.id))];
-  memo = { games: s.games, lib, lang: lang(), list };
-  return list;
+  if (lib.folder === HIDDEN) return s.games.filter((g) => hidden.has(g.id));
+  if (lib.folder === FAVS) return s.games.filter((g) => favs.has(g.id) && !hidden.has(g.id));
+  const f = lib.folders.find((x) => x.id === lib.folder);
+  const inFolder = f ? new Set(f.games) : null;
+  return s.games.filter((g) => !hidden.has(g.id) && (!inFolder || inFolder.has(g.id)));
+}
+
+// --- search and filters --------------------------------------------------------
+
+export function setFilter(patch) {
+  set({ filter: { ...state.filter, ...patch } });
+}
+
+export function clearFilter() {
+  set({ filter: NO_FILTER });
+}
+
+// toggleFilter switches a category (group 'cats') or a criterion ('crit').
+export function toggleFilter(group, id) {
+  const cur = state.filter[group];
+  setFilter({ [group]: cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id] });
+}
+
+// countWith is how many games of the open folder a choice in the filter
+// panel leads to, next to what is chosen in the other parts.
+export function countWith(group, id) {
+  const f = state.filter;
+  const with1 = group === 'cats' ? { ...f, cats: [id] } : { ...f, crit: [...new Set([...f.crit, id])] };
+  return folderGames().filter((g) => matches(g, with1)).length;
 }
 
 // selectedGame is the highlighted game, or the first visible one.

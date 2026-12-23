@@ -5,9 +5,34 @@ import { PRESETS } from './settings.js';
 const DEFAULT_KEYS = {
   ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right',
   KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right',
-  Enter: 'a', Space: 'a', Escape: 'b', Backspace: 'b', KeyQ: 'prev', KeyE: 'next', KeyF: 'x', KeyR: 'y', KeyV: 'view', Tab: null,
+  Enter: 'a', Space: 'a', Escape: 'b', Backspace: 'b', KeyQ: 'prev', KeyE: 'next', KeyF: 'x', KeyR: 'y', KeyV: 'view', KeyC: 'filter', Tab: null,
 };
-const PAD = { 0: 'a', 1: 'b', 2: 'x', 3: 'y', 4: 'prev', 5: 'next', 8: 'select', 9: 'start', 12: 'up', 13: 'down', 14: 'left', 15: 'right' };
+const PAD = { 0: 'a', 1: 'b', 2: 'x', 3: 'y', 4: 'prev', 5: 'next', 6: 'filter', 7: 'filter', 8: 'select', 9: 'start', 12: 'up', 13: 'down', 14: 'left', 15: 'right' };
+
+// moveFocus moves the keyboard focus inside root to the nearest control in
+// a direction (up, down, left, right). It returns whether b was a direction.
+export function moveFocus(root, b) {
+  const dx = b === 'left' ? -1 : b === 'right' ? 1 : 0, dy = b === 'up' ? -1 : b === 'down' ? 1 : 0;
+  if (!dx && !dy) return false;
+  const all = [...root.querySelectorAll('button:not(:disabled), input:not(:disabled)')].filter((el) => el.offsetParent);
+  const cur = document.activeElement;
+  if (!all.includes(cur)) { if (all[0]) all[0].focus(); return true; }
+  const mid = (el) => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, h: r.height, l: r.left, r: r.right }; };
+  const a = mid(cur);
+  let best = null, score = Infinity;
+  for (const el of all) {
+    if (el === cur) continue;
+    const m = mid(el);
+    const row = Math.abs(m.y - a.y) < Math.max(m.h, a.h) / 2;
+    if (dx ? !row || (m.x - a.x) * dx <= 0 : row || (m.y - a.y) * dy <= 0) continue;
+    // up and down: the closest row, then the closest control in it
+    const aside = Math.max(0, m.l - a.x, a.x - m.r);
+    const d = dx ? Math.abs(m.x - a.x) : Math.round(Math.abs(m.y - a.y) / 12) * 10000 + aside;
+    if (d < score) { score = d; best = el; }
+  }
+  if (best) { best.focus(); best.scrollIntoView({ block: 'nearest' }); }
+  return true;
+}
 
 export function startNav(getSettings, handler) {
   function onKey(e) {
@@ -19,6 +44,7 @@ export function startNav(getSettings, handler) {
     const remap = { ...(PRESETS[s.preset] ? PRESETS[s.preset].remap : {}), ...s.remap };
     let b = DEFAULT_KEYS[e.code];
     if (remap[e.code]) b = remap[e.code] === 'select' ? 'b' : remap[e.code] === 'start' ? 'a' : remap[e.code];
+    if (!b && e.key === '/') b = 'search'; // wherever the layout has it
     if (!b) return;
     if (handler(b, e.repeat) !== false) e.preventDefault();
   }

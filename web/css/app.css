@@ -627,3 +627,59 @@ select option { background: #160c30; color: #eee; }
 .selbar-media .media-play svg { width: 20px; height: 20px; margin-left: 2px; }
 /* touch screens have no hover: show a small ▶ all the time */
 @media (hover: none) { .playable .media-play { opacity: .8; transform: scale(.7); } }
+
+/* --- players: who is playing ------------------------------------------------------------ */
+.pl-who { margin-top: 36px; display: grid; gap: 16px; justify-items: center; }
+.pl-who h1 { margin: 0; font: 800 20px var(--display); letter-spacing: .12em; text-transform: uppercase; color: var(--ink-strong); text-shadow: 0 0 14px rgb(var(--shade)); }
+.pl-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; width: 100%; }
+.pl-card { width: 124px; display: grid; justify-items: center; gap: 10px; padding: 16px 8px 12px; border-radius: 18px; cursor: pointer; background: var(--glass-2); color: var(--ink);
+  border: 1px solid var(--line); backdrop-filter: blur(12px); transition: transform .15s var(--ease), border-color .2s, box-shadow .2s; }
+.pl-card .avatar { width: 56px; height: 56px; border-radius: 16px; font-size: 20px; }
+.pl-card.new { --c: rgb(var(--hi) / .14); border-style: dashed; }
+.pl-card.new .avatar { color: var(--ink-strong); box-shadow: none; }
+.pl-card:hover, .pl-card:focus { border-color: var(--cyan); transform: translateY(-2px); box-shadow: 0 0 22px color-mix(in srgb, var(--cyan) 45%, transparent); }
+.pl-card:disabled { opacity: .5; cursor: wait; }
+.pl-name { font: 700 13px var(--text); max-width: 100%; overflow-wrap: anywhere; }
+.pl-who > input { max-width: 320px; }
+.pl-who .hint, .pl-who > label { text-shadow: 0 0 8px rgb(var(--shade)), 0 0 2px rgb(var(--shade)); }
+.join label.pl-save { font: 600 14px var(--text); letter-spacing: 0; text-transform: none; color: var(--ink); margin: 4px 0; }
+.pl-more { display: flex; gap: 10px; flex-wrap: wrap; }
+.w600 .pl-card { width: 104px; padding: 12px 6px 10px; }
+.w600 .pl-who { margin-top: 24px; }
+
+/* --- search and filters ------------------------------------------------------------------ */
+.gsearch { position: relative; }
+.gsearch input { width: 190px !important; padding: 7px 30px 7px 12px !important; font-size: 13px !important; border-radius: 10px !important; }
+.gsearch-x { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); background: none; border: 0; color: var(--muted); cursor: pointer; padding: 4px 7px; }
+.ftoggle.on { --b: var(--cyan); }
+.ftoggle b { color: var(--cyan); }
+.fpanel { display: grid; gap: 12px; max-height: 60vh; overflow: auto; animation: fadein .15s; }
+.fpanel h3 { margin: 0 0 6px; }
+.fpanel h3 small { text-transform: none; letter-spacing: 0; font: 500 12px var(--text); opacity: .85; margin-left: 6px; }
+.fchips { display: flex; flex-wrap: wrap; gap: 7px; }
+.fchip { border: 1px solid var(--line); background: rgb(var(--hi) / .06); color: var(--ink); border-radius: 999px; padding: 5px 11px; font: 600 12.5px/1.3 var(--text); cursor: pointer; }
+.fchip b { opacity: .65; font-weight: 600; margin-left: 2px; }
+.fchip:hover { border-color: var(--cyan); }
+.fchip.on { border-color: var(--cyan); background: color-mix(in srgb, var(--cyan) 24%, transparent); box-shadow: 0 0 10px color-mix(in srgb, var(--cyan) 30%, transparent); }
+/* moved by a gamepad, the focus is not :focus-visible */
+.fpanel button:focus, .join-card button:focus { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.fchip.none { opacity: .45; }
+.fline { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.fend { margin-top: 2px; }
+.hero-empty .fend { justify-content: center; }
+.games.lay-table .fpanel, .games.lay-big .fpanel, .games.lay-small .fpanel { max-height: 45vh; }
+.w640 .gsearch { flex: 1 1 140px; }
+.w640 .gsearch input { width: 100% !important; }
+
+/* --- help ------------------------------------------------------------------------------- */
+.help .panel { font-size: 14px; }
+.help .panel p { margin: 0 0 10px; }
+.help ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.hdl { display: grid; grid-template-columns: minmax(90px, auto) 1fr; gap: 7px 14px; margin: 0; }
+.hdl dt { font-weight: 700; } .hdl dd { margin: 0; }
+.hdl dt .linkish { text-align: left; font-weight: 700; }
+.hq { font: 600 12.5px ui-monospace, Menlo, Consolas, monospace; background: rgb(var(--hi) / .08); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; white-space: nowrap; }
+.hkeys { border-collapse: collapse; width: 100%; }
+.hkeys th { text-align: left; font-size: 12px; color: var(--muted); padding: 0 10px 6px 0; }
+.hkeys td { padding: 5px 10px 5px 0; vertical-align: top; }
+.hkeys kbd + kbd { margin-left: 3px; }

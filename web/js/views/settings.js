@@ -10,6 +10,8 @@ import { renameFolder, deleteFolder, setHidden, setFav, setFavFirst, setLayout, 
 import { t, tp, th, N_, LANGS, locale } from '../i18n.js';
 import { setLanguage } from '../settings-actions.js';
 import { Flag } from '../flags.js';
+import { playerById, playerNamed, addPlayer, renamePlayer, removePlayer, usePlayer, rememberPlayer, forgetPlayer } from '../players.js';
+import { rememberName } from './join.js';
 
 export function update(patch) {
   const s = { ...state.settings, ...patch };
@@ -286,15 +288,53 @@ export function Settings() {
   return html`<${SettingsPanels} />`;
 }
 
+// SavedPlayers: who has settings of their own in this browser.
+function SavedPlayers() {
+  const [confirm, setConfirm] = useState('');
+  const cur = playerById(state.player);
+  async function save() {
+    const p = addPlayer(state.me.name);
+    if (!p) { toast(playerNamed(state.me.name) ? t('There is already a saved player with that name.') : t('This browser does not let the arcade save players.'), 'error'); return; }
+    await usePlayer(p.id, true);
+    rememberPlayer(p.id);
+    toast(t('{name} is saved as a player.', { name: p.name }), 'ok');
+  }
+  async function remove(p) {
+    setConfirm('');
+    if (!(await removePlayer(p.id))) return;
+    toast(t('{name} is deleted.', { name: p.name }));
+  }
+  return html`
+    <p class="small">${cur
+      ? th('These settings belong to {name}. They are kept in this browser.', { name: html`<b>${cur.name}</b>` })
+      : t('You are playing without a saved player. These settings belong to this browser.')}</p>
+    ${!cur && html`<button class="btn small" onClick=${save}>${t('Save me as a player')}</button>`}
+    ${state.players.length > 0 && html`
+      <div class="small">${t('Saved players')}</div>
+      <ul class="lib-list">
+        ${state.players.map((p) => html`
+          <li key=${p.id}><span>${p.name}${cur && cur.id === p.id ? html` <small>${t('playing now')}</small>` : ''}</span>
+            ${confirm === p.id
+              ? html`<button class="btn small danger" onClick=${() => remove(p)}>${t('Delete {name} and their settings?', { name: p.name })}</button>
+                  <button class="btn small ghost" onClick=${() => setConfirm('')}>${t('Keep')}</button>`
+              : html`<button class="btn small ghost" onClick=${() => setConfirm(p.id)}>${t('Delete')}</button>`}
+          </li>`)}
+      </ul>`}`;
+}
+
 function SettingsPanels() {
   const s = state.settings;
   const [name, setName] = useState(state.me ? state.me.name : '');
+  const saved = playerById(state.player);
   async function rename(e) {
     e.preventDefault();
+    const other = playerNamed(name);
+    if (saved && other && other.id !== saved.id) { toast(t('There is already a saved player with that name.'), 'error'); return; }
     try {
       const r = await api.rename(name);
       set({ me: r.player });
-      localStorage.setItem('arcade.lastName', r.player.name);
+      if (saved) renamePlayer(saved.id, r.player.name);
+      else rememberName(r.player.name);
       toast(t('Name changed to {name}', { name: r.player.name }), 'ok');
     } catch (x) {
       toast(x.message, 'error');
@@ -302,6 +342,7 @@ function SettingsPanels() {
   }
   async function logout() {
     await api.logout().catch(() => {});
+    forgetPlayer();
     location.reload();
   }
   const Toggle = ({ k, label, hint }) => html`
@@ -321,6 +362,7 @@ function SettingsPanels() {
             <input value=${name} maxlength="16" onInput=${(e) => setName(e.target.value)} aria-label=${t('Player name')} />
             <button class="btn small">${t('Rename')}</button>
           </form>
+          <${SavedPlayers} />
           <button class="btn small ghost" onClick=${logout}>${t('Leave the arcade')}</button>
         </div>
 

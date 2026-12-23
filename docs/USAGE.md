@@ -1,6 +1,6 @@
 # Arcade: usage
 
-The Arcade puts forty-eight browser games in one cabinet. You get one menu, one
+The Arcade puts fifty browser games in one cabinet. You get one menu, one
 player name, one chat, one hall of fame and one set of controls for all of
 them. The launcher is a single Go binary. It starts every game server,
 keeps it running, shows it in a frame and takes over again when you leave
@@ -63,6 +63,8 @@ See also [DESIGN.md](DESIGN.md) (how it works) and
 | GreatSisters | Platformer | [rom/GreatSisters](https://github.com/rom/GreatSisters) |
 | GeoQuiz | Quiz | [rom/GeoQuiz](https://github.com/rom/GeoQuiz) |
 | NoMemory | Memory | [rom/NoMemory](https://github.com/rom/NoMemory) |
+| Slingshot Salvage | Cave flyer | [rom/SlingshotSalvage](https://github.com/rom/SlingshotSalvage) |
+| RollinRollinRollin | Racing | [rom/RollinRollinRollin](https://github.com/rom/RollinRollinRollin) |
 
 ---
 
@@ -90,11 +92,13 @@ make run
 ```
 
 - `make build` builds `bin/arcade`.
-- `make games` clones and builds the forty-eight games into `./games`.
+- `make games` clones and builds the fifty games into `./games`.
 - `make run` starts the launcher on <http://127.0.0.1:8080>. Use
   `make run PORT=9000` for another port; the games then use 9001–9010.
 
-Open that address, choose a player name and press **Insert coin**.
+Open that address, choose a player name and press **Insert coin**. Leave
+**Save as a player** on to find your settings again next time, see
+[Players](#players).
 
 `make games` runs `scripts/build-games.sh`. It reads the `source` block of
 every game in `configs/arcade.json`, clones the repository into
@@ -116,7 +120,9 @@ those games. Run `scripts/build-games.sh -h` for all options.
 |------|--------------|
 | **Games** | The big hero shows the selected game: description, controls, the arcade record and its state (ready, starting, crashed, unavailable). The rail at the bottom lists the games of the open folder, in the chosen order. The other game list views (see below) show the games as a gallery or a table instead. Click the selected game's picture (or the selected card) to play it, like **Play**. |
 | **Hall of Fame** | Best scores of every game and the arcade champions. A gold medal is worth 3 points, silver 2 and bronze 1. |
-| **Settings** | Player name, language, the shared key mapping, gamepad, leaving games, boss mode, child lock, game library, theme, look, sound and chat. |
+| **Settings** | Player name, saved players, language, the shared key mapping, gamepad, leaving games, boss mode, child lock, game library, theme, look, sound and chat. |
+| **Help** | How filters, search, sorting, players, folders and the keys work. A click on a category or a criterion shows its games. |
+| **⇄** (top right) | Change player, once there is a saved player. |
 | **Online** | Who is in the arcade and what they are playing. |
 | **Lobby chat** | Chat with everyone. System lines announce new records and who started which game. |
 
@@ -126,11 +132,88 @@ Keyboard and gamepad work everywhere in the menu:
 |-------|--------|
 | ← → (D-pad, stick) | choose a game (↑ ↓ also move a row in the galleries and the table) |
 | Enter (A) | play the selected game |
-| F (X) | next folder |
+| C (LT / RT) | open or close the filter |
+| / | search |
+| F (X) | next folder; in the open filter: clear all |
 | R (Y) | next sort order |
 | V (Select) | next game list view |
 | Q / E (LB / RB) | switch tab |
 | Esc (B) | back |
+
+### Players
+
+People who share a browser can each be a saved **player**. A player has
+their own settings: language, theme, sort order, game list view,
+favourites, folders, hidden games, keys, gamepad, sound, text size and the
+rest of the Settings tab, except the child lock.
+
+- **Start**: with at least one saved player, the arcade asks **Who is
+  playing?** when it opens. Choose a player to start with their settings,
+  **New player** to create one, or **Skip** to go straight in without one.
+  With no saved player you get the name form, as before.
+- **Create**: type a name with **Save as a player** on. A new player starts
+  with a copy of the browser's own settings, so nothing you set up earlier
+  is lost. **Settings → Player → Save me as a player** does the same later.
+- **Change player**: **⇄** at the top right.
+- **Rename or delete**: **Settings → Player**. Deleting a player deletes
+  their settings.
+- **Without a player** (Skip, or **Save as a player** off) you use the
+  browser's own settings, the ones from before there were players.
+
+Every change is saved to the player in use. A reload keeps the player. A new
+tab, or a restart of the arcade, asks again. If a player's name is already
+in use in the arcade, for example on another device, they come in as
+"Anna 2".
+
+Players are stored in the browser, not on the server:
+
+- each browser on each device has its own players (at most 24);
+- so has each address: `localhost` and `127.0.0.1` count as two;
+- clearing the browser's data deletes them, and a private window forgets
+  them when it closes;
+- a player has no password: anyone at the browser can choose any player;
+- what a game saves itself (progress, its own settings) is shared by
+  everyone who uses the browser.
+
+The [child lock](#child-lock) is the same for all players and for playing
+without one.
+
+### Search and filters
+
+The search field and the **Filter** button stand above the game list, in
+every view.
+
+**Filter** (C, or LT / RT) opens a panel with two kinds of choices:
+
+- **Category**: action, arcade classics, shooters, platformers, racing,
+  fighting, sports, puzzles, board & dice, card games, strategy, words &
+  quiz. A game can be in several. Choose more than one and you see games in
+  **any** of them.
+- **Criteria**: single player, multiplayer, 4 or more players, same screen,
+  online play, co-op, against each other, 3D view, level editor, own gamepad
+  support. Choose more than one and you see games that fit **all** of them.
+
+Categories, criteria and the search work together: *Card games* + *Online
+play* shows the card games you can play online. The number on each choice is
+how many games it leads to. What you chose stands above the games, each with
+a ✕ that removes it, and **Clear all** removes everything. When nothing
+fits, the arcade says so and offers to clear the filter or to look in all
+games.
+
+The search looks at title, tagline, description, tags, genre, categories and
+criteria, in your language and in English. Accents and capitals do not
+matter.
+
+| Search | Finds |
+|--------|-------|
+| `online cards` | games where all words fit |
+| `racing -online` | a minus leaves out games that fit the word |
+| `players:4` (`spelare:4`) | games with room for at least four |
+| `category:puzzle` (`kategori:pussel`) | looks at the category only |
+
+A filter looks in the open folder; open **All games** to look everywhere.
+Hidden games stay hidden. The search and the filter are gone when the arcade
+is opened again or the player changes.
 
 ### Folders, sorting and hiding games
 
@@ -157,10 +240,11 @@ you have one), your own folders and, once you have hidden a game,
   folder view. **🙈 Hidden** lists hidden games; **👁 Show again** brings one
   back (or drag its card onto **All games**).
 - **Sort**: the menu on the right of the folder bar. **Arcade order** is
-  the order of the catalog, then **A → Z**, **Z → A**, **Category** (by
-  genre, with a label at the start of each genre) and **Newest first** /
-  **Oldest first** by release date (shown on the game while sorting by
-  date).
+  the order of the catalog, then **A → Z**, **Z → A**, **Category** (by the
+  game's first category, with a heading for each), **Multiplayer first**,
+  **Online first**, **Most players first** (each with headings) and
+  **Newest first** / **Oldest first** by release date (shown on the game
+  while sorting by date).
 
 ### Game list views
 
@@ -178,8 +262,8 @@ shown:
 **Settings → Game library** lists your favourites (remove), your folders
 (rename, delete) and the hidden games (show again). Favourites, folders,
 hidden games, the sort order and the view are kept
-in this browser, like the other settings, so each device can be arranged
-differently.
+in this browser for each [player](#players), like the other settings, so
+each player and each device can be arranged differently.
 
 ### Child lock
 
@@ -206,7 +290,12 @@ further try has to wait: 5 s, then 10 s, 20 s and so on up to 5 min.
 
 The lock is kept by the arcade server, in `<dataDir>/childlock.json`
 (mode 0600, PINs stored as salted PBKDF2-SHA256 hashes), so it applies to
-every browser and device. A forgotten PIN is reset on the server's command
+every browser, device and player. Changing player, creating one or skipping
+does not lift it, and Settings asks for the PIN again after a change. It
+covers locked games and the Settings tab. Other choices, such as hidden
+games or the chat being off, belong to one player, and another player can
+have them different. To turn the chat off for everyone, use the
+configuration (see [Chat](#chat)). A forgotten PIN is reset on the server's command
 line, see [Child lock from the command line](#child-lock-from-the-command-line).
 The lock keeps children on a shared screen out of games you chose, but it
 is not a security barrier: anyone who opens a game's own address directly
@@ -217,7 +306,7 @@ gets past it. To keep a game away from everyone, remove it from the catalog
 
 The arcade speaks English and Swedish (svenska). By default it follows the
 browser's language; the flags at the top right (also on the join screen)
-or **Settings → Language** pick one for this browser. Game descriptions, tags and
+or **Settings → Language** pick one for the player in use. Game descriptions, tags and
 controls are translated where the catalog has a `translations` entry (see
 [Adding or changing a game](#adding-or-changing-a-game)).
 
@@ -228,8 +317,8 @@ arcade again. Games that only speak English stay in English.
 
 ### Chat
 
-**Settings → Look, sound & chat → Show the chat** turns the chat off in this
-browser: the lobby chat, the chat button and menu entry in games, and the
+**Settings → Look, sound & chat → Show the chat** turns the chat off for the
+player in use: the lobby chat, the chat button and menu entry in games, and the
 chat sound disappear, while the list of players stays. To turn the chat off
 for everyone, set `"chat": {"enabled": false}` in the configuration.
 
@@ -286,7 +375,8 @@ themselves. For all other games the arcade turns the gamepad into the same
 virtual buttons, and so into the game's keys. Settings has a pad tester and
 a stick dead zone slider.
 
-Settings are stored in your browser (localStorage of the launcher origin).
+Settings are stored in your browser (localStorage of the launcher origin),
+one set for each [player](#players) and one for playing without a player.
 They follow you into every game without the game knowing about them.
 
 ### Themes
@@ -321,8 +411,8 @@ and the animated backdrop. The games themselves keep their own look.
 | Boy's room #2 | the same kind of room at night: a star projector, glow-in-the-dark stars, a lava lamp, a game on the monitor and a robot with blinking eyes |
 
 **Arcade default** follows the operator's choice (`theme` in the
-configuration, see below). A choice in Settings is stored in the browser
-and wins over it. With **Animations** off, the backdrop is drawn once and
+configuration, see below). A choice in Settings is stored in the browser,
+per player, and wins over it. With **Animations** off, the backdrop is drawn once and
 stays still.
 
 Every theme works on phones (upright or sideways), tablets, desktops and
@@ -331,7 +421,7 @@ the sofa; the backdrop and the games keep their full resolution.
 
 **Text size** (Settings → Look, sound & chat) makes the arcade's menus,
 buttons and texts bigger or smaller: **Small**, **Normal**, **Large**,
-**Larger** and **Largest** (85 % to 150 %). It is kept per browser, so a TV
+**Larger** and **Largest** (85 % to 150 %). It is kept per browser and player, so a TV
 across the room can use Largest while a laptop stays on Normal. The layout
 adapts as if the screen were smaller: on a laptop, Largest moves the
 selected game above the game list and, if needed, tucks the players and
@@ -466,6 +556,8 @@ Each entry of `games` describes one game:
   "id": "tetrox",                       // [a-z][a-z0-9-]*, also the subdomain
   "title": "Tetrox", "tagline": "...", "description": "...",
   "genre": "Puzzle", "color": "#7c5cff", "cover": "tetrox.jpg",
+  "categories": ["puzzle"],             // for filters and sorting, the main one first
+  "features": ["single"],               // who can play and how, see below
   "released": "2026-12-08",             // optional, YYYY-MM-DD: sorting by release date
   "command": "tetrox",                  // relative to gamesDir/<id>/
   "args": ["-listen", "{address}", "-port", "{port}", "-data-dir", "{data}"],
@@ -492,6 +584,21 @@ Each entry of `games` describes one game:
 The `args` placeholders are `{address}` (always 127.0.0.1), `{port}` (the
 game's loopback port), `{data}` (its private data directory), `{dir}` (its
 install directory) and `{id}`.
+
+`genre` is free text shown on the game. `categories` and `features` are what
+the lobby filters, searches and sorts by, so only these ids are accepted:
+
+- `categories`: `action`, `arcade`, `shooter`, `platformer`, `racing`,
+  `fighting`, `sports`, `puzzle`, `board`, `cards`, `strategy`, `words`. The
+  first one is the game's heading when sorting by category.
+- `features`: `single` (one person can play), `local` (several at one
+  screen), `online` (over the network), `coop` (on the same side), `versus`
+  (against each other), `3d`, `editor` (level editor).
+
+They must agree with `players`: a game for one has no `local`, `online`,
+`coop` or `versus`, and a game for more has `local` or `online`. Both lists
+are optional in a catalog of your own; a game without categories stands
+under **Other**. `arcade -check-config` reports mistakes.
 
 `translations` holds the visible game texts per language (two lowercase
 letters). Every field is optional and falls back to the English one; `tags`
@@ -681,6 +788,7 @@ In order, these commands:
 | A game shows "starting" forever | `curl …/api/admin/games/<id>/logs`. Is the binary in `gamesDir/<id>/`? Run `scripts/build-games.sh <id>`. |
 | A game shows "unavailable" | It crashed 5 times in 2 minutes. The launcher retries after 2 minutes. The logs say why. |
 | The game frame stays empty | The game port is blocked by a firewall, or `publicHost` differs from the name in the address bar. |
+| My players are gone | They are kept per browser and address. Use the same address as before (`localhost` and `127.0.0.1` differ), and check that the browser does not clear site data on exit. |
 | "unknown host" (421) | You opened the arcade under a name other than `publicHost`. |
 | No scores in the hall of fame | The game's score API must answer on loopback. Check `highScores.paths` with `curl http://127.0.0.1:19104/api/scores`. |
 | log says `landlock not supported or disabled by the kernel` | The kernel is older than 5.13 or Landlock is not in the `lsm=` list. The launcher continues without it unless `sandbox.strict` is set. |

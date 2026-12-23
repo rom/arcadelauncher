@@ -5,8 +5,10 @@ package server
 
 import (
 	"context"
+	"crypto/rand"
 	"crypto/subtle"
 	"crypto/tls"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -51,6 +53,7 @@ type Server struct {
 	adminToken []byte
 	cookieName string
 	started    time.Time
+	run        string // random id of this run, so the UI notices a restart
 	streams    atomic.Int64
 	lock       *childlock.Lock
 	lockTokens lockTokens
@@ -88,6 +91,7 @@ func New(o Options) (*Server, error) {
 		adminToken: []byte(o.AdminToken),
 		cookieName: CookieName(o.Config),
 		started:    time.Now(),
+		run:        runID(),
 		lock:       childlock.Open(o.Config.DataDir),
 	}
 	if o.Config.TLS.Enabled {
@@ -286,6 +290,12 @@ func (s *Server) rateLimited(next http.Handler) http.Handler {
 type ctxKey int
 
 const tokenKey ctxKey = 1
+
+func runID() string {
+	b := make([]byte, 8)
+	_, _ = rand.Read(b)
+	return hex.EncodeToString(b)
+}
 
 func (s *Server) token(r *http.Request) string {
 	c, err := r.Cookie(s.cookieName)

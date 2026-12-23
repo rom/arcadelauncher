@@ -1,6 +1,6 @@
 # Arcade: security
 
-The Arcade exposes forty-eight third-party game servers and a chat to the network.
+The Arcade exposes fifty third-party game servers and a chat to the network.
 Its job is to keep doing that safely when one of the games, or a player,
 misbehaves. This document gives the threat model and the layers of defence,
 from the browser down to the kernel. Operation is in [USAGE.md](USAGE.md).
@@ -82,6 +82,17 @@ removes the launcher cookie from every request to a game. It also drops
 any `Set-Cookie` a game sends with the launcher's cookie name, so a game
 can neither read nor plant (fixate) the session.
 
+**Players.** Saved players (names and settings) stay in the browser's
+localStorage. The server never receives the list, so other people on the
+network cannot see who uses a browser. A player is not a login: anyone at the
+browser can choose any of them. What is read back is checked: ids must
+match a fixed pattern, names are cut and shown as text only, and the server
+checks the name again when a player joins. Changing player replaces the
+session and makes the old token invalid. A mute is kept, so changing player
+does not lift it. With a passphrase set, a browser that already has a valid
+session may change player without typing it again; it could rename itself
+anyway. Everyone else needs the passphrase and meets the join limit.
+
 **CSRF.** Every state-changing API call must carry `X-Arcade: 1`. That
 header cannot be sent cross-origin without a CORS preflight, which is never
 granted. A present `Origin` must equal the launcher origin, which excludes
@@ -111,7 +122,9 @@ carefully. `<dataDir>/childlock.json` is mode 0600 and holds only salted
 PBKDF2-SHA256 hashes (120 000 rounds). Wrong PINs are delayed on the
 server (5 s after three misses, doubling up to 5 min), and changes need a
 token that a correct master PIN returns. That token is bound to the player
-session and expires after 30 minutes.
+session and expires after 30 minutes. A change of player makes a new
+session, so it ends the token too: neither another player nor skipping the
+player menu opens locked games or the settings.
 
 **Client IPs.** `X-Forwarded-For` is ignored unless `trustProxyHeaders` is
 set. When it is set, the *last* entry is used (the one your proxy added).
