@@ -36,7 +36,7 @@ test('search: names anywhere, all words, minus, players and category', () => {
   sameIds(find({ q: 'online cards' }).filter((id) => id === 'kortbordet'), ['kortbordet']);
   sameIds(find({ q: 'multiplayer' }).filter((id) => !isMulti(catalog.find((g) => g.id === id))), []);
   assert.ok(find({ q: 'multiplayer' }).length === find({ crit: ['multi'] }).length);
-  sameIds(find({ q: 'players:8' }), ['donutdash', 'lords-of-the-lowlands', 'kortbordet', 'geoquiz']);
+  sameIds(find({ q: 'players:8' }), ['donutdash', 'lords-of-the-lowlands', 'kortbordet', 'geoquiz', 'puttluck']);
   sameIds(find({ q: 'category:puzzle' }), find({ cats: ['puzzle'] }));
   const racing = find({ q: 'category:racing' });
   sameIds(find({ q: 'category:racing -multiplayer' }), racing.filter((id) => !isMulti(catalog.find((g) => g.id === id))));
