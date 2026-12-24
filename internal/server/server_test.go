@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/rom/arcadelauncher/internal/config"
+	"github.com/rom/arcadelauncher/internal/daily"
 	"github.com/rom/arcadelauncher/internal/gateway"
 	"github.com/rom/arcadelauncher/internal/halloffame"
 	"github.com/rom/arcadelauncher/internal/hub"
@@ -29,7 +30,7 @@ func newServer(t *testing.T, mutate func(*config.Config)) (*Server, http.Handler
 	h := hub.New(hub.Options{History: 10, MaxLength: 100, PerMinute: 10, MaxStreams: 5, MaxSessions: 10, SessionTTL: time.Hour, Log: log})
 	s, err := New(Options{
 		Config: cfg, UI: web.FS(), Hub: h, Supervisor: supervisor.New(cfg, "", nil, log),
-		HoF: halloffame.New("", 10, time.Minute, nil, log), Log: log, AdminToken: "s3cret-admin-token",
+		HoF: halloffame.New("", 10, time.Minute, nil, log), Daily: daily.New("", []daily.Game{{ID: "demo"}}, log), Log: log, AdminToken: "s3cret-admin-token",
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -279,5 +280,18 @@ func TestSwitchPlayerDropsSettingsToken(t *testing.T) {
 	tok := s.lockTokens.issue("session-of-anna")
 	if !s.lockTokens.valid(tok, "session-of-anna") || s.lockTokens.valid(tok, "session-of-bo") {
 		t.Fatal("settings token not bound to the session")
+	}
+}
+
+func TestDaily(t *testing.T) {
+	s, h := newServer(t, nil)
+	s.daily.Submit("demo", "Anna", 120, "")
+	w := do(h, req{"GET", "/api/daily", "", nil})
+	var v daily.View
+	if err := json.Unmarshal(w.Body.Bytes(), &v); err != nil || w.Code != http.StatusOK {
+		t.Fatalf("%d %s", w.Code, w.Body)
+	}
+	if v.Today == nil || v.Today.Game != "demo" || len(v.Today.Entries) != 1 || v.Today.Entries[0].Score != 120 || !v.Next.After(time.Now()) {
+		t.Errorf("game of the day %s", w.Body)
 	}
 }

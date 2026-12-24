@@ -1,0 +1,53 @@
+# Makes a release: push a version tag (git tag v1.0.0 && git push origin
+# v1.0.0) and this builds the package of every system and publishes them with
+# the version's part of the changelog. Started by hand it only builds, so the
+# packages can be tried from the run's page first.
+name: release
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    env:
+      GOTOOLCHAIN: auto # some games need a newer Go than the launcher
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-go@v5
+        with: { go-version-file: go.mod }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: go test ./...
+      - run: scripts/package.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.os }}
+          path: dist/arcade-*
+          compression-level: 0
+          if-no-files-found: error
+  publish:
+    if: github.event_name == 'push'
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: dist, merge-multiple: true }
+      - run: |
+          awk -v v="## [${TAG#v}]" 'index($0, "## ") == 1 { on = index($0, v) == 1; next } on' docs/CHANGELOG.md > notes.md
+          test -s notes.md || echo "See docs/CHANGELOG.md." > notes.md
+          gh release create "$TAG" --verify-tag --title "Arcade ${TAG#v}" --notes-file notes.md dist/arcade-*

@@ -82,6 +82,13 @@ removes the launcher cookie from every request to a game. It also drops
 any `Set-Cookie` a game sends with the launcher's cookie name, so a game
 can neither read nor plant (fixate) the session.
 
+**Game of the day.** For games that can be the game of the day, the gateway
+reads a copy of the score a browser submits: only `POST`s to the catalog's
+`submitPath`, up to a fixed size, and only after the game's server accepted
+it. The name is cleaned like chat text and the table is capped. A score is as
+trustworthy as the game's own checks. `daily.json` holds names and scores,
+like the hall of fame.
+
 **Players.** Saved players (names and settings) stay in the browser's
 localStorage. The server never receives the list, so other people on the
 network cannot see who uses a browser. A player is not a login: anyone at the

@@ -71,8 +71,39 @@ See also [DESIGN.md](DESIGN.md) (how it works) and
 
 ## 1. Quick start
 
+### Ready-made package
+
+Each [release](https://github.com/rom/arcadelauncher/releases) has a package
+for Linux and macOS, each for Intel/AMD (`amd64`) and ARM (`arm64`). It holds
+the launcher and all games, already built. Download the file for your system
+and its `.sha256`, then:
+
+```bash
+shasum -a 256 -c arcade-*.sha256
+```
+
+```bash
+tar xzf arcade-*.tar.gz
+```
+
+```bash
+cd arcade-*/ && ./start.sh
+```
+
+Open <http://localhost:8080>. Scores and settings are kept in `data/` in the
+same folder: to update, unpack the new version and move `data/` over. On
+Linux, `sudo scripts/install.sh` in the folder installs it
+[as a service](#4-installing-as-a-service) instead. `SOURCES.txt` names the
+exact source of everything in the package.
+
+The programs are not signed with an Apple certificate. If macOS refuses to
+open them, allow them in **System Settings → Privacy & Security**, or
+download with `curl` instead of a browser.
+
+### From source
+
 Requirements: Linux, Go (`GOTOOLCHAIN=auto` fetches the version each game
-needs), git and make.
+needs), git, make and, for a few games, Node.js.
 
 Linux is the target platform. macOS works for development: everything
 builds and runs, but without the sandbox (Landlock, seccomp and rlimits
@@ -120,6 +151,7 @@ those games. Run `scripts/build-games.sh -h` for all options.
 | Area | What it does |
 |------|--------------|
 | **Games** | The big hero shows the selected game: description, controls, the arcade record and its state (ready, starting, crashed, unavailable). The rail at the bottom lists the games of the open folder, in the chosen order. The other game list views (see below) show the games as a gallery or a table instead. Click the selected game's picture (or the selected card) to play it, like **Play**. |
+| **Arcade Cup** | Cup night, the game of the day and your stamp card, see [Arcade Cup](#arcade-cup). |
 | **Hall of Fame** | Best scores of every game and the arcade champions. A gold medal is worth 3 points, silver 2 and bronze 1. |
 | **Settings** | Player name, saved players, language, the shared key mapping, gamepad, leaving games, boss mode, child lock, game library, theme, look, sound and chat. |
 | **Help** | How filters, search, sorting, players, folders and the keys work. A click on a category or a criterion shows its games. |
@@ -178,6 +210,44 @@ Players are stored in the browser, not on the server:
 
 The [child lock](#child-lock) is the same for all players and for playing
 without one.
+
+### Arcade Cup
+
+**Cup night** is for two to eight people at one screen.
+
+1. Add the players. Saved players are there to choose; anyone else can be
+   typed in.
+2. Pick three to five games, or let the arcade draw them. Agree on a
+   difficulty if you like: the arcade reminds everyone, but each player sets
+   it in the game.
+3. Everyone plays each game once. The arcade says whose turn it is and which
+   game is next. Who goes first changes with every game.
+4. When a round ends, choose **To the cup**. Check the score, correct it if it
+   is wrong, and save it. A game that did not report a score lets you type it
+   in, and **No score** gives no points. The last score can be undone.
+
+The best score in a game gives 10 points, then 7, 5, 4, 3, 2 and 1. Players
+with the same score get the same points. So a pinball score in the millions
+and a chess score can count in the same cup. The cup ends with a podium and a
+fanfare.
+
+Games marked ⏳ keep one score for a whole campaign, so a turn can take long.
+They are never drawn, but you can pick them. The cup is kept in this browser
+and survives a reload. Its scores do not change the hall of fame, which reads
+the games' own lists.
+
+**Game of the day**: everyone gets the same game and the same difficulty. The
+score table is empty again at midnight (the server's clock). Choose the
+difficulty shown inside the game: scores from other difficulties do not count.
+Only each player's best score of the day is kept, and yesterday's winner is
+shown.
+
+**Stamp card**: a stamp for each game you have played for half a minute or
+finished a round of, and ten badges, such as *One from every category*. Every
+[player](#players) has a card of their own.
+
+**🎲 Surprise me**, above the games, picks a game you have not played. It
+chooses among the games you see, so a filter or a folder narrows it down.
 
 ### Search and filters
 
@@ -307,14 +377,15 @@ gets past it. To keep a game away from everyone, remove it from the catalog
 
 The arcade speaks English and Swedish (svenska). By default it follows the
 browser's language; the flags at the top right (also on the join screen)
-or **Settings → Language** pick one for the player in use. Game descriptions, tags and
+or **Settings → Language** pick one for the player in use. The flags have the
+same place, the top right corner, in the games. Game descriptions, tags and
 controls are translated where the catalog has a `translations` entry (see
 [Adding or changing a game](#adding-or-changing-a-game)).
 
 Games that speak several languages open in the arcade's language, even
 when you picked another one inside the game earlier. You can still switch
 inside a game; the next time you start it from the arcade, it follows the
-arcade again. Games that only speak English stay in English.
+arcade again.
 
 ### Chat
 
@@ -328,7 +399,8 @@ for everyone, set `"chat": {"enabled": false}` in the configuration.
 The game fills the window. A slim bar at the top holds the way back
 (**⏏ Back to the arcade**), the game title, chat and full screen. It shows
 for a few seconds when the game starts and comes back whenever the mouse
-reaches the top edge of the game. A small **▾ Arcade** tab stays at the
+reaches the top edge of the game, except in the top right corner, where the
+games have their language flags. A small **▾ Arcade** tab stays at the
 top centre of every game and opens the bar with a click or tap. Every game
 can always be left in these ways:
 
@@ -568,7 +640,10 @@ Each entry of `games` describes one game:
     "paths": ["/api/scores"],           // read over loopback, merged
     "list": "scores",                   // dotted path to the array, "*" flattens objects
     "name": "name", "score": "score", "date": "date", "detail": "level",
-    "submitPath": "/api/scores"         // POSTs here mean "round over"
+    "submitPath": "/api/scores",        // POSTs here mean "round over"
+    "submit": { "name": "name", "score": "score", "difficulty": "difficulty" },  // optional, see below
+    "difficulties": ["easy", "normal", "hard"],
+    "longRun": false                    // optional: one score is a whole campaign
   },
   "keys": { "up": "ArrowUp", "a": "Space", "start": "Enter", "select": "Escape" },
   "nativeGamepad": false,
@@ -601,6 +676,13 @@ They must agree with `players`: a game for one has no `local`, `online`,
 are optional in a catalog of your own; a game without categories stands
 under **Other**. `arcade -check-config` reports mistakes.
 
+`highScores.submit` makes a game eligible as the game of the day. It says
+where the name, the score and the difficulty are in what the game posts to
+`submitPath` (dotted paths). `difficulties` lists the ids the game posts,
+easiest first; the two go together, and both are left out for a game without
+difficulties. Use it only for games where the scores of one difficulty can be
+compared. `longRun` keeps a game out of the draw for a cup.
+
 `translations` holds the visible game texts per language (two lowercase
 letters). Every field is optional and falls back to the English one; `tags`
 and `controls`, when given, must have as many entries as the English lists.
@@ -613,7 +695,8 @@ address again and reports the language as the browser's
 a choice the player saved inside the game comes first. So `language` says
 where the game saves it: the localStorage key (`storage`) of a JSON object
 and the field in it (`field`, a dot path such as `lang` or
-`settings.language`). The bridge sets that field when the game has saved
+`settings.language`). Without `field`, the language code itself is what is
+saved there, as plain text. The bridge sets that field when the game has saved
 settings. With `"create": true` it also creates them with only the
 language when nothing is saved yet. That is for games whose server default
 language comes before the browser's, and only for games that merge

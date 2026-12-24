@@ -230,6 +230,17 @@ func Extract(b []byte, spec config.HighScores) ([]Entry, error) {
 	return out, nil
 }
 
+// Submission reads what a game's page posts as a new score.
+func Submission(b []byte, spec config.Submit) (name string, score int64, difficulty string, ok bool) {
+	var doc any
+	if json.Unmarshal(b, &doc) != nil {
+		return "", 0, "", false
+	}
+	name, _ = lookup(doc, spec.Name).(string)
+	score, ok = toInt(lookup(doc, spec.Score))
+	return name, score, toString(lookup(doc, spec.Difficulty)), ok && name != ""
+}
+
 func splitPath(p string) []string {
 	if p == "" {
 		return nil

@@ -1,6 +1,8 @@
 package web
 
 import (
+	"io/fs"
+	"os"
 	"os/exec"
 	"path/filepath"
 	"strings"
@@ -23,6 +25,18 @@ func TestJavaScript(t *testing.T) {
 	v, err := exec.Command(node, "-p", "const [a, b] = process.versions.node.split('.'); a > 22 || (a == 22 && b >= 7)").Output()
 	if err != nil || strings.TrimSpace(string(v)) != "true" {
 		t.Skip("node is older than 22.7")
+	}
+	// Go repeats an old result unless it knows which files Node reads
+	for _, dir := range []string{"js", "tests", "i18n", "../configs"} {
+		err := filepath.WalkDir(dir, func(p string, d fs.DirEntry, err error) error {
+			if err == nil && !d.IsDir() {
+				_, err = os.ReadFile(p)
+			}
+			return err
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
 	}
 	out, err := exec.Command(node, append([]string{"--test"}, files...)...).CombinedOutput()
 	if err != nil {

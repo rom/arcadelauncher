@@ -10,6 +10,7 @@ export function configureSfx(on, vol) {
 
 function ac() {
   if (!ctx) {
+    if (typeof window === 'undefined') return null; // in a test
     const C = window.AudioContext || window.webkitAudioContext;
     if (!C) return null;
     ctx = new C();
@@ -42,5 +43,10 @@ export const sfx = {
   back: () => blip(392, 0.09, 'triangle', 0.06, 0.6),
   coin: () => { blip(988, 0.07, 'square', 0.05); setTimeout(() => blip(1319, 0.25, 'square', 0.05), 80); },
   chat: () => blip(1200, 0.05, 'sine', 0.05),
+  // the end of a cup: a call, its answer and a long last chord
+  victory: () => {
+    [[523, 0], [523, 130], [523, 260], [784, 390], [659, 640], [784, 770]].forEach(([f, at]) => setTimeout(() => blip(f, 0.2, 'square', 0.055), at));
+    [523, 659, 784, 1047].forEach((f) => setTimeout(() => blip(f, 1.4, 'triangle', 0.07), 1020));
+  },
   fanfare: () => [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => blip(f, 0.16, 'square', 0.05), i * 110)),
 };

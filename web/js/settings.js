@@ -38,10 +38,12 @@ export function useSettingsOf(id) {
 }
 
 // copySettings gives one owner another's settings; false when it could not
-// be stored.
-export function copySettings(from, to) {
+// be stored. The stamp card stays behind, unless it is the same person.
+export function copySettings(from, to, stamps) {
   try {
-    localStorage.setItem(keyOf(to), localStorage.getItem(keyOf(from)) || '{}');
+    const s = JSON.parse(localStorage.getItem(keyOf(from)) || '{}') || {};
+    if (!stamps) delete s.stamps;
+    localStorage.setItem(keyOf(to), JSON.stringify(s));
     return true;
   } catch {
     return false;
@@ -72,6 +74,7 @@ const DEFAULTS = {
   layout: 'showcase', // how the game list is shown: showcase | big | small | table
   lang: '', // '' = the browser's language when supported, else English
   chat: true, // show the lobby chat (and the chat button in games)
+  stamps: { tried: {}, daily: [], cups: 0, wins: 0 }, // the stamp card (see stamps.js)
   textSize: 1, // scale of the launcher's text and controls, one of TEXT_SIZES
 };
 
@@ -97,19 +100,29 @@ function cleanLibrary(l) {
   };
 }
 
-export function loadSettings() {
+const count = (n) => (Number.isInteger(n) && n > 0 ? n : 0);
+
+function cleanStamps(s) {
+  s = s && typeof s === 'object' ? s : {};
+  const tried = s.tried && typeof s.tried === 'object' ? Object.entries(s.tried).filter(([, d]) => typeof d === 'string') : [];
+  return { tried: Object.fromEntries(tried), daily: strings(s.daily), cups: count(s.cups), wins: count(s.wins) };
+}
+
+// loadSettings and saveSettings work on the settings in use, or on those of
+// another player.
+export function loadSettings(id = owner) {
   try {
-    const s = JSON.parse(localStorage.getItem(keyOf(owner)) || '{}');
+    const s = JSON.parse(localStorage.getItem(keyOf(id)) || '{}');
     const layout = ['showcase', 'big', 'small', 'table'].includes(s.layout) ? s.layout : DEFAULTS.layout;
     const textSize = TEXT_SIZES.some(([f]) => f === s.textSize) ? s.textSize : DEFAULTS.textSize;
-    return { ...DEFAULTS, ...s, layout, textSize, remap: { ...(s.remap || {}) }, library: cleanLibrary(s.library) };
+    return { ...DEFAULTS, ...s, layout, textSize, remap: { ...(s.remap || {}) }, library: cleanLibrary(s.library), stamps: cleanStamps(s.stamps) };
   } catch {
     return { ...DEFAULTS };
   }
 }
 
-export function saveSettings(s) {
-  try { localStorage.setItem(keyOf(owner), JSON.stringify(s)); } catch { /* private mode */ }
+export function saveSettings(s, id = owner) {
+  try { localStorage.setItem(keyOf(id), JSON.stringify(s)); } catch { /* private mode */ }
 }
 
 // What the bridge needs.

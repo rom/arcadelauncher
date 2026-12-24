@@ -39,6 +39,9 @@ type GameInfo struct {
 	Origin        string                     `json:"origin"`
 	State         supervisor.State           `json:"state"`
 	HasScores     bool                       `json:"hasScores"`
+	ReportsScore  bool                       `json:"reportsScore"` // the launcher sees the score of a round
+	LowWins       bool                       `json:"lowWins,omitempty"`
+	LongRun       bool                       `json:"longRun,omitempty"` // a score is a whole campaign
 	Best          *halloffame.Entry          `json:"best,omitempty"`
 	Playing       int                        `json:"playing"`
 }
@@ -79,6 +82,9 @@ func (s *Server) games(r *http.Request) []GameInfo {
 			Origin: s.cfg.GameOrigin(i, r.Host), HasScores: g.HighScores != nil,
 			Playing: playing[g.ID],
 		}
+		if hs := g.HighScores; hs != nil {
+			gi.ReportsScore, gi.LowWins, gi.LongRun = hs.SubmitPath != "", hs.Ascending, hs.LongRun
+		}
 		gi.URL = gi.Origin + "/"
 		if pg, ok := s.sup.Game(g.ID); ok {
 			gi.State = pg.Status().State
@@ -98,6 +104,11 @@ func (s *Server) handleGames(w http.ResponseWriter, r *http.Request) {
 
 func (s *Server) handleScores(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, s.hof.Board(10))
+}
+
+// handleDaily is the game of the day with its table and yesterday's best.
+func (s *Server) handleDaily(w http.ResponseWriter, r *http.Request) {
+	writeJSON(w, http.StatusOK, s.daily.View(20))
 }
 
 func (s *Server) handleMe(w http.ResponseWriter, r *http.Request) {

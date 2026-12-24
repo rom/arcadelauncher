@@ -103,6 +103,17 @@ export function Help() {
         </div>
 
         <div class="panel">
+          <h2>${t('Arcade Cup')}</h2>
+          <p>${t('The tab has three things: a cup for an evening together, the game of the day, and your stamp card.')}</p>
+          <ul>
+            <li>${t('Cup night: 2 to 8 people take turns at this screen, in 3 to 5 games. The placement in each game gives points, so any games can be mixed. Nothing is sent to other screens.')}</li>
+            <li>${t('The arcade reads the score when a round ends. You can correct it, type it in yourself, or undo the last turn.')}</li>
+            <li>${t('Game of the day: the same game and difficulty for everybody in this arcade. The table is empty again at midnight.')}</li>
+            <li>${t('🎲 Surprise me picks a game without a stamp among the games being shown, so it follows the folder and the filter.')}</li>
+          </ul>
+        </div>
+
+        <div class="panel">
           <h2>${t('Folders and views')}</h2>
           <ul>
             <li>${t('The folder bar holds all games, your favourites, your own folders and the games you have hidden.')}</li>

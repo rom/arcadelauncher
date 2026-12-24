@@ -158,6 +158,10 @@ func TestValidate(t *testing.T) {
 	if err := withLang.Validate(); err != nil {
 		t.Fatalf("language rejected: %v", err)
 	}
+	withLang.Games[0].Language = &Language{Storage: "game.lang"}
+	if err := withLang.Validate(); err != nil {
+		t.Fatalf("plain text language rejected: %v", err)
+	}
 	cases := map[string]func(c *Config){
 		"duplicate id":        func(c *Config) { c.Games[1].ID = "one" },
 		"bad id":              func(c *Config) { c.Games[0].ID = "../etc" },

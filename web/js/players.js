@@ -48,12 +48,13 @@ export function playerNamed(name) {
 
 // addPlayer saves a new player, who starts with a copy of the browser's own
 // settings. It returns the player, or null when that was not possible (the
-// name is in use, too many players, or the browser stores nothing).
-export function addPlayer(name) {
+// name is in use, too many players, or the browser stores nothing). The
+// stamp card comes along only with stamps: the same person going on.
+export function addPlayer(name, stamps) {
   const players = loadPlayers(); // another tab may have added one
   if (players.length >= PLAYERS_MAX || players.some((p) => same(p.name, name))) return null;
   const p = { id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), name: name.trim() };
-  if (!copySettings('', p.id)) return null;
+  if (!copySettings('', p.id, stamps)) return null;
   if (!store([...players, p])) { dropSettings(p.id); return null; }
   return p;
 }

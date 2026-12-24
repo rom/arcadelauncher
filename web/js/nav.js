@@ -38,8 +38,13 @@ export function startNav(getSettings, handler) {
   function onKey(e) {
     const t = e.target;
     const tag = (t && t.tagName) || '';
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) {
+      // up and down mean nothing in a one-line field: let them leave it
+      const out = tag === 'INPUT' && t.closest('.cup') && { ArrowUp: 'up', ArrowDown: 'down' }[e.code];
+      if (out && !e.isComposing) { handler(out, e.repeat); e.preventDefault(); }
+      return;
+    }
     const s = getSettings();
     const remap = { ...(PRESETS[s.preset] ? PRESETS[s.preset].remap : {}), ...s.remap };
     let b = DEFAULT_KEYS[e.code];

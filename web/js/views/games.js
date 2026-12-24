@@ -9,6 +9,7 @@ import {
 import { lockOn, isLocked, ownPin, unlockSettings, change } from '../childlock.js';
 import { t, th, N_, locale, gameText } from '../i18n.js';
 import { filterOn, sortGroup } from '../criteria.js';
+import { surprise } from '../stamps.js';
 import { SearchTools, FilterPanel, FilterLine, NoMatch } from './filters.js';
 
 const STATE_LABEL = { running: N_('Ready'), starting: N_('Starting'), stopped: N_('Sleeping'), crashed: N_('Restarting'), failed: N_('Offline') };
@@ -45,6 +46,21 @@ function FolderName({ value, onDone }) {
 
 // LibBar: folders (drop targets for cards), the sort order and folder tools.
 const FOLDER_ICON = { [ALL]: '🕹️', [FAVS]: '⭐', [HIDDEN]: '🙈' };
+
+// surpriseMe picks among the games being shown; a locked game is no surprise.
+function surpriseMe() {
+  const pick = surprise(visibleGames().filter((g) => !isLocked(g.id) && g.state !== 'failed'), state.settings.stamps, state.selectedId);
+  if (!pick) { toast(t('No game to pick here.')); return; }
+  sfx.coin();
+  set({ selectedId: pick.game.id });
+  toast(pick.fresh ? t('🎲 Try {game}! You have not played it.', { game: pick.game.title }) : t('🎲 You have played them all. Play {game} again?', { game: pick.game.title }));
+}
+
+function DailyPill() {
+  const g = state.daily && state.daily.today && state.games.find((x) => x.id === state.daily.today.game);
+  if (!g) return null;
+  return html`<button class="btn small ghost" title=${t('Game of the day')} aria-label=${t('Game of the day') + ': ' + g.title} onClick=${() => { sfx.move(); set({ view: 'cup' }); }}>📅 ${g.title}</button>`;
+}
 
 function LibBar() {
   const lib = state.settings.library;
@@ -94,6 +110,8 @@ function LibBar() {
       </div>
       <div class="libtools">
         <${SearchTools} />
+        <button class="btn small ghost" title=${t('Picks a game you have not played')} onClick=${surpriseMe}>🎲 ${t('Surprise me')}</button>
+        <${DailyPill} />
         ${cur && editing !== cur.id && html`
           <button class="btn small ghost" onClick=${() => setEditing(cur.id)}>✎ ${t('Rename')}</button>
           ${confirm
