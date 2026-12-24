@@ -19,7 +19,7 @@ the first version are dated and name their pull request.
   from every category. Every player has their own.
 - **Surprise me** picks a game you have not played.
 - **Swedish in every game.** The twenty-five games that only spoke English
-  now speak Swedish too, and all fifty-one open in the arcade's language. The
+  now speak Swedish too, and every game opens in the arcade's language. The
   catalog field `language` can also name a plain text value (no `field`).
 - **Ready-made packages.** `make package` builds one file with the launcher
   and every game. Pushing a version tag builds it for Linux and macOS (Intel/
@@ -53,6 +53,9 @@ the first version are dated and name their pull request.
 - **Games.** Donut Dash, the 3D adventure of a shark and a mole, with cover
   and Swedish catalog texts; it opens in the arcade's language. The arcade
   now has fifty-one games.
+- **Games.** Robber Barons, the wild-west crime caper, with cover and Swedish
+  catalog texts; it opens in the arcade's language. The arcade now has
+  fifty-two games.
 
 ### Changed
 
@@ -65,6 +68,8 @@ the first version are dated and name their pull request.
 ### Fixed
 
 - `make test` no longer stops in `go vet` with Go 1.27.
+- The top bar no longer runs off the screen in Swedish in windows between 900
+  and 1150 pixels wide.
 
 ## 2026-12-21 ([#24](https://github.com/rom/arcadelauncher/pull/24))
 
