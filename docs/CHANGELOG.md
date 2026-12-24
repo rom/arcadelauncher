@@ -1,13 +1,29 @@
 # Changelog
 
 All notable changes to the arcade launcher. The format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The launcher has
-no version numbers yet, so each entry is dated and names its pull request.
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Entries from before
+the first version are dated and name their pull request.
 
 ## [Unreleased]
 
 ### Added
 
+- **Cup night.** Two to eight people at one screen, three to five games. The
+  placement in each game gives points (10, 7, 5, 4, 3, 2, 1), so very
+  different games count in the same cup. The arcade keeps track of whose turn
+  it is, takes the score from the game and ends with a podium and a fanfare.
+- **Game of the day.** The same game and difficulty for everyone, with an
+  empty score table every day. Nineteen games take part; the catalog fields
+  are `highScores.submit` and `highScores.difficulties`.
+- **Stamp card.** A stamp for each game tried and ten badges, such as one
+  from every category. Every player has their own.
+- **Surprise me** picks a game you have not played.
+- **Swedish in every game.** The twenty-five games that only spoke English
+  now speak Swedish too, and all fifty-one open in the arcade's language. The
+  catalog field `language` can also name a plain text value (no `field`).
+- **Ready-made packages.** `make package` builds one file with the launcher
+  and every game. Pushing a version tag builds it for Linux and macOS (Intel/
+  AMD and ARM) and publishes a release with checksums.
 - **Click the picture to play.** Clicking the selected game's picture, the
   big one in the showcase or the one above the galleries and the table,
   starts the game like the Play button. A ▶ shows on hover.
@@ -40,6 +56,9 @@ no version numbers yet, so each entry is dated and names its pull request.
 
 ### Changed
 
+- The language flags are in the top right corner everywhere: on the join
+  screen, in the top bar and in the games. The arcade's bar in a game leaves
+  that corner free.
 - Sorting by category uses the new categories instead of the genre text.
 - Joining again from the same browser replaces the old session at once.
 

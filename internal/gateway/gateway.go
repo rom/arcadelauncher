@@ -53,7 +53,17 @@ type Handler struct {
 	cookieName string
 	log        *slog.Logger
 	proxy      *httputil.ReverseProxy
+	onSubmit   func(body []byte)
 }
+
+// maxSubmit bounds the score submissions the gateway reads along.
+const maxSubmit = 64 << 10
+
+type submitKey struct{}
+
+// OnSubmit sets a function that gets the body of every score submission the
+// game accepted (a 2xx answer to a POST to its submitPath).
+func (h *Handler) OnSubmit(f func(body []byte)) { h.onSubmit = f }
 
 // New returns the handler for catalog game index i. bridgeJS is the bridge
 // script; cookieName the launcher's session cookie name.
@@ -120,8 +130,34 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
-	h.proxy.ServeHTTP(w, r)
+	h.proxy.ServeHTTP(w, h.readSubmit(r))
 }
+
+// readSubmit keeps a copy of a score submission for modifyResponse.
+func (h *Handler) readSubmit(r *http.Request) *http.Request {
+	hs := h.game.Config().HighScores
+	if h.onSubmit == nil || hs == nil || hs.SubmitPath == "" || r.Method != http.MethodPost || r.URL.Path != hs.SubmitPath || r.Body == nil {
+		return r
+	}
+	body, err := io.ReadAll(io.LimitReader(r.Body, maxSubmit+1))
+	rest := io.Reader(r.Body)
+	if err != nil {
+		rest = errReader{err} // the game gets the same broken request
+	}
+	r2 := r.WithContext(r.Context())
+	r2.Body = struct {
+		io.Reader
+		io.Closer
+	}{io.MultiReader(bytes.NewReader(body), rest), r.Body}
+	if err == nil && len(body) <= maxSubmit {
+		r2 = r2.WithContext(context.WithValue(r.Context(), submitKey{}, body))
+	}
+	return r2
+}
+
+type errReader struct{ err error }
+
+func (e errReader) Read([]byte) (int, error) { return 0, e.err }
 
 // scrubRequest removes what the game must not see and what would defeat
 // the HTML rewrite.
@@ -164,6 +200,9 @@ func isDocumentRequest(r *http.Request) bool {
 var frameAncestorsRe = regexp.MustCompile(`(?i)frame-ancestors[^;]*`)
 
 func (h *Handler) modifyResponse(resp *http.Response) error {
+	if body, ok := resp.Request.Context().Value(submitKey{}).([]byte); ok && resp.StatusCode/100 == 2 {
+		h.onSubmit(body)
+	}
 	hd := resp.Header
 	launcher := h.cfg.LauncherOrigin(resp.Request.Host)
 

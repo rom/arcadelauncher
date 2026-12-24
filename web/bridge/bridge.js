@@ -49,9 +49,13 @@ var framed = window.parent && window.parent !== window;
   // system asks for reduced motion: some games switch animations off for
   // new players then, and saved settings would hide that they are new.
   var l = c.language;
-  if (!l || !l.storage || !l.field) return;
+  if (!l || !l.storage) return;
   try {
     var raw = localStorage.getItem(l.storage);
+    if (!l.field) { // the language code alone, as plain text
+      if ((raw || l.create) && raw !== lang) localStorage.setItem(l.storage, lang);
+      return;
+    }
     if (!raw) {
       if (!l.create) return;
       if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -204,7 +208,7 @@ window.addEventListener('blur', function () { releaseAll(); if (escDown) { escDo
 
 var edgeAt = 0;
 function onPointer(e) {
-  if (e.clientY > 48) return;
+  if (e.clientY > 48 || e.clientX > window.innerWidth - (window.innerWidth > 600 ? 160 : 104)) return; // the corner is for the game's language flags
   var now = Date.now();
   if (now - edgeAt < 400) return;
   edgeAt = now;

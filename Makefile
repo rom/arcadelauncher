@@ -8,7 +8,7 @@ LDFLAGS := -s -w -X github.com/rom/arcadelauncher/internal/server.Version=$(VERS
 # available in cgo-free binaries. The result is a fully static executable.
 export CGO_ENABLED=0
 
-.PHONY: all build games test vet run certs install uninstall clean
+.PHONY: all build games package test vet run certs install uninstall clean
 
 all: build
 
@@ -18,6 +18,10 @@ build:
 # clones and builds every game of configs/arcade.json into ./games
 games:
 	scripts/build-games.sh -c configs/arcade.json
+
+# a ready-made package for this system, in ./dist
+package:
+	scripts/package.sh -v '$(VERSION)'
 
 test: vet
 	go test ./...

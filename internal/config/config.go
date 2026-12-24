@@ -244,12 +244,15 @@ type Game struct {
 // settings before. Either way the bridge reports the arcade's language as
 // the browser language (navigator.language), which the games fall back to.
 //
+// Without a Field the language code itself is what is saved under Storage,
+// as plain text.
+//
 // Create: when nothing is saved yet, save {field: language} first. For
 // games whose server default language comes before the browser's; only for
 // games that merge partial saved settings over their defaults.
 type Language struct {
 	Storage string `json:"storage"`
-	Field   string `json:"field"`
+	Field   string `json:"field,omitempty"`
 	Create  bool   `json:"create,omitempty"`
 }
 
@@ -276,6 +279,23 @@ type HighScores struct {
 	SubmitPath string `json:"submitPath,omitempty"`
 	// Lower is better (e.g. times).
 	Ascending bool `json:"ascending,omitempty"`
+	// Submit names the fields of what the game POSTs to SubmitPath. The
+	// game of the day reads them; a game without it is never picked.
+	Submit *Submit `json:"submit,omitempty"`
+	// Difficulties are the game's difficulty ids as it submits them,
+	// easiest first. Empty: the game has no difficulties.
+	Difficulties []string `json:"difficulties,omitempty"`
+	// LongRun: one score is a whole campaign, not a round. A cup does not
+	// draw such a game by itself.
+	LongRun bool `json:"longRun,omitempty"`
+}
+
+// Submit is where a submitted score has its parts (dotted paths). Without
+// Difficulty every submitted score counts, whatever it was played on.
+type Submit struct {
+	Name       string `json:"name"`
+	Score      string `json:"score"`
+	Difficulty string `json:"difficulty,omitempty"`
 }
 
 // Control is a line of the controls help shown on the game card.
@@ -743,12 +763,25 @@ func (c *Config) Validate() error {
 			if hs.SubmitPath != "" && !strings.HasPrefix(hs.SubmitPath, "/") {
 				bad("%s: highScores.submitPath must start with /", where)
 			}
+			if sub := hs.Submit; sub != nil {
+				if hs.SubmitPath == "" || sub.Name == "" || sub.Score == "" {
+					bad("%s: highScores.submit needs submitPath, name and score", where)
+				}
+				if (sub.Difficulty == "") != (len(hs.Difficulties) == 0) {
+					bad("%s: highScores.submit.difficulty and highScores.difficulties go together", where)
+				}
+			}
+			for _, d := range hs.Difficulties {
+				if strings.TrimSpace(d) == "" || len(d) > 32 {
+					bad("%s: highScores.difficulties: %q must have 1-32 characters", where, d)
+				}
+			}
 		}
 		if l := g.Language; l != nil {
 			if l.Storage == "" || len(l.Storage) > 100 {
 				bad("%s: language.storage must be the localStorage key (1-100 characters)", where)
 			}
-			if !langFieldRe.MatchString(l.Field) {
+			if l.Field != "" && !langFieldRe.MatchString(l.Field) {
 				bad("%s: language.field %q must be a field name or dot path, such as lang or settings.language", where, l.Field)
 			}
 		}

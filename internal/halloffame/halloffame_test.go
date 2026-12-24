@@ -165,3 +165,16 @@ func TestRefreshIsRateLimited(t *testing.T) {
 		t.Errorf("other game refused")
 	}
 }
+
+func TestSubmission(t *testing.T) {
+	spec := config.Submit{Name: "player.name", Score: "score", Difficulty: "mode"}
+	name, score, diff, ok := Submission([]byte(`{"player":{"name":"Ann"},"score":12.7,"mode":"hard"}`), spec)
+	if !ok || name != "Ann" || score != 12 || diff != "hard" {
+		t.Errorf("%q %d %q %v", name, score, diff, ok)
+	}
+	for _, b := range []string{"", "[]", `{"player":{"name":"Ann"}}`, `{"score":5}`, `{"player":{"name":7},"score":5}`} {
+		if _, _, _, ok := Submission([]byte(b), spec); ok {
+			t.Errorf("accepted %q", b)
+		}
+	}
+}

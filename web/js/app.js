@@ -9,6 +9,7 @@ import { startNav } from './nav.js';
 import { sfx, configureSfx } from './sfx.js';
 import { Join, navJoin } from './views/join.js';
 import { Games, gridColumns } from './views/games.js';
+import { CupTab, navCup, dailyGame } from './views/cup.js';
 import { Fame } from './views/fame.js';
 import { Settings } from './views/settings.js';
 import { Help, navHelp } from './views/help.js';
@@ -18,14 +19,16 @@ import { Player } from './views/player.js';
 import { Boss, toggleBoss } from './views/boss.js';
 import { selectedGame, moveSelection, cycleView, cycleSort, cycleLayout } from './library.js';
 import { PinDialog, requireGamePin, navPin, loadLock } from './childlock.js';
+import { loadCup, better } from './cup.js';
+import { stampGame, stampDaily } from './stamps.js';
 import { t, N_, loadLang, detectLang } from './i18n.js';
 import { systemText } from './views/sidebar.js';
 import { LangFlags } from './flags.js';
 import { loadPlayers, usePlayer, rememberPlayer, rememberedPlayer, forgetPlayer } from './players.js';
 
-set({ settings: loadSettings(), players: loadPlayers() });
+set({ settings: loadSettings(), players: loadPlayers(), cup: loadCup() });
 
-const TABS = [['games', N_('Games')], ['fame', N_('Hall of Fame')], ['settings', N_('Settings')], ['help', N_('Help')]];
+const TABS = [['games', N_('Games')], ['cup', N_('Arcade Cup')], ['fame', N_('Hall of Fame')], ['settings', N_('Settings')], ['help', N_('Help')]];
 
 // --- data --------------------------------------------------------------------
 
@@ -35,6 +38,9 @@ async function loadGames() {
 }
 async function loadScores() {
   set({ scores: await api.scores() });
+}
+async function loadDaily() {
+  set({ daily: await api.daily() });
 }
 
 let es = null;
@@ -64,7 +70,8 @@ function connect() {
   es.addEventListener('chatCleared', () => set({ chat: [] }));
   es.addEventListener('game', (e) => applyStatuses([JSON.parse(e.data)]));
   es.addEventListener('scores', () => { loadScores().catch(() => {}); loadGames().catch(() => {}); });
-  es.addEventListener('kicked', () => { es.close(); forgetPlayer(); usePlayer(''); set({ me: null, session: null, playing: null, view: 'games' }); toast(t('You were removed from the arcade.'), 'error', 10000); });
+  es.addEventListener('daily', () => { loadDaily().catch(() => {}); });
+  es.addEventListener('kicked', () => { es.close(); forgetPlayer(); usePlayer(''); set({ me: null, session: null, playing: null, turn: null, view: 'games' }); toast(t('You were removed from the arcade.'), 'error', 10000); });
   es.addEventListener('childlock', () => { loadLock(); });
 }
 
@@ -75,19 +82,34 @@ function applyStatuses(list) {
 
 // --- actions -----------------------------------------------------------------
 
-async function play(g) {
+// turn is set when the game is somebody's turn in a cup.
+async function play(g, turn = null) {
   if (!g || state.view === 'play' || state.pin) return;
   if (!(await requireGamePin(g))) return;
   if (state.view === 'play') return;
   sfx.select();
-  set({ view: 'play', playing: g, prevView: state.view === 'play' ? 'games' : state.view });
+  set({ view: 'play', playing: g, turn, prevView: state.view });
 }
+
+// A round was finished. In a cup it counts for whoever's turn it is.
+function onRound(g, score) {
+  if (state.turn) set({ turn: { ...state.turn, best: better(state.cup, g.id, state.turn.best, score) } });
+  onTried(g);
+  const d = dailyGame();
+  if (d && d.id === g.id && owner() !== null) stampDaily(owner(), state.daily.today.date);
+}
+
+// Stamps go to the player in use, in a cup to the saved player whose turn it
+// is; somebody without a saved player has no card.
+const owner = () => (state.turn ? state.turn.pid || null : state.player);
+const onTried = (g) => { if (owner() !== null) stampGame(owner(), g.id); };
 
 function exitGame() {
   if (state.view !== 'play') return;
   sfx.back();
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-  set({ view: 'games', playing: null });
+  const { turn, prevView } = state;
+  set({ view: turn || prevView === 'cup' ? 'cup' : 'games', playing: null, turn: null, ...(turn ? { cupPending: { score: turn.best } } : {}) });
   loadScores().catch(() => {});
   setTimeout(() => window.focus(), 0);
 }
@@ -115,7 +137,7 @@ async function switchPlayer() {
   forgetPlayer();
   const session = state.me;
   await usePlayer('');
-  set({ me: null, session, players: loadPlayers(), view: 'games', connected: false });
+  set({ me: null, session, players: loadPlayers(), view: 'games', connected: false, cupPending: null });
 }
 
 function onButton(b, repeat) {
@@ -134,6 +156,7 @@ function onButton(b, repeat) {
     return true;
   }
   if (state.view === 'help' && navHelp(b)) return true;
+  if (state.view === 'cup' && navCup(b, repeat)) return true;
   if (b === 'filter' || b === 'search') {
     set({ view: 'games', ...(b === 'filter' ? { filterOpen: true } : {}) });
     if (b === 'search' && !focusSearch()) setTimeout(focusSearch, 0); // not drawn yet from another tab
@@ -170,13 +193,13 @@ function TopBar() {
             onClick=${() => { sfx.move(); set({ view: k }); }}>${t(label)}</button>`)}
       </nav>
       <div class="topbar-me">
-        <${LangFlags} />
         <span class=${'conn ' + (s.connected ? 'ok' : 'down')} title=${s.connected ? t('Connected') : t('Reconnecting…')}></span>
         <button class="pill" onClick=${() => set((x) => ({ sidebar: !x.sidebar, unread: 0 }))} title=${s.settings.chat ? t('Players and chat') : t('Players')}>
           👥 ${s.online.length} ${s.unread > 0 && html`<b class="unread">${s.unread}</b>`}
         </button>
         ${s.players.length > 0 && html`<button class="pill" title=${t('Change player')} aria-label=${t('Change player')} onClick=${switchPlayer}>⇄</button>`}
         ${s.me && html`<button class="pill name" style=${{ '--c': s.me.color }} onClick=${() => set({ view: 'settings' })}>${s.me.name}</button>`}
+        <${LangFlags} />
       </div>
     </header>`;
 }
@@ -238,6 +261,7 @@ function App() {
         <div class="body">
           <main class="main">
             ${s.view === 'games' && html`<${Games} onPlay=${play} />`}
+            ${s.view === 'cup' && html`<${CupTab} onPlay=${play} />`}
             ${s.view === 'fame' && html`<${Fame} />`}
             ${s.view === 'settings' && html`<${Settings} />`}
             ${s.view === 'help' && html`<${Help} />`}
@@ -245,7 +269,7 @@ function App() {
           <${Sidebar} />
         </div>
       </div>
-      ${s.view === 'play' && s.playing && html`<${Player} game=${gameById(s.playing.id) || s.playing} onExit=${exitGame} />`}`}
+      ${s.view === 'play' && s.playing && html`<${Player} game=${gameById(s.playing.id) || s.playing} turn=${s.turn} onRound=${onRound} onTried=${onTried} onExit=${exitGame} />`}`}
     ${s.pin && html`<${PinDialog} key=${s.pin.title + s.pin.mode} />`}
     <${Toasts} />
     ${s.boss && html`<${Boss} key=${s.boss.seed} />`}`;
@@ -266,7 +290,7 @@ async function boot() {
     }
     if (player) await usePlayer(player);
     const go = !!me.player && !ask;
-    await Promise.all([loadGames(), loadScores(), go ? loadLock() : null]);
+    await Promise.all([loadGames(), loadScores(), loadDaily(), go ? loadLock() : null]);
     set({ config, session: me.player, me: go ? me.player : null });
     if (go) connect();
   } catch (e) {
@@ -304,4 +328,5 @@ setInterval(() => {
   if (!state.me || state.view === 'play') return;
   loadGames().catch(() => {});
   loadLock(); // the command line may have changed it
+  if (!state.daily || Date.now() >= Date.parse(state.daily.next)) loadDaily().catch(() => {}); // a new day
 }, 30000);

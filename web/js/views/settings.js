@@ -293,7 +293,7 @@ function SavedPlayers() {
   const [confirm, setConfirm] = useState('');
   const cur = playerById(state.player);
   async function save() {
-    const p = addPlayer(state.me.name);
+    const p = addPlayer(state.me.name, true);
     if (!p) { toast(playerNamed(state.me.name) ? t('There is already a saved player with that name.') : t('This browser does not let the arcade save players.'), 'error'); return; }
     await usePlayer(p.id, true);
     rememberPlayer(p.id);

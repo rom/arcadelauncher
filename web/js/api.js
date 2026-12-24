@@ -30,6 +30,7 @@ export const api = {
   logout: () => req('POST', '/api/logout', {}),
   games: () => req('GET', '/api/games'),
   scores: () => req('GET', '/api/scores'),
+  daily: () => req('GET', '/api/daily'),
   chat: (text) => req('POST', '/api/chat', { text }),
   presence: (game) => req('POST', '/api/presence', { game }),
   start: (id) => req('POST', `/api/games/${encodeURIComponent(id)}/start`, {}),

@@ -16,7 +16,7 @@ function withLang(url) {
   try { const u = new URL(url); u.searchParams.set('arcade-lang', lang()); return u.href; } catch { return url; }
 }
 
-export function Player({ game, onExit }) {
+export function Player({ game, turn, onRound, onTried, onExit }) {
   const frame = useRef();
   const [phase, setPhase] = useState('starting'); // starting | loading | playing | error
   const [error, setError] = useState('');
@@ -38,6 +38,13 @@ export function Player({ game, onExit }) {
       .catch((e) => { if (alive) { setError(e.data && e.data.detail ? t(e.data.detail) : e.message); setPhase('error'); } });
     return () => { alive = false; api.presence('').catch(() => {}); };
   }, [game.id]);
+
+  // half a minute in the game counts as having tried it (boss mode aside)
+  useEffect(() => {
+    if (phase !== 'playing' || state.boss) return;
+    const tm = setTimeout(() => onTried(game), 30000);
+    return () => clearTimeout(tm);
+  }, [phase, !!state.boss]);
 
   const send = (msg) => {
     const w = frame.current && frame.current.contentWindow;
@@ -82,6 +89,7 @@ export function Player({ game, onExit }) {
           {
             // let the game show its own result screen first
             const score = typeof m.score === 'number' ? m.score : null;
+            onRound(game, score);
             const left = state.settings.autoReturn > 0 ? state.settings.autoReturn : null;
             clearTimeout(overTimer.current);
             overTimer.current = setTimeout(() => setOver({ score, left }), 2000);
@@ -180,7 +188,7 @@ export function Player({ game, onExit }) {
         aria-label=${t('Show the arcade bar')} title=${t('Back to the arcade')}>▾ ${t('Arcade')}</button>
       <div class=${'gbar' + (bar || menu ? ' show' : '')} onMouseEnter=${() => setBarHover(true)} onMouseLeave=${() => setBarHover(false)}>
         <button class="btn small exit" onClick=${onExit} title=${t('Back to the arcade (hold Esc)')}>⏏ <span class="wide-only">${t('Back to the arcade')}</span><span class="narrow-only">${t('Arcade')}</span></button>
-        <span class="gtitle">${game.title}</span>
+        <span class="gtitle">${turn ? turn.name + ' · ' : ''}${game.title}</span>
         <span class="hint">${th('Hold {esc} or 🎮 {select}+{start} to exit · {f9} menu', { esc: html`<kbd>Esc</kbd>`, select: html`<kbd>Select</kbd>`, start: html`<kbd>Start</kbd>`, f9: html`<kbd>F9</kbd>` })}</span>
         ${chatOn && html`<button class="btn small ghost" onClick=${() => setChat((v) => !v)} title=${t('Chat')} aria-label=${t('Chat')}>💬</button>`}
         <button class="btn small ghost" onClick=${fullscreen} title=${t('Full screen')} aria-label=${t('Full screen')}>⛶</button>
@@ -210,12 +218,12 @@ export function Player({ game, onExit }) {
 
       ${over && html`
         <div class="round-over">
-          <div class="ro-title">${t('Round over')}</div>
+          <div class="ro-title">${turn ? turn.name : t('Round over')}</div>
           ${over.score != null && html`<div class="ro-score">${fmt(over.score)}</div>`}
           ${game.best && over.score != null && over.score >= game.best.score && html`<div class="ro-record">${t('New arcade record?')}</div>`}
           <div class="row">
             <button class="btn" onClick=${() => { sfx.select(); setOver(null); focusGame(); }}>${t('Keep playing')}</button>
-            <button class="btn ghost" onClick=${onExit}>${over.left != null ? t('Arcade ({n})', { n: over.left }) : t('Arcade')}</button>
+            <button class="btn ghost" onClick=${onExit}>${turn ? '🏆 ' : ''}${over.left != null ? (turn ? t('Cup ({n})', { n: over.left }) : t('Arcade ({n})', { n: over.left })) : turn ? t('To the cup') : t('Arcade')}</button>
           </div>
         </div>`}
     </div>`;

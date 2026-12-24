@@ -4,3 +4,4 @@
 /games/
 /build/
 *.pp
+/dist/

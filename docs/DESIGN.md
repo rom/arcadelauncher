@@ -143,7 +143,7 @@ when the page is not framed by the launcher.
 | game → launcher | `exitProgress {progress, via}` | Esc or Select+Start is being held. The launcher draws the ring. |
 | game → launcher | `exit` | held long enough: go back to the arcade |
 | game → launcher | `menu` | F9 or the gamepad Home button: open the arcade menu |
-| game → launcher | `edge` | the mouse is at the top edge of the game: show the game bar (the game covers the launcher, so the launcher sees no mouse moves) |
+| game → launcher | `edge` | the mouse is at the top edge of the game: show the game bar (the game covers the launcher, so the launcher sees no mouse moves). Not sent from the top right corner, where games have their language flags |
 | game → launcher | `gameover {score, accepted}` | the game submitted a score |
 | game → launcher | `boss` | the boss key was pressed in the game: toggle boss mode |
 | launcher → game | `settings` | key remap, gamepad on/off, dead zone, exit hold time, boss key |
@@ -268,6 +268,21 @@ invent a second source of truth. It *reads* the tables:
   player's best entry per game: gold 3 points, silver 2, bronze 1. Champions
   are ranked by points, then golds, then name.
 
+**Game of the day.** `internal/daily` picks a game and a difficulty from a
+hash of the date and the catalog, so nothing has to be stored to agree on it.
+With more than three difficulties the easiest and the hardest are left out.
+Its scores do not come from the hall of fame: a game's list holds the best of
+all time, and most scores of a day never reach it. Instead the gateway reads
+the submissions to `submitPath` of games with `highScores.submit`. It passes
+the request on unchanged, and counts it only when the game's server answered
+2xx, so the game's own checks apply. Each player's best score of the day is
+kept in `daily.json`; `GET /api/daily` returns today, yesterday and when the
+next day begins.
+
+**Cup night** has no server part. The scores come from the `gameover` message
+or from the players themselves, and the cup is kept in localStorage. It is a
+game between people in one room, not a record to defend.
+
 ## 8. Launcher UI
 
 **Framework.** Preact 10 with hooks and htm (tagged templates instead of
@@ -285,6 +300,7 @@ plenty for this amount of state.
 | `js/views/games.js` | hero, cover art, game rail, folder bar, sort menu |
 | `js/views/filters.js` | search field, filter panel, the line with what is chosen, the empty result |
 | `js/views/help.js` | the Help tab |
+| `js/views/cup.js` | the Arcade Cup tab: cup night, game of the day, stamp card |
 | `js/views/fame.js` | podium and per-game tables |
 | `js/views/settings.js` | key binder, presets, pad tester, theme picker, toggles |
 | `js/views/sidebar.js` | online list and chat (also used in game) |
@@ -297,6 +313,8 @@ plenty for this amount of state.
 | `js/settings.js` | input and look settings in localStorage, one set per player |
 | `js/players.js` | saved players: the list, switching, which one this tab uses |
 | `js/criteria.js` | categories and criteria; matching, searching and sorting games (no state, tested with node) |
+| `js/cup.js` | the rules of a cup: turns, placement, points (tested with node) |
+| `js/stamps.js` | the stamp card, its badges and Surprise me |
 | `js/library.js` | the player's favourites, folders, hidden games, sort order and game list view; the list of games the lobby shows |
 | `js/flags.js` | inline SVG language flags and the flag language picker |
 | `js/childlock.js` | child lock client: the lock state from `/api/childlock`, PIN checks, the PIN pad |
@@ -437,3 +455,18 @@ Add a catalog entry (see [USAGE.md](USAGE.md#adding-or-changing-a-game))
 with a `source` block, `categories` and `features`, drop a 960×600 cover into `web/img/covers/`,
 and run `scripts/build-games.sh <id>`. Nothing in the Go code or the UI is
 specific to any game.
+
+## 11. Releases
+
+A release is a tag. Rename `[Unreleased]` in the changelog to the version and
+the date (`## [1.0.0] - 2027-01-01`), merge that, then tag the merge:
+
+```bash
+git tag v1.0.0 && git push origin v1.0.0
+```
+
+`.github/workflows/release.yml` then runs the tests and `scripts/package.sh`
+on each system and publishes the packages with that part of the changelog.
+Games are built natively on each system, because a few of them need Node.js
+or build WebAssembly first. Started by hand (**Actions → release → Run
+workflow**) it builds the packages without publishing anything.

@@ -124,6 +124,7 @@ export function Join({ onJoined }) {
 
   return html`
     <div class="join">
+      <div class="join-lang"><${LangFlags} /></div>
       <div class="join-card" ref=${card}>
         <div class="logo big">
           <span class="logo-word">ARCADE</span>
@@ -166,7 +167,6 @@ export function Join({ onJoined }) {
             ${skipButton}
             <p class="hint">${t('Each player has their own settings, language, theme, sort order and view.')}</p>
           </div>`}
-        <div class="join-lang"><${LangFlags} names /></div>
       </div>
     </div>`;
 }

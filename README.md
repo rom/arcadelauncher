@@ -14,8 +14,11 @@ sort by. Players can mark favourites, pick a showcase,
 gallery or table view, sort the games, put them in their own folders, hide
 the ones they never play, choose a larger text size, and lock games (and
 the settings) behind a parent PIN, which can be reset from the command
-line. The menu speaks English and Swedish, switched with a flag, and games
-that speak both open in the arcade's language.
+line. **Arcade Cup** is for people in the same room: a cup night over three
+to five games, a game of the day with a fresh score table, a stamp card with
+badges, and a button that picks a game you have not played. The menu speaks
+English and Swedish, switched with the flags in the top right corner, and
+every game speaks both and opens in the arcade's language.
 
 <p align="center">
   <img src="docs/images/arcade-games.webp" alt="The Arcade launcher: game picker, controls, online list and lobby chat" width="900">
@@ -77,7 +80,13 @@ that speak both open in the arcade's language.
 
 ## Quick start
 
-Requirements: Linux, Go, git and make.
+**Ready-made package.** The [releases](https://github.com/rom/arcadelauncher/releases)
+have one file per system (Linux and macOS, Intel/AMD and ARM) with the
+launcher and every game. Nothing else is needed. Unpack it and run
+`./start.sh`, see [docs/USAGE.md](docs/USAGE.md#ready-made-package).
+
+**From source.** Requirements: Linux or macOS, Go, git, make and, for a few
+games, Node.js.
 
 ```bash
 make build
@@ -113,11 +122,12 @@ The **Help** tab explains searching, filtering, sorting and players.
 | Path | Contents |
 |------|----------|
 | `cmd/arcade` | the launcher binary |
-| `internal/` | the engine layer: `config`, `supervisor`, `spawn`, `gateway`, `hub`, `halloffame`, `childlock`, `server`, `sandbox` |
+| `internal/` | the engine layer: `config`, `supervisor`, `spawn`, `gateway`, `hub`, `halloffame`, `daily`, `childlock`, `server`, `sandbox` |
 | `web/` | the launcher UI and the bridge script (embedded); translations in `web/i18n/` |
 | `configs/arcade.json` | the game catalog |
 | `deploy/` | systemd units, SELinux module, AppArmor profile |
-| `scripts/` | building the games, installing, certificates |
+| `scripts/` | building the games, packaging, installing, certificates |
+| `.github/workflows/` | building and publishing a release when a version is tagged |
 
 ## Tests
 

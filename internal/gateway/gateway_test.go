@@ -22,6 +22,7 @@ const page = `<!doctype html><html><head><meta charset="utf-8"><title>T</title><
 type upstream struct {
 	srv  *httptest.Server
 	last *http.Request
+	body []byte
 }
 
 func newUpstream(t *testing.T) *upstream {
@@ -49,6 +50,13 @@ func newUpstream(t *testing.T) *upstream {
 		case "/app.js":
 			w.Header().Set("Content-Type", "text/javascript")
 			io.WriteString(w, "console.log(1)")
+		case "/api/scores":
+			u.body, _ = io.ReadAll(r.Body)
+			if bytes.Contains(u.body, []byte("cheat")) {
+				w.WriteHeader(http.StatusUnprocessableEntity)
+				return
+			}
+			w.WriteHeader(http.StatusCreated)
 		default:
 			http.NotFound(w, r)
 		}
@@ -181,5 +189,27 @@ func TestBridgeScript(t *testing.T) {
 	}
 	if w2 := get(h, "/__arcade/other", nil); w2.Code != http.StatusNotFound {
 		t.Errorf("reserved path reaches the game: %d", w2.Code)
+	}
+}
+
+func TestAcceptedSubmissionsAreReported(t *testing.T) {
+	h, u := setup(t)
+	var got []string
+	h.OnSubmit(func(b []byte) { got = append(got, string(b)) })
+	send := func(method, path, body string) {
+		t.Helper()
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, httptest.NewRequest(method, "http://arcade.lan:8081"+path, strings.NewReader(body)))
+		if path == "/api/scores" && string(u.body) != body {
+			t.Errorf("the game received %d bytes of %d", len(u.body), len(body))
+		}
+	}
+	send("POST", "/api/scores", `{"name":"Anna","score":7}`)
+	send("POST", "/api/scores", `{"name":"cheat","score":9}`)
+	send("GET", "/api/scores", "")
+	send("POST", "/other", `{"name":"Bo"}`)
+	send("POST", "/api/scores", strings.Repeat("x", maxSubmit+10)) // passed on, not reported
+	if len(got) != 1 || got[0] != `{"name":"Anna","score":7}` {
+		t.Errorf("reported %q", got)
 	}
 }

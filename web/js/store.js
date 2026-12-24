@@ -9,7 +9,11 @@ export const state = {
   online: [],
   chat: [],
   scores: null,
-  view: 'games', // games | fame | settings | help | play
+  daily: null, // the game of the day: {today, yesterday, next}
+  cup: null, // the cup being played (see cup.js)
+  turn: null, // whose turn is being played: {game, player, name, pid, best}
+  cupPending: null, // {score} while a finished turn waits to be confirmed
+  view: 'games', // games | cup | fame | settings | help | play
   players: [], // the saved players of this browser (see players.js)
   player: '', // the one in use, '' = playing without a player
   session: null, // the server's session while nobody is chosen yet

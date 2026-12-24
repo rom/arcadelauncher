@@ -24,6 +24,7 @@ import (
 	"time"
 
 	"github.com/rom/arcadelauncher/internal/config"
+	"github.com/rom/arcadelauncher/internal/daily"
 	"github.com/rom/arcadelauncher/internal/gateway"
 	"github.com/rom/arcadelauncher/internal/halloffame"
 	"github.com/rom/arcadelauncher/internal/hub"
@@ -177,10 +178,12 @@ func run() error {
 			fmt.Sprintf("🏆 %s set a new arcade record in %s: %s", e.Name, title, groupThousands(e.Score)), game)
 	})
 	hof.OnUpdate(func() { h.Publish(hub.Event{Type: "scores", Data: nil}) })
+	day := daily.New(cfg.DataDir, dailyGames(cfg), log.With("component", "daily"))
+	day.OnUpdate(func() { h.Publish(hub.Event{Type: "daily", Data: nil}) })
 	sup.OnChange(func(st supervisor.Status) { h.Publish(hub.Event{Type: "game", Data: st}) })
 
 	srv, err := server.New(server.Options{
-		Config: cfg, UI: ui, Hub: h, HoF: hof, Supervisor: sup, Log: log,
+		Config: cfg, UI: ui, Hub: h, HoF: hof, Daily: day, Supervisor: sup, Log: log,
 		Passphrase: passphrase, AdminToken: adminToken,
 	})
 	if err != nil {
@@ -190,6 +193,13 @@ func run() error {
 	for i, g := range cfg.Games {
 		if pg, ok := sup.Game(g.ID); ok {
 			gws[i] = gateway.New(cfg, i, pg, bridgeJS, server.CookieName(cfg), log.With("component", "gateway"))
+			if hs := g.HighScores; hs != nil && hs.Submit != nil {
+				gws[i].OnSubmit(func(body []byte) {
+					if name, score, difficulty, ok := halloffame.Submission(body, *hs.Submit); ok {
+						day.Submit(g.ID, name, score, difficulty)
+					}
+				})
+			}
 		}
 	}
 	srv.SetGateways(gws)
@@ -281,6 +291,17 @@ func run() error {
 	}
 	log.Info("arcade stopped")
 	return err
+}
+
+// dailyGames are the games that can be the game of the day.
+func dailyGames(cfg *config.Config) []daily.Game {
+	var out []daily.Game
+	for _, g := range cfg.Games {
+		if hs := g.HighScores; !g.Disabled && hs != nil && hs.Submit != nil {
+			out = append(out, daily.Game{ID: g.ID, Difficulties: hs.Difficulties, LowWins: hs.Ascending})
+		}
+	}
+	return out
 }
 
 func applySandbox(cfg *config.Config, sup *supervisor.Supervisor, self string, bindPorts []int, log *slog.Logger) error {

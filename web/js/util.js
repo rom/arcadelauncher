@@ -24,14 +24,14 @@ export function initials(name) {
 
 // The words games use for their difficulty in score details.
 const DETAIL = {
-  'super easy': N_('super easy'), easy: N_('easy'), normal: N_('normal'), medium: N_('medium'), hard: N_('hard'),
+  'super easy': N_('super easy'), supereasy: N_('super easy'), easy: N_('easy'), normal: N_('normal'), medium: N_('medium'), hard: N_('hard'), 'super hard': N_('super hard'), superhard: N_('super hard'),
   'very hard': N_('very hard'), insane: N_('insane'), expert: N_('expert'), beginner: N_('beginner'), level: N_('level'),
 };
 
 // prettyDetail turns a game's score detail ("very-hard", "level_12") into
 // words, translating the usual difficulty names.
 export function prettyDetail(d) {
-  const s = String(d || '').replace(/[-_]/g, ' ').trim();
+  const s = String(d || '').replace(/[-_]/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').trim();
   const k = s.toLowerCase();
   if (DETAIL[k]) return t(DETAIL[k]);
   const m = /^level (\d+)$/i.exec(s);

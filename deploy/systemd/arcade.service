@@ -6,7 +6,7 @@
 # settings below apply to the games as well. Inside, each game is confined
 # again on its own (Landlock, seccomp, rlimits) by the launcher.
 [Unit]
-Description=Arcade launcher (shared menu, chat and hall of fame for 10 games)
+Description=Arcade launcher (shared menu, chat and hall of fame for all games)
 Documentation=file:///usr/local/share/doc/arcade/USAGE.md
 After=network-online.target
 Wants=network-online.target
