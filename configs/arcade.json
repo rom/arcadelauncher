@@ -3836,6 +3836,320 @@
           ]
         }
       }
+    },
+    {
+      "id": "puttluck",
+      "title": "Putt Luck",
+      "tagline": "Crazy mini golf for sensible people",
+      "description": "Forty-eight silly holes in eight worlds: windmills, cannons, krakens, a snapping T. rex and a black hole in one. One to eight golfers, people or computers, eight rule sets, a Wheel of Luck that suspends the laws of nature, 2D and 3D views and a course editor. Six difficulties from Super Easy to Insane.",
+      "genre": "Sports",
+      "categories": [
+        "sports"
+      ],
+      "features": [
+        "single",
+        "local",
+        "versus",
+        "3d",
+        "editor"
+      ],
+      "released": "2026-12-24",
+      "color": "#1c8f5a",
+      "cover": "puttluck.jpg",
+      "players": "1-8",
+      "tags": [
+        "mini golf",
+        "48 holes",
+        "8 rule sets",
+        "6 difficulties",
+        "gamepad",
+        "touch"
+      ],
+      "command": "puttluck",
+      "args": [
+        "-listen",
+        "{address}",
+        "-port",
+        "{port}",
+        "-data-dir",
+        "{data}",
+        "-trusted-proxies",
+        "127.0.0.1/32,::1/128"
+      ],
+      "healthPath": "/healthz",
+      "nativeGamepad": true,
+      "highScores": {
+        "paths": [
+          "/api/scores?difficulty=all"
+        ],
+        "list": "entries",
+        "name": "name",
+        "score": "score",
+        "date": "date",
+        "detail": "difficulty",
+        "submitPath": "/api/scores"
+      },
+      "controls": [
+        {
+          "keys": "Mouse / touch",
+          "action": "Pull back like a slingshot and let go"
+        },
+        {
+          "keys": "← →",
+          "action": "Aim (Q E: fine aim)"
+        },
+        {
+          "keys": "↑ ↓",
+          "action": "Power"
+        },
+        {
+          "keys": "Space / Enter",
+          "action": "Putt, confirm, skip"
+        },
+        {
+          "keys": "V / C",
+          "action": "2D or 3D, camera"
+        },
+        {
+          "keys": "U",
+          "action": "Mulligan"
+        },
+        {
+          "keys": "Shift",
+          "action": "Fast forward"
+        },
+        {
+          "keys": "Esc / P",
+          "action": "Pause menu"
+        }
+      ],
+      "keys": {
+        "up": "ArrowUp",
+        "down": "ArrowDown",
+        "left": "ArrowLeft",
+        "right": "ArrowRight",
+        "a": "Space",
+        "b": "Escape",
+        "x": "KeyC",
+        "y": "KeyV",
+        "start": "KeyP",
+        "select": "KeyH"
+      },
+      "language": {
+        "storage": "puttluck.settings.v1",
+        "field": "lang"
+      },
+      "source": {
+        "repo": "https://github.com/rom/PuttLuck",
+        "build": "make build",
+        "install": [
+          "bin/puttluck:puttluck"
+        ]
+      },
+      "translations": {
+        "sv": {
+          "tagline": "Galen minigolf för förnuftiga människor",
+          "description": "Fyrtioåtta tokiga hål i åtta världar: väderkvarnar, kanoner, krakar, en nafsande T. rex och ett svart hål i ett. En till åtta golfare, människor eller datorer, åtta regelverk, ett lyckohjul som upphäver naturlagarna, 2D- och 3D-vy och en banbyggare. Sex svårighetsgrader från superlätt till vansinnig.",
+          "genre": "Sport",
+          "players": "1-8",
+          "tags": [
+            "minigolf",
+            "48 hål",
+            "8 regelverk",
+            "6 svårighetsgrader",
+            "handkontroll",
+            "pekskärm"
+          ],
+          "controls": [
+            {
+              "keys": "Mus / pek",
+              "action": "Dra bakåt som en slangbella och släpp"
+            },
+            {
+              "keys": "← →",
+              "action": "Sikta (Q E: finsikta)"
+            },
+            {
+              "keys": "↑ ↓",
+              "action": "Kraft"
+            },
+            {
+              "keys": "Mellanslag / Enter",
+              "action": "Putta, bekräfta, hoppa över"
+            },
+            {
+              "keys": "V / C",
+              "action": "2D eller 3D, kamera"
+            },
+            {
+              "keys": "U",
+              "action": "Mulligan"
+            },
+            {
+              "keys": "Shift",
+              "action": "Snabbspola"
+            },
+            {
+              "keys": "Esc / P",
+              "action": "Pausmeny"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "spareme",
+      "title": "Spare Me!",
+      "tagline": "Bowling for animals who behave like people. Mostly.",
+      "description": "Ten-pin bowling with real 3D pin physics, hook, spin and oil patterns, played by a moose, a flamingo and ten other animals. Nine rule sets, eight silly alleys from a tilting ship to a sushi conveyor belt, pins that duck, faint and run away, sabotage after every strike, a cup and forty solo levels with trick shots and bosses.",
+      "genre": "Sports",
+      "categories": [
+        "sports",
+        "arcade"
+      ],
+      "features": [
+        "single",
+        "local",
+        "versus",
+        "3d"
+      ],
+      "released": "2026-12-24",
+      "color": "#e0342f",
+      "cover": "spareme.jpg",
+      "players": "1-4",
+      "tags": [
+        "bowling",
+        "9 rule sets",
+        "8 alleys",
+        "40 levels",
+        "6 difficulties",
+        "gamepad",
+        "touch"
+      ],
+      "command": "spareme",
+      "args": [
+        "-listen",
+        "{address}",
+        "-port",
+        "{port}",
+        "-data-dir",
+        "{data}",
+        "-trusted-proxies",
+        "127.0.0.1/32,::1/128"
+      ],
+      "healthPath": "/healthz",
+      "nativeGamepad": true,
+      "highScores": {
+        "paths": [
+          "/api/scores?difficulty=all"
+        ],
+        "list": "entries",
+        "name": "name",
+        "score": "score",
+        "date": "date",
+        "detail": "difficulty",
+        "submitPath": "/api/scores"
+      },
+      "controls": [
+        {
+          "keys": "← →",
+          "action": "Step sideways along the foul line"
+        },
+        {
+          "keys": "Space",
+          "action": "Aim, power, spin: three presses bowl the ball"
+        },
+        {
+          "keys": "Mouse / touch",
+          "action": "Drag sideways to move, flick up to bowl; a curved flick gives spin"
+        },
+        {
+          "keys": "R",
+          "action": "Start the throw over"
+        },
+        {
+          "keys": "O / V",
+          "action": "Show the oil, switch between 3D and 2D"
+        },
+        {
+          "keys": "Shift",
+          "action": "Fast forward"
+        },
+        {
+          "keys": "Esc / P",
+          "action": "Pause menu"
+        }
+      ],
+      "keys": {
+        "up": "ArrowUp",
+        "down": "ArrowDown",
+        "left": "ArrowLeft",
+        "right": "ArrowRight",
+        "a": "Space",
+        "b": "KeyP",
+        "x": "KeyR",
+        "y": "KeyO",
+        "start": "Enter",
+        "select": "KeyH"
+      },
+      "language": {
+        "storage": "spareme.settings.v1",
+        "field": "lang"
+      },
+      "source": {
+        "repo": "https://github.com/rom/SpareMe",
+        "build": "make build",
+        "install": [
+          "bin/spareme:spareme"
+        ]
+      },
+      "translations": {
+        "sv": {
+          "tagline": "Bowling för djur som beter sig som folk. För det mesta.",
+          "description": "Tiokägel med riktig kägelfysik i 3D, skruv och oljemönster, spelat av en älg, en flamingo och tio andra djur. Nio regelvarianter, åtta tokiga hallar från ett rullande fartyg till ett sushiband, käglor som duckar, svimmar och springer sin väg, sabotage efter varje strike, en cup och fyrtio solobanor med trickkast och bossar.",
+          "genre": "Sport",
+          "players": "1-4",
+          "tags": [
+            "bowling",
+            "9 regelvarianter",
+            "8 hallar",
+            "40 banor",
+            "6 svårighetsgrader",
+            "handkontroll",
+            "pekskärm"
+          ],
+          "controls": [
+            {
+              "keys": "← →",
+              "action": "Kliv i sidled längs övertrampslinjen"
+            },
+            {
+              "keys": "Mellanslag",
+              "action": "Sikte, kraft, skruv: tre tryck kastar klotet"
+            },
+            {
+              "keys": "Mus / pek",
+              "action": "Dra i sidled för att flytta, svep uppåt för att kasta; ett böjt svep ger skruv"
+            },
+            {
+              "keys": "R",
+              "action": "Börja om kastet"
+            },
+            {
+              "keys": "O / V",
+              "action": "Visa oljan, växla mellan 3D och 2D"
+            },
+            {
+              "keys": "Shift",
+              "action": "Snabbspola"
+            },
+            {
+              "keys": "Esc / P",
+              "action": "Pausmeny"
+            }
+          ]
+        }
+      }
     }
   ]
 }

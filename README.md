@@ -1,6 +1,6 @@
 # Arcade launcher
 
-One cabinet for fifty-two browser games, with a shared menu, a shared hall of
+One cabinet for fifty-four browser games, with a shared menu, a shared hall of
 fame, chat, a list of who is online, and one set of keyboard and gamepad
 controls for every game. The launcher is a single static Go binary with a
 Preact UI. It starts each game's server, keeps it running, shows it in a
@@ -78,6 +78,8 @@ every game speaks both and opens in the arcade's language.
 | RollinRollinRollin | Racing | 1-4 | Roll a monkey in a glass ball through tilting 3D levels, or race, bowl and brawl with friends; 60 levels | [rom/RollinRollinRollin](https://github.com/rom/RollinRollinRollin) |
 | Donut Dash | Action | 1-8 | A shark and a mole win back stolen lunches in 3D: eat, fight, race and build robots; two on one screen or 2-8 online, 40 levels | [rom/DonutDash](https://github.com/rom/DonutDash) |
 | Robber Barons | Action | 1 | Rob trains, banks and stagecoaches with a gang of lovable villains in a wild-west shoot-out, in 2D or 3D; 40 levels | [rom/RobberBarons](https://github.com/rom/RobberBarons) |
+| Putt Luck | Sports | 1-8 | Crazy mini golf on 48 silly holes in eight worlds, with eight rule sets and a course editor, in 2D or 3D | [rom/PuttLuck](https://github.com/rom/PuttLuck) |
+| Spare Me! | Sports | 1-4 | Bowling with animals: nine rule sets, eight silly alleys and pins that run away, in 2D or 3D; 40 levels | [rom/SpareMe](https://github.com/rom/SpareMe) |
 
 ## Quick start
 
@@ -101,7 +103,7 @@ make games
 make run
 ```
 
-The first command builds `bin/arcade`. The second clones and builds the fifty-two
+The first command builds `bin/arcade`. The second clones and builds the fifty-four
 games into `./games`. The third starts the launcher. Open
 <http://localhost:8080/>, choose a player name and press **Insert coin**.
 The **Help** tab explains searching, filtering, sorting and players.

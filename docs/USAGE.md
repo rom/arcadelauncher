@@ -1,6 +1,6 @@
 # Arcade: usage
 
-The Arcade puts fifty-two browser games in one cabinet. You get one menu, one
+The Arcade puts fifty-four browser games in one cabinet. You get one menu, one
 player name, one chat, one hall of fame and one set of controls for all of
 them. The launcher is a single Go binary. It starts every game server,
 keeps it running, shows it in a frame and takes over again when you leave
@@ -67,6 +67,8 @@ See also [DESIGN.md](DESIGN.md) (how it works) and
 | RollinRollinRollin | Racing | [rom/RollinRollinRollin](https://github.com/rom/RollinRollinRollin) |
 | Donut Dash | Action | [rom/DonutDash](https://github.com/rom/DonutDash) |
 | Robber Barons | Action | [rom/RobberBarons](https://github.com/rom/RobberBarons) |
+| Putt Luck | Sports | [rom/PuttLuck](https://github.com/rom/PuttLuck) |
+| Spare Me! | Sports | [rom/SpareMe](https://github.com/rom/SpareMe) |
 
 ---
 
@@ -125,7 +127,7 @@ make run
 ```
 
 - `make build` builds `bin/arcade`.
-- `make games` clones and builds the fifty-two games into `./games`.
+- `make games` clones and builds the fifty-four games into `./games`.
 - `make run` starts the launcher on <http://127.0.0.1:8080>. Use
   `make run PORT=9000` for another port; the games then use 9001–9010.
 
