@@ -1,6 +1,6 @@
 # Arcade: design
 
-This document describes how the Arcade turns fifty-four independent browser games
+This document describes how the Arcade turns fifty-five independent browser games
 into one cabinet with a shared menu, chat, hall of fame and input settings,
 without changing the games. Usage is in [USAGE.md](USAGE.md). Hardening is
 in [SECURITY.md](SECURITY.md).
@@ -50,7 +50,7 @@ in [SECURITY.md](SECURITY.md).
 
 The packages, all under `internal/`, form a reusable engine layer.
 None of them knows about a particular game: the catalog in
-`configs/arcade.json` is the only place where the fifty-four games are described.
+`configs/arcade.json` is the only place where the fifty-five games are described.
 
 | Package | Responsibility |
 |---------|----------------|
