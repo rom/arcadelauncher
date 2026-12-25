@@ -279,6 +279,12 @@ the request on unchanged, and counts it only when the game's server answered
 kept in `daily.json`; `GET /api/daily` returns today, yesterday and when the
 next day begins.
 
+**Popularity.** `internal/plays` counts the plays of each game in
+`plays.json`; `GET /api/games` returns them as `plays`. The launcher reports
+half a minute in a game or a finished round with `POST
+/api/games/{id}/tried`, the same rule as for a stamp. The server counts a
+visit once, and only for the game the session is in.
+
 **Cup night** has no server part. The scores come from the `gameover` message
 or from the players themselves, and the cup is kept in localStorage. It is a
 game between people in one room, not a record to defend.

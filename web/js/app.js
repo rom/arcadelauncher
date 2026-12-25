@@ -102,7 +102,11 @@ function onRound(g, score) {
 // Stamps go to the player in use, in a cup to the saved player whose turn it
 // is; somebody without a saved player has no card.
 const owner = () => (state.turn ? state.turn.pid || null : state.player);
-const onTried = (g) => { if (owner() !== null) stampGame(owner(), g.id); };
+// The play count is for everybody; the server counts a visit once.
+const onTried = (g) => {
+  api.tried(g.id).catch(() => {});
+  if (owner() !== null) stampGame(owner(), g.id);
+};
 
 function exitGame() {
   if (state.view !== 'play') return;
@@ -111,6 +115,7 @@ function exitGame() {
   const { turn, prevView } = state;
   set({ view: turn || prevView === 'cup' ? 'cup' : 'games', playing: null, turn: null, ...(turn ? { cupPending: { score: turn.best } } : {}) });
   loadScores().catch(() => {});
+  loadGames().catch(() => {}); // the play counts
   setTimeout(() => window.focus(), 0);
 }
 
@@ -198,7 +203,7 @@ function TopBar() {
           👥 ${s.online.length} ${s.unread > 0 && html`<b class="unread">${s.unread}</b>`}
         </button>
         ${s.players.length > 0 && html`<button class="pill" title=${t('Change player')} aria-label=${t('Change player')} onClick=${switchPlayer}>⇄</button>`}
-        ${s.me && html`<button class="pill name" style=${{ '--c': s.me.color }} onClick=${() => set({ view: 'settings' })}>${s.me.name}</button>`}
+        ${s.me && html`<button class="pill name" style=${{ '--c': s.me.color }} title=${t('Change player')} aria-label=${s.me.name + ': ' + t('Change player')} onClick=${switchPlayer}>${s.me.name}</button>`}
         <${LangFlags} />
       </div>
     </header>`;

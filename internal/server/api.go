@@ -44,6 +44,7 @@ type GameInfo struct {
 	LongRun       bool                       `json:"longRun,omitempty"` // a score is a whole campaign
 	Best          *halloffame.Entry          `json:"best,omitempty"`
 	Playing       int                        `json:"playing"`
+	Plays         int64                      `json:"plays"` // by everybody, for sorting by popularity
 }
 
 func (s *Server) handleConfig(w http.ResponseWriter, r *http.Request) {
@@ -63,6 +64,7 @@ func (s *Server) handleConfig(w http.ResponseWriter, r *http.Request) {
 
 func (s *Server) games(r *http.Request) []GameInfo {
 	board := s.hof.Board(1)
+	plays := s.plays.Counts()
 	playing := map[string]int{}
 	for _, p := range s.hub.Online() {
 		if p.Game != "" {
@@ -80,7 +82,7 @@ func (s *Server) games(r *http.Request) []GameInfo {
 			Year: g.Year, Released: g.Released, Translations: g.Translations, Color: g.Color, Cover: g.Cover, Players: g.Players, Tags: g.Tags,
 			Controls: g.Controls, Keys: g.Keys, NativeGamepad: g.NativeGamepad,
 			Origin: s.cfg.GameOrigin(i, r.Host), HasScores: g.HighScores != nil,
-			Playing: playing[g.ID],
+			Playing: playing[g.ID], Plays: plays[g.ID],
 		}
 		if hs := g.HighScores; hs != nil {
 			gi.ReportsScore, gi.LowWins, gi.LongRun = hs.SubmitPath != "", hs.Ascending, hs.LongRun
@@ -339,6 +341,19 @@ func (s *Server) handlePlayed(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	s.hof.Refresh(g.ID())
+	writeJSON(w, http.StatusOK, map[string]any{"ok": true})
+}
+
+// handleTried is called by the launcher when somebody has been in a game for
+// half a minute or finished a round. A visit counts as one play.
+func (s *Server) handleTried(w http.ResponseWriter, r *http.Request) {
+	g, _, ok := s.gameFromPath(w, r)
+	if !ok {
+		return
+	}
+	if s.hub.CountVisit(tokenOf(r), g.ID()) {
+		s.plays.Add(g.ID())
+	}
 	writeJSON(w, http.StatusOK, map[string]any{"ok": true})
 }
 

@@ -15,6 +15,7 @@ import (
 	"github.com/rom/arcadelauncher/internal/gateway"
 	"github.com/rom/arcadelauncher/internal/halloffame"
 	"github.com/rom/arcadelauncher/internal/hub"
+	"github.com/rom/arcadelauncher/internal/plays"
 	"github.com/rom/arcadelauncher/internal/supervisor"
 	"github.com/rom/arcadelauncher/web"
 )
@@ -30,7 +31,7 @@ func newServer(t *testing.T, mutate func(*config.Config)) (*Server, http.Handler
 	h := hub.New(hub.Options{History: 10, MaxLength: 100, PerMinute: 10, MaxStreams: 5, MaxSessions: 10, SessionTTL: time.Hour, Log: log})
 	s, err := New(Options{
 		Config: cfg, UI: web.FS(), Hub: h, Supervisor: supervisor.New(cfg, "", nil, log),
-		HoF: halloffame.New("", 10, time.Minute, nil, log), Daily: daily.New("", []daily.Game{{ID: "demo"}}, log), Log: log, AdminToken: "s3cret-admin-token",
+		HoF: halloffame.New("", 10, time.Minute, nil, log), Daily: daily.New("", []daily.Game{{ID: "demo"}}, log), Plays: plays.New("", log), Log: log, AdminToken: "s3cret-admin-token",
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -293,5 +294,46 @@ func TestDaily(t *testing.T) {
 	}
 	if v.Today == nil || v.Today.Game != "demo" || len(v.Today.Entries) != 1 || v.Today.Entries[0].Score != 120 || !v.Next.After(time.Now()) {
 		t.Errorf("game of the day %s", w.Body)
+	}
+}
+
+// A visit to a game is one play, however often the launcher reports it.
+func TestPlaysCountVisits(t *testing.T) {
+	s, h := newServer(t, nil)
+	tok, _, err := s.hub.Join("Anna")
+	if err != nil {
+		t.Fatal(err)
+	}
+	hdr := map[string]string{"X-Arcade": "1", "Cookie": s.cookieName + "=" + tok}
+	post := func(path, body string, want int) {
+		t.Helper()
+		if w := do(h, req{"POST", path, body, hdr}); w.Code != want {
+			t.Fatalf("%s: %d %s", path, w.Code, w.Body)
+		}
+	}
+	plays := func() int64 {
+		t.Helper()
+		var v struct{ Games []GameInfo }
+		if err := json.Unmarshal(do(h, req{"GET", "/api/games", "", nil}).Body.Bytes(), &v); err != nil || len(v.Games) != 1 {
+			t.Fatalf("games: %v %+v", err, v)
+		}
+		return v.Games[0].Plays
+	}
+	post("/api/games/demo/tried", "{}", http.StatusOK)
+	if n := plays(); n != 0 {
+		t.Errorf("counted without being in the game: %d", n)
+	}
+	for range 2 {
+		post("/api/presence", `{"game":"demo"}`, http.StatusOK)
+		post("/api/games/demo/tried", "{}", http.StatusOK)
+		post("/api/games/demo/tried", "{}", http.StatusOK)
+		post("/api/presence", `{"game":""}`, http.StatusOK)
+	}
+	if n := plays(); n != 2 {
+		t.Errorf("two visits: %d plays", n)
+	}
+	post("/api/games/nope/tried", "{}", http.StatusNotFound)
+	if w := do(h, req{"POST", "/api/games/demo/tried", "{}", map[string]string{"X-Arcade": "1"}}); w.Code != http.StatusUnauthorized {
+		t.Errorf("without a session: %d", w.Code)
 	}
 }

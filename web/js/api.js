@@ -35,6 +35,7 @@ export const api = {
   presence: (game) => req('POST', '/api/presence', { game }),
   start: (id) => req('POST', `/api/games/${encodeURIComponent(id)}/start`, {}),
   played: (id) => req('POST', `/api/games/${encodeURIComponent(id)}/played`, {}),
+  tried: (id) => req('POST', `/api/games/${encodeURIComponent(id)}/tried`, {}),
   lock: () => req('GET', '/api/childlock'),
   lockCheck: (pin, game) => req('POST', '/api/childlock/check', { pin, game: game || '' }),
   lockChange: (change) => req('POST', '/api/childlock', change),

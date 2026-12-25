@@ -45,6 +45,8 @@ the first version are dated and name their pull request.
   how many games each choice leads to, and are cleared with one button.
   `players:4`, `category:puzzle` and `-word` work in the search.
 - **Sorting** by multiplayer, online play and number of players.
+- **Sorting by popularity**: the most played games first. The arcade counts
+  the plays of everybody from now on, so all games start at zero.
 - **Help tab** in English and Swedish: filters, search, sorting, players,
   folders and keys.
 - **Games.** Slingshot Salvage, the cave flyer, and RollinRollinRollin, the
@@ -66,6 +68,8 @@ the first version are dated and name their pull request.
   screen, in the top bar and in the games. The arcade's bar in a game leaves
   that corner free.
 - Sorting by category uses the new categories instead of the genre text.
+- A click on your name in the top bar changes player. It used to open
+  Settings, which has a tab of its own.
 - Joining again from the same browser replaces the old session at once.
 
 ### Fixed

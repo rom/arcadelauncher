@@ -25,6 +25,7 @@ const SORT_HINT = {
   multi: N_('Games for two or more people come first, then games for one.'),
   online: N_('Games you can play over the network come first.'),
   players: N_('Games with room for the most people come first, with a heading for each number.'),
+  popular: N_('The most played games come first. It counts the plays of everybody in this arcade: half a minute in a game, or a finished round.'),
   newest: N_('By release date.'),
   oldest: N_('By release date, oldest first.'),
 };
@@ -96,7 +97,7 @@ export function Help() {
             <li>${t('A saved player has their own settings: language, theme, sort order, view, favourites, folders, hidden games, keys, sound and text size.')}</li>
             <li>${t('With at least one saved player, the arcade asks who is playing when it is opened. You can also create a new player there, or skip and play without one.')}</li>
             <li>${t('Changes are saved to the player in use. Without a player they are saved to this browser.')}</li>
-            <li>${th('{button} at the top right changes player. Settings has the list of players, where you can delete one.', { button: html`<b>⇄</b>` })}</li>
+            <li>${th('Your name or {button} at the top right changes player. Settings has the list of players, where you can delete one.', { button: html`<b>⇄</b>` })}</li>
             <li>${t('Players are kept in this browser on this device. Another browser has its own, and clearing the browser\'s data deletes them.')}</li>
             <li>${t('A player has no password. The child lock is the same for every player and for playing without one.')}</li>
           </ul>

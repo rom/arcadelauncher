@@ -15,6 +15,7 @@ export const SORTS = [
   ['multi', N_('Multiplayer first')],
   ['online', N_('Online first')],
   ['players', N_('Most players first')],
+  ['popular', N_('Popularity')],
   ['newest', N_('Newest first')],
   ['oldest', N_('Oldest first')],
 ];
