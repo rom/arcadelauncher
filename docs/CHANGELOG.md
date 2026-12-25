@@ -64,6 +64,9 @@ the first version are dated and name their pull request.
 - **Games.** Hattori Hanzo, the samurai game in 3D, with cover and Swedish
   catalog texts; it opens in the arcade's language. The arcade now has
   fifty-five games.
+- **Games.** Battle of Britain: Skies of 1940, the 3D air combat game, with
+  cover and Swedish catalog texts; it opens in the arcade's language. The
+  arcade now has fifty-six games.
 
 ### Changed
 

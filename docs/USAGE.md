@@ -1,6 +1,6 @@
 # Arcade: usage
 
-The Arcade puts fifty-five browser games in one cabinet. You get one menu, one
+The Arcade puts fifty-six browser games in one cabinet. You get one menu, one
 player name, one chat, one hall of fame and one set of controls for all of
 them. The launcher is a single Go binary. It starts every game server,
 keeps it running, shows it in a frame and takes over again when you leave
@@ -70,6 +70,7 @@ See also [DESIGN.md](DESIGN.md) (how it works) and
 | Putt Luck | Sports | [rom/PuttLuck](https://github.com/rom/PuttLuck) |
 | Spare Me! | Sports | [rom/SpareMe](https://github.com/rom/SpareMe) |
 | Hattori Hanzo | Fighting | [rom/HattoriHanzo](https://github.com/rom/HattoriHanzo) |
+| Battle of Britain: Skies of 1940 | Shooter | [rom/BattleofBritain](https://github.com/rom/BattleofBritain) |
 
 ---
 
@@ -128,7 +129,7 @@ make run
 ```
 
 - `make build` builds `bin/arcade`.
-- `make games` clones and builds the fifty-five games into `./games`.
+- `make games` clones and builds the fifty-six games into `./games`.
 - `make run` starts the launcher on <http://127.0.0.1:8080>. Use
   `make run PORT=9000` for another port; the games then use 9001–9010.
 

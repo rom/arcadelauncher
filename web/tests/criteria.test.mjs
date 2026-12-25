@@ -20,7 +20,7 @@ test('categories widen, criteria narrow, and they combine', () => {
   const cards = find({ cats: ['cards'] }), board = find({ cats: ['board'] });
   sameIds(find({ cats: ['cards', 'board'] }), new Set([...cards, ...board]));
   sameIds(find({ cats: ['cards'], crit: ['online'] }), ['kortbordet']);
-  sameIds(find({ crit: ['online', 'coop'] }), ['donutdash', 'lords-of-the-lowlands', 'rivets-n-ruin', 'slingshot-salvage']);
+  sameIds(find({ crit: ['online', 'coop'] }), ['battleofbritain', 'donutdash', 'lords-of-the-lowlands', 'rivets-n-ruin', 'slingshot-salvage']);
   assert.deepEqual(find({ cats: ['fighting'], crit: ['online'] }), []);
 });
 
