@@ -59,6 +59,9 @@ the first version are dated and name their pull request.
 - **Games.** Putt Luck, the crazy mini golf, and Spare Me!, bowling with
   animals, with covers and Swedish catalog texts; both open in the arcade's
   language. The arcade now has fifty-four games.
+- **Games.** Hattori Hanzo, the samurai game in 3D, with cover and Swedish
+  catalog texts; it opens in the arcade's language. The arcade now has
+  fifty-five games.
 
 ### Changed
 
