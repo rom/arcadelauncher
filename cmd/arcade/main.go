@@ -28,6 +28,7 @@ import (
 	"github.com/rom/arcadelauncher/internal/gateway"
 	"github.com/rom/arcadelauncher/internal/halloffame"
 	"github.com/rom/arcadelauncher/internal/hub"
+	"github.com/rom/arcadelauncher/internal/plays"
 	"github.com/rom/arcadelauncher/internal/sandbox"
 	"github.com/rom/arcadelauncher/internal/server"
 	"github.com/rom/arcadelauncher/internal/spawn"
@@ -183,7 +184,7 @@ func run() error {
 	sup.OnChange(func(st supervisor.Status) { h.Publish(hub.Event{Type: "game", Data: st}) })
 
 	srv, err := server.New(server.Options{
-		Config: cfg, UI: ui, Hub: h, HoF: hof, Daily: day, Supervisor: sup, Log: log,
+		Config: cfg, UI: ui, Hub: h, HoF: hof, Daily: day, Plays: plays.New(cfg.DataDir, log.With("component", "plays")), Supervisor: sup, Log: log,
 		Passphrase: passphrase, AdminToken: adminToken,
 	})
 	if err != nil {

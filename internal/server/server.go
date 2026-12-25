@@ -30,6 +30,7 @@ import (
 	"github.com/rom/arcadelauncher/internal/gateway"
 	"github.com/rom/arcadelauncher/internal/halloffame"
 	"github.com/rom/arcadelauncher/internal/hub"
+	"github.com/rom/arcadelauncher/internal/plays"
 	"github.com/rom/arcadelauncher/internal/supervisor"
 )
 
@@ -43,6 +44,7 @@ type Server struct {
 	hub        *hub.Hub
 	hof        *halloffame.HoF
 	daily      *daily.Daily
+	plays      *plays.Plays
 	sup        *supervisor.Supervisor
 	gateways   []*gateway.Handler // by catalog index (nil for disabled games)
 	log        *slog.Logger
@@ -68,6 +70,7 @@ type Options struct {
 	Hub        *hub.Hub
 	HoF        *halloffame.HoF
 	Daily      *daily.Daily
+	Plays      *plays.Plays
 	Supervisor *supervisor.Supervisor
 	Log        *slog.Logger
 	Passphrase string
@@ -85,7 +88,7 @@ func CookieName(cfg *config.Config) string {
 // New creates the server.
 func New(o Options) (*Server, error) {
 	s := &Server{
-		cfg: o.Config, ui: o.UI, hub: o.Hub, hof: o.HoF, daily: o.Daily, sup: o.Supervisor, log: o.Log,
+		cfg: o.Config, ui: o.UI, hub: o.Hub, hof: o.HoF, daily: o.Daily, plays: o.Plays, sup: o.Supervisor, log: o.Log,
 		limiter:    newLimiter(o.Config.RateLimit.PerMinute, o.Config.RateLimit.Burst),
 		joinLim:    newLimiter(10, 5),
 		adminLim:   newLimiter(30, 10),
@@ -135,6 +138,7 @@ func (s *Server) LauncherHandler() http.Handler {
 	api.HandleFunc("POST /api/presence", s.withPlayer(s.handlePresence))
 	api.HandleFunc("POST /api/games/{id}/start", s.withPlayer(s.handleStart))
 	api.HandleFunc("POST /api/games/{id}/played", s.withPlayer(s.handlePlayed))
+	api.HandleFunc("POST /api/games/{id}/tried", s.withPlayer(s.handleTried))
 	api.HandleFunc("GET /api/childlock", s.withPlayer(s.handleLockStatus))
 	api.HandleFunc("POST /api/childlock/check", s.withPlayer(s.handleLockCheck))
 	api.HandleFunc("POST /api/childlock", s.withPlayer(s.handleLockChange))

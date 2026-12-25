@@ -158,7 +158,7 @@ those games. Run `scripts/build-games.sh -h` for all options.
 | **Hall of Fame** | Best scores of every game and the arcade champions. A gold medal is worth 3 points, silver 2 and bronze 1. |
 | **Settings** | Player name, saved players, language, the shared key mapping, gamepad, leaving games, boss mode, child lock, game library, theme, look, sound and chat. |
 | **Help** | How filters, search, sorting, players, folders and the keys work. A click on a category or a criterion shows its games. |
-| **⇄** (top right) | Change player, once there is a saved player. |
+| **Your name** (top right) | Change player, or create one. **⇄** does the same, once there is a saved player. |
 | **Online** | Who is in the arcade and what they are playing. |
 | **Lobby chat** | Chat with everyone. System lines announce new records and who started which game. |
 
@@ -190,7 +190,7 @@ rest of the Settings tab, except the child lock.
 - **Create**: type a name with **Save as a player** on. A new player starts
   with a copy of the browser's own settings, so nothing you set up earlier
   is lost. **Settings → Player → Save me as a player** does the same later.
-- **Change player**: **⇄** at the top right.
+- **Change player**: click your name, or **⇄**, at the top right.
 - **Rename or delete**: **Settings → Player**. Deleting a player deletes
   their settings.
 - **Without a player** (Skip, or **Save as a player** off) you use the
@@ -316,9 +316,12 @@ you have one), your own folders and, once you have hidden a game,
 - **Sort**: the menu on the right of the folder bar. **Arcade order** is
   the order of the catalog, then **A → Z**, **Z → A**, **Category** (by the
   game's first category, with a heading for each), **Multiplayer first**,
-  **Online first**, **Most players first** (each with headings) and
-  **Newest first** / **Oldest first** by release date (shown on the game
-  while sorting by date).
+  **Online first**, **Most players first** (each with headings),
+  **Popularity** (most played first) and **Newest first** / **Oldest first**
+  by release date (shown on the game while sorting by date). Popularity
+  counts the plays of everybody in the arcade. A visit to a game is one play
+  after half a minute or a finished round. Games with equally many plays are
+  sorted by title.
 
 ### Game list views
 

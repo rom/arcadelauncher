@@ -157,6 +157,7 @@ export function sortGames(list, sort) {
     case 'multi': return out.sort(first(isMulti));
     case 'online': return out.sort(first(isOnline));
     case 'players': return out.sort((a, b) => playersMax(b) - playersMax(a) || byTitle(a, b));
+    case 'popular': return out.sort((a, b) => (b.plays || 0) - (a.plays || 0) || byTitle(a, b));
     // games without a date go last either way
     case 'newest': return out.sort((a, b) => (b.released || '').localeCompare(a.released || '') || byTitle(a, b));
     case 'oldest': return out.sort((a, b) => (a.released || '\uffff').localeCompare(b.released || '\uffff') || byTitle(a, b));

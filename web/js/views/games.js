@@ -7,7 +7,7 @@ import {
   addFolder, renameFolder, deleteFolder, inFolder, setInFolder, isHidden, setHidden, foldersOf, isFav, setFav, favFirstApplies,
 } from '../library.js';
 import { lockOn, isLocked, ownPin, unlockSettings, change } from '../childlock.js';
-import { t, th, N_, locale, gameText } from '../i18n.js';
+import { t, th, tp, N_, locale, gameText } from '../i18n.js';
 import { filterOn, sortGroup } from '../criteria.js';
 import { surprise } from '../stamps.js';
 import { SearchTools, FilterPanel, FilterLine, NoMatch } from './filters.js';
@@ -215,13 +215,16 @@ function groups(games, lib) {
 }
 
 function Chips({ g, tx, max }) {
-  const byDate = ['newest', 'oldest'].includes(state.settings.library.sort);
+  const { sort } = state.settings.library;
+  const byDate = ['newest', 'oldest'].includes(sort);
+  const extra = byDate && g.released ? '📅 ' + prettyDate(g.released)
+    : sort === 'popular' && g.plays ? '🔥 ' + tp(g.plays, 'Played {n} time', 'Played {n} times') : '';
   return html`
     <div class="chips">
       <span class="chip">${tx.genre}</span>
       <span class="chip">${g.players === '1' ? t('1 player') : t('{players} players', { players: tx.players })}</span>
-      ${byDate && g.released && html`<span class="chip ghost">📅 ${prettyDate(g.released)}</span>`}
-      ${tx.tags.slice(0, byDate ? max - 1 : max).map((x) => html`<span class="chip ghost">${x}</span>`)}
+      ${extra && html`<span class="chip ghost">${extra}</span>`}
+      ${tx.tags.slice(0, extra ? max - 1 : max).map((x) => html`<span class="chip ghost">${x}</span>`)}
     </div>`;
 }
 

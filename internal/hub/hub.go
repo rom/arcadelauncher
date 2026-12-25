@@ -74,6 +74,7 @@ type session struct {
 
 	game    string
 	since   time.Time
+	counted bool // this visit to game is in the play counts
 	streams int
 	sent    []time.Time // recent chat sends for the per-player limit
 }
@@ -281,12 +282,27 @@ func (h *Hub) SetPlaying(tok, game, gameTitle string) {
 	}
 	s.game = game
 	s.since = time.Now()
+	s.counted = false
 	name := s.Name
 	h.mu.Unlock()
 	if game != "" {
 		h.SystemKey("started", map[string]string{"name": name, "game": gameTitle}, fmt.Sprintf("%s started playing %s", name, gameTitle), game)
 	}
 	h.broadcastPresence()
+}
+
+// CountVisit tells whether this visit to a game is to be counted as a play:
+// the player is in that game, and it was not counted before. Going back to
+// the lobby ends a visit.
+func (h *Hub) CountVisit(tok, game string) bool {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	s, ok := h.sessions[hashToken(tok)]
+	if !ok || game == "" || s.game != game || s.counted {
+		return false
+	}
+	s.counted = true
+	return true
 }
 
 func colorFor(name string) string {

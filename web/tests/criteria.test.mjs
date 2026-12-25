@@ -73,6 +73,12 @@ test('sorting: groups stand together and nothing gets lost', () => {
   assert.deepEqual(n, [...n].sort((a, b) => b - a));
 });
 
+test('popularity: most played first, then by title', () => {
+  const g = (id, title, plays) => ({ id, title, plays });
+  const list = [g('a', 'Zeta', 0), g('b', 'Beta', 2), g('c', 'Alpha'), g('d', 'Delta', 11), g('e', 'Able', 2)];
+  assert.deepEqual(sortGames(list, 'popular').map((x) => x.id), ['d', 'e', 'b', 'c', 'a']);
+});
+
 test('the lobby list: folder, filter, favourites first, counts', () => {
   set({ settings: loadSettings(), games: catalog, filter: NO_FILTER });
   lib.setFav('tetrox', true);
