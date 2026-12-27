@@ -67,6 +67,9 @@ the first version are dated and name their pull request.
 - **Games.** Battle of Britain: Skies of 1940, the 3D air combat game, with
   cover and Swedish catalog texts; it opens in the arcade's language. The
   arcade now has fifty-six games.
+- **Games.** Warthog, close air support from the cockpit of an A-10, with
+  cover and Swedish catalog texts; it opens in the arcade's language. The
+  arcade now has fifty-seven games.
 
 ### Changed
 
