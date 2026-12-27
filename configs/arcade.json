@@ -4479,6 +4479,178 @@
           ]
         }
       }
+    },
+    {
+      "id": "warthog",
+      "title": "Warthog",
+      "tagline": "Close air support from the A-10's cockpit",
+      "description": "Fly the A-10 through five campaigns and 42 missions: Hostomel and the Kyiv convoy in 2022, Kuwait, Iraq and the Suwałki corridor. Tanks, tents, airfields and the soldiers who are counting on you.",
+      "genre": "Flight action",
+      "categories": [
+        "action",
+        "shooter"
+      ],
+      "features": [
+        "single",
+        "3d"
+      ],
+      "released": "2026-12-27",
+      "color": "#74ff9c",
+      "cover": "warthog.jpg",
+      "players": "1",
+      "tags": [
+        "3D",
+        "42 missions",
+        "6 difficulties"
+      ],
+      "command": "warthog",
+      "args": [
+        "-listen",
+        "{address}",
+        "-port",
+        "{port}",
+        "-data-dir",
+        "{data}",
+        "-trust-proxy-headers=true"
+      ],
+      "healthPath": "/healthz",
+      "nativeGamepad": true,
+      "highScores": {
+        "paths": [
+          "/api/scores?difficulty=all"
+        ],
+        "list": "entries",
+        "name": "name",
+        "score": "score",
+        "date": "date",
+        "detail": "difficulty",
+        "submitPath": "/api/scores",
+        "submit": {
+          "name": "name",
+          "score": "score",
+          "difficulty": "difficulty"
+        },
+        "difficulties": [
+          "supereasy",
+          "easy",
+          "normal",
+          "hard",
+          "superhard",
+          "insane"
+        ]
+      },
+      "controls": [
+        {
+          "keys": "Mouse / arrows",
+          "action": "Fly"
+        },
+        {
+          "keys": "W S",
+          "action": "Throttle"
+        },
+        {
+          "keys": "Space / left button",
+          "action": "Gun"
+        },
+        {
+          "keys": "Enter / right button",
+          "action": "Release weapon"
+        },
+        {
+          "keys": "E R",
+          "action": "Choose weapon"
+        },
+        {
+          "keys": "T",
+          "action": "Next target"
+        },
+        {
+          "keys": "C",
+          "action": "Flares"
+        },
+        {
+          "keys": "V",
+          "action": "Change view"
+        },
+        {
+          "keys": "Esc",
+          "action": "Pause"
+        }
+      ],
+      "keys": {
+        "up": "ArrowUp",
+        "down": "ArrowDown",
+        "left": "ArrowLeft",
+        "right": "ArrowRight",
+        "a": "Space",
+        "b": "Enter",
+        "x": "KeyC",
+        "y": "KeyT",
+        "start": "Enter",
+        "select": "Escape"
+      },
+      "language": {
+        "storage": "warthog.settings.v1",
+        "field": "lang"
+      },
+      "source": {
+        "repo": "https://github.com/rom/Warthog",
+        "build": "make build",
+        "install": [
+          "bin/warthog:warthog"
+        ]
+      },
+      "translations": {
+        "sv": {
+          "tagline": "Nära flygunderstöd från A-10:ans förarkabin",
+          "description": "Flyg A-10 genom fem fälttåg och 42 uppdrag: Hostomel och Kyivkonvojen 2022, Kuwait, Irak och Suwałkikorridoren. Stridsvagnar, tält, flygfält och soldaterna som räknar med dig.",
+          "genre": "Flygaction",
+          "players": "1",
+          "tags": [
+            "3D",
+            "42 uppdrag",
+            "6 svårighetsgrader"
+          ],
+          "controls": [
+            {
+              "keys": "Mus / piltangenter",
+              "action": "Flyg"
+            },
+            {
+              "keys": "W S",
+              "action": "Gasreglage"
+            },
+            {
+              "keys": "Mellanslag / vänster knapp",
+              "action": "Kanon"
+            },
+            {
+              "keys": "Enter / höger knapp",
+              "action": "Fäll vapen"
+            },
+            {
+              "keys": "E R",
+              "action": "Välj vapen"
+            },
+            {
+              "keys": "T",
+              "action": "Nästa mål"
+            },
+            {
+              "keys": "C",
+              "action": "Facklor"
+            },
+            {
+              "keys": "V",
+              "action": "Byt vy"
+            },
+            {
+              "keys": "Esc",
+              "action": "Paus"
+            }
+          ]
+        }
+      }
     }
   ]
 }

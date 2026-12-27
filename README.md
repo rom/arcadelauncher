@@ -1,6 +1,6 @@
 # Arcade launcher
 
-One cabinet for fifty-six browser games, with a shared menu, a shared hall of
+One cabinet for fifty-seven browser games, with a shared menu, a shared hall of
 fame, chat, a list of who is online, and one set of keyboard and gamepad
 controls for every game. The launcher is a single static Go binary with a
 Preact UI. It starts each game's server, keeps it running, shows it in a
@@ -82,6 +82,7 @@ every game speaks both and opens in the arcade's language.
 | Spare Me! | Sports | 1-4 | Bowling with animals: nine rule sets, eight silly alleys and pins that run away, in 2D or 3D; 40 levels | [rom/SpareMe](https://github.com/rom/SpareMe) |
 | Hattori Hanzo | Fighting | 1 | Samurai duels in 3D: ninjas, armies, oni and dragons, from a bamboo sword to an eight-headed serpent; 40 chapters | [rom/HattoriHanzo](https://github.com/rom/HattoriHanzo) |
 | Battle of Britain: Skies of 1940 | Shooter | 1-4 | 3D air combat over the Channel for both sides, from the cockpit, the gun turret and the bomb sight; 30 historical missions, two on one screen or 2-4 online | [rom/BattleofBritain](https://github.com/rom/BattleofBritain) |
+| Warthog | Flight action | 1 | Close air support in 3D from the cockpit of an A-10: guns, missiles and night vision; five campaigns, 42 missions | [rom/Warthog](https://github.com/rom/Warthog) |
 
 ## Quick start
 
@@ -105,7 +106,7 @@ make games
 make run
 ```
 
-The first command builds `bin/arcade`. The second clones and builds the fifty-six
+The first command builds `bin/arcade`. The second clones and builds the fifty-seven
 games into `./games`. The third starts the launcher. Open
 <http://localhost:8080/>, choose a player name and press **Insert coin**.
 The **Help** tab explains searching, filtering, sorting and players.
