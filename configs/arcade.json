@@ -4656,7 +4656,7 @@
       "id": "gripen",
       "title": "Gripen",
       "tagline": "One fighter, every mission",
-      "description": "Fly the Saab JAS 39 Gripen for Sweden, Ukraine or NATO through eleven campaigns and 58 missions around the Baltic, in the far north and over Ukraine: dogfights, tank columns, ships, bridges, drones, air refuelling and landings on roads.",
+      "description": "Fly the Saab JAS 39 Gripen for Sweden, Ukraine or NATO through fifteen campaigns and 78 missions around the Baltic, in the far north and over Ukraine: dogfights, tank columns, ships, bridges, drones, air refuelling and landings on roads.",
       "genre": "Flight action",
       "categories": [
         "action",
@@ -4672,7 +4672,7 @@
       "players": "1",
       "tags": [
         "3D",
-        "58 missions",
+        "78 missions",
         "6 difficulties"
       ],
       "command": "gripen",
@@ -4791,12 +4791,12 @@
       "translations": {
         "sv": {
           "tagline": "Ett flygplan, alla uppdrag",
-          "description": "Flyg Saab JAS 39 Gripen för Sverige, Ukraina eller NATO genom elva kampanjer och 58 uppdrag runt Östersjön, längst i norr och över Ukraina: kurvstrid, stridsvagnskolonner, fartyg, broar, drönare, lufttankning och landning på väg.",
+          "description": "Flyg Saab JAS 39 Gripen för Sverige, Ukraina eller NATO genom femton kampanjer och 78 uppdrag runt Östersjön, längst i norr och över Ukraina: kurvstrid, stridsvagnskolonner, fartyg, broar, drönare, lufttankning och landning på väg.",
           "genre": "Flygaction",
           "players": "1",
           "tags": [
             "3D",
-            "58 uppdrag",
+            "78 uppdrag",
             "6 svårighetsgrader"
           ],
           "controls": [
@@ -4851,6 +4851,71 @@
             {
               "keys": "Esc",
               "action": "Paus"
+            }
+          ]
+        },
+        "uk": {
+          "tagline": "Один винищувач, усі завдання",
+          "description": "Пілотуйте Saab JAS 39 Gripen за Швецію, Україну або НАТО: п’ятнадцять кампаній і 78 місій навколо Балтики, на далекій півночі й над Україною. Повітряні бої, танкові колони, кораблі, мости, дрони, дозаправлення в повітрі та посадки на дороги.",
+          "genre": "Авіаційний бойовик",
+          "players": "1",
+          "tags": [
+            "3D",
+            "78 місій",
+            "6 рівнів складності"
+          ],
+          "controls": [
+            {
+              "keys": "Миша / стрілки",
+              "action": "Летіти"
+            },
+            {
+              "keys": "W S",
+              "action": "Газ і форсаж"
+            },
+            {
+              "keys": "Пробіл / ліва кнопка",
+              "action": "Гармата"
+            },
+            {
+              "keys": "Enter / права кнопка",
+              "action": "Пуск зброї"
+            },
+            {
+              "keys": "E R",
+              "action": "Вибрати зброю"
+            },
+            {
+              "keys": "T",
+              "action": "Наступна ціль"
+            },
+            {
+              "keys": "C",
+              "action": "Пастки"
+            },
+            {
+              "keys": "G",
+              "action": "Шасі"
+            },
+            {
+              "keys": "U",
+              "action": "Штанга дозаправлення"
+            },
+            {
+              "keys": "O",
+              "action": "Автопілот"
+            },
+            {
+              "keys": "Q",
+              "action": "Накази веденому"
+            },
+            {
+              "keys": "V",
+              "action": "Змінити вид"
+            },
+            {
+              "keys": "Esc",
+              "action": "Пауза"
             }
           ]
         }
