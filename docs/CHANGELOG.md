@@ -73,6 +73,9 @@ the first version are dated and name their pull request.
 - **Games.** Gripen, a 3D flight game from the cockpit of the JAS 39, with
   cover and Swedish catalog texts; it opens in the arcade's language. The
   arcade now has fifty-eight games.
+- **Gripen has grown.** Fifteen campaigns and 78 missions, four of the
+  campaigns new. The game also speaks Ukrainian; its catalog texts are here
+  in Ukrainian, ready for the day the arcade does.
 
 ### Changed
 
