@@ -4651,6 +4651,210 @@
           ]
         }
       }
+    },
+    {
+      "id": "gripen",
+      "title": "Gripen",
+      "tagline": "One fighter, every mission",
+      "description": "Fly the Saab JAS 39 Gripen for Sweden, Ukraine or NATO through eleven campaigns and 58 missions around the Baltic, in the far north and over Ukraine: dogfights, tank columns, ships, bridges, drones, air refuelling and landings on roads.",
+      "genre": "Flight action",
+      "categories": [
+        "action",
+        "shooter"
+      ],
+      "features": [
+        "single",
+        "3d"
+      ],
+      "released": "2026-12-28",
+      "color": "#ffc93c",
+      "cover": "gripen.jpg",
+      "players": "1",
+      "tags": [
+        "3D",
+        "58 missions",
+        "6 difficulties"
+      ],
+      "command": "gripen",
+      "args": [
+        "-listen",
+        "{address}",
+        "-port",
+        "{port}",
+        "-data-dir",
+        "{data}",
+        "-trust-proxy-headers=true"
+      ],
+      "healthPath": "/healthz",
+      "nativeGamepad": true,
+      "language": {
+        "storage": "gripen.settings.v1",
+        "field": "lang"
+      },
+      "highScores": {
+        "paths": [
+          "/api/scores?difficulty=all"
+        ],
+        "list": "entries",
+        "name": "name",
+        "score": "score",
+        "date": "date",
+        "detail": "difficulty",
+        "submitPath": "/api/scores",
+        "submit": {
+          "name": "name",
+          "score": "score",
+          "difficulty": "difficulty"
+        },
+        "difficulties": [
+          "supereasy",
+          "easy",
+          "normal",
+          "hard",
+          "superhard",
+          "insane"
+        ]
+      },
+      "controls": [
+        {
+          "keys": "Mouse / arrows",
+          "action": "Fly"
+        },
+        {
+          "keys": "W S",
+          "action": "Throttle and afterburner"
+        },
+        {
+          "keys": "Space / left button",
+          "action": "Gun"
+        },
+        {
+          "keys": "Enter / right button",
+          "action": "Release weapon"
+        },
+        {
+          "keys": "E R",
+          "action": "Choose weapon"
+        },
+        {
+          "keys": "T",
+          "action": "Next target"
+        },
+        {
+          "keys": "C",
+          "action": "Flares"
+        },
+        {
+          "keys": "G",
+          "action": "Landing gear"
+        },
+        {
+          "keys": "U",
+          "action": "Refuelling probe"
+        },
+        {
+          "keys": "O",
+          "action": "Autopilot"
+        },
+        {
+          "keys": "Q",
+          "action": "Orders to the wingman"
+        },
+        {
+          "keys": "V",
+          "action": "Change view"
+        },
+        {
+          "keys": "Esc",
+          "action": "Pause"
+        }
+      ],
+      "keys": {
+        "up": "ArrowUp",
+        "down": "ArrowDown",
+        "left": "ArrowLeft",
+        "right": "ArrowRight",
+        "a": "Space",
+        "b": "Enter",
+        "x": "KeyC",
+        "y": "KeyT",
+        "start": "Enter",
+        "select": "Escape"
+      },
+      "source": {
+        "repo": "https://github.com/rom/Gripen",
+        "build": "make build",
+        "install": [
+          "bin/gripen:gripen"
+        ]
+      },
+      "translations": {
+        "sv": {
+          "tagline": "Ett flygplan, alla uppdrag",
+          "description": "Flyg Saab JAS 39 Gripen för Sverige, Ukraina eller NATO genom elva kampanjer och 58 uppdrag runt Östersjön, längst i norr och över Ukraina: kurvstrid, stridsvagnskolonner, fartyg, broar, drönare, lufttankning och landning på väg.",
+          "genre": "Flygaction",
+          "players": "1",
+          "tags": [
+            "3D",
+            "58 uppdrag",
+            "6 svårighetsgrader"
+          ],
+          "controls": [
+            {
+              "keys": "Mus / piltangenter",
+              "action": "Flyg"
+            },
+            {
+              "keys": "W S",
+              "action": "Gas och efterbrännkammare"
+            },
+            {
+              "keys": "Mellanslag / vänster knapp",
+              "action": "Kanon"
+            },
+            {
+              "keys": "Enter / höger knapp",
+              "action": "Avfyra vapen"
+            },
+            {
+              "keys": "E R",
+              "action": "Välj vapen"
+            },
+            {
+              "keys": "T",
+              "action": "Nästa mål"
+            },
+            {
+              "keys": "C",
+              "action": "Facklor"
+            },
+            {
+              "keys": "G",
+              "action": "Landställ"
+            },
+            {
+              "keys": "U",
+              "action": "Tankningssond"
+            },
+            {
+              "keys": "O",
+              "action": "Autopilot"
+            },
+            {
+              "keys": "Q",
+              "action": "Order till rotetvåan"
+            },
+            {
+              "keys": "V",
+              "action": "Byt vy"
+            },
+            {
+              "keys": "Esc",
+              "action": "Paus"
+            }
+          ]
+        }
+      }
     }
   ]
 }

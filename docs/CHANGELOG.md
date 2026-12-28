@@ -70,6 +70,9 @@ the first version are dated and name their pull request.
 - **Games.** Warthog, close air support from the cockpit of an A-10, with
   cover and Swedish catalog texts; it opens in the arcade's language. The
   arcade now has fifty-seven games.
+- **Games.** Gripen, a 3D flight game from the cockpit of the JAS 39, with
+  cover and Swedish catalog texts; it opens in the arcade's language. The
+  arcade now has fifty-eight games.
 
 ### Changed
 
