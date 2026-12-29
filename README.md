@@ -83,7 +83,7 @@ every game speaks both and opens in the arcade's language.
 | Hattori Hanzo | Fighting | 1 | Samurai duels in 3D: ninjas, armies, oni and dragons, from a bamboo sword to an eight-headed serpent; 40 chapters | [rom/HattoriHanzo](https://github.com/rom/HattoriHanzo) |
 | Battle of Britain: Skies of 1940 | Shooter | 1-4 | 3D air combat over the Channel for both sides, from the cockpit, the gun turret and the bomb sight; 30 historical missions, two on one screen or 2-4 online | [rom/BattleofBritain](https://github.com/rom/BattleofBritain) |
 | Warthog | Flight action | 1 | Close air support in 3D from the cockpit of an A-10: guns, missiles and night vision; five campaigns, 42 missions | [rom/Warthog](https://github.com/rom/Warthog) |
-| Gripen | Flight action | 1 | Fly the JAS 39 for Sweden, Ukraine or NATO in 3D: dogfights, ground attack, datalink, air refuelling and road landings; fifteen campaigns, 78 missions | [rom/Gripen](https://github.com/rom/Gripen) |
+| Gripen | Flight action | 1 | Fly the JAS 39 for Sweden, Ukraine or NATO in 3D: dogfights, ground attack, datalink, air refuelling and road landings; 21 campaigns, 108 missions, free flight and a mission editor | [rom/Gripen](https://github.com/rom/Gripen) |
 
 ## Quick start
 
